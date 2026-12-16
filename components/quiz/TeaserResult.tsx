@@ -58,7 +58,7 @@ export function TeaserResult({ pattern, score, onUnlock }: TeaserResultProps) {
             <span aria-hidden="true" className="text-teal">
               🔒
             </span>
-            <span className="select-none blur-[3px]">{item}</span>
+            <span className="select-none blur-md" aria-hidden="true">{item}</span>
             <span className="sr-only">{item}, locked until you enter your email</span>
           </li>
         ))}
