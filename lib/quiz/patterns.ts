@@ -5,6 +5,8 @@ export type Pattern = {
   name: string;
   tone: "green" | "amber" | "red";
   summary: string;
+  painHeadline: string;
+  painPoint: string;
   contributors: [string, string, string];
   freeNextStep: string;
   productBridge: string;
@@ -17,6 +19,9 @@ export const patterns: Record<PatternId, Pattern> = {
     tone: "green",
     summary:
       "Your answers point more toward habits, dryness, and consistency than active gum symptoms.",
+    painHeadline: "The smell can come back even after you do the usual things.",
+    painPoint:
+      "Morning breath, a dry mouth, or a routine that slips is easy to cover for an hour. The harder part is the next conversation, when you still wonder whether someone noticed.",
     contributors: [
       "Inconsistent brushing or flossing.",
       "Dry mouth from caffeine, alcohol, medications, or mouth breathing.",
@@ -32,6 +37,9 @@ export const patterns: Record<PatternId, Pattern> = {
     tone: "amber",
     summary:
       "Your answers suggest that gum health, tongue coating, and missed dental care may be playing a role.",
+    painHeadline: "If your gums bleed or your tongue stays coated, the worry has a reason.",
+    painPoint:
+      "Bleeding when you brush, a coated tongue, or a long gap since your last cleaning can sit in the background while you keep rinsing. That unfinished feeling is the pain point: the problem is still there after the mint wears off.",
     contributors: [
       "Bleeding along the gumline.",
       "Plaque or tongue coating.",
@@ -47,6 +55,9 @@ export const patterns: Record<PatternId, Pattern> = {
     tone: "red",
     summary:
       "Your answers include symptoms that should be checked by a dentist. This quiz cannot diagnose you.",
+    painHeadline: "Pain, swelling, or bleeding that will not stop should not wait.",
+    painPoint:
+      "These symptoms are the ones people put off because another rinse feels easier than a dental visit. Waiting can leave you checking your mouth, avoiding close conversation, and still not knowing what is wrong. This quiz cannot diagnose you. A dentist should look at these signs.",
     contributors: [
       "Pain, swelling, or bleeding that should be examined.",
       "Possible gum inflammation or infection.",

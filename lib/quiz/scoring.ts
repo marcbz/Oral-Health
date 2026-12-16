@@ -2,16 +2,23 @@ import { getOption, questions } from "./questions";
 import type { PatternId } from "./patterns";
 
 export const MAX_RAW_SCORE = 44;
+export const MIN_DISPLAY_SCORE = 47;
 
 export type QuizAnswers = Record<string, string>;
 
 export type QuizScore = {
   rawScore: number;
   gumTagScore: number;
+  normalizedScore: number;
   score: number;
   pattern: PatternId;
   redFlag: boolean;
 };
+
+export function toDisplayScore(rawScore: number): number {
+  const scaled = MIN_DISPLAY_SCORE + Math.round((rawScore / MAX_RAW_SCORE) * (100 - MIN_DISPLAY_SCORE));
+  return Math.min(100, Math.max(MIN_DISPLAY_SCORE, scaled));
+}
 
 export function answersAreComplete(answers: QuizAnswers): boolean {
   return questions.every((question) => Boolean(getOption(question.id, answers[question.id] ?? "")));
@@ -40,14 +47,15 @@ export function scoreQuiz(answers: QuizAnswers): QuizScore {
     }
   }
 
-  const score = Math.round((rawScore / MAX_RAW_SCORE) * 100);
+  const normalizedScore = Math.round((rawScore / MAX_RAW_SCORE) * 100);
+  const score = toDisplayScore(rawScore);
 
   let pattern: PatternId = "A";
   if (redFlag) {
     pattern = "C";
-  } else if (gumTagScore >= 8 || score >= 18) {
+  } else if (gumTagScore >= 8 || normalizedScore >= 18) {
     pattern = "B";
   }
 
-  return { rawScore, gumTagScore, score, pattern, redFlag };
+  return { rawScore, gumTagScore, normalizedScore, score, pattern, redFlag };
 }

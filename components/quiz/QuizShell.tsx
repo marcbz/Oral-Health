@@ -27,16 +27,16 @@ import {
 
 const patternCards = [
   {
-    title: "Habit patterns",
-    body: "Dry mouth, inconsistent routines, coffee, alcohol, and nighttime mouth breathing.",
+    title: "The habit that rebuilds overnight",
+    body: "Dry mouth, coffee, alcohol, mouth breathing, and a routine that slips. The smell can fade after you brush, then return before the next conversation.",
   },
   {
-    title: "Gum and tongue patterns",
-    body: "Bleeding, plaque, tongue coating, and missed dental cleanings.",
+    title: "The signs you keep rinsing past",
+    body: "Bleeding, plaque, tongue coating, and missed cleanings. If the mint wears off and the worry stays, this is the pattern the check looks for.",
   },
   {
-    title: "See a dentist",
-    body: "Pain, swelling, loose teeth, or bleeding that does not stop should be checked professionally.",
+    title: "The symptoms that should not wait",
+    body: "Pain, swelling, loose teeth, or bleeding that does not stop should be checked by a dentist. Another rinse is not the next step.",
   },
 ];
 
@@ -215,15 +215,18 @@ export function QuizShell() {
                   <h1 className="mt-3 font-serif text-[32px] leading-[1.1] text-ink md:text-[52px]">
                     What Is Your Breath Trying to Tell You?
                   </h1>
-                  <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                    Answer 8 quick questions and discover whether your bad breath or bleeding gums look more like a habit issue, a gum and tongue pattern, or something a dentist should check.
+                  <p className="mt-4 text-[17px] leading-relaxed text-ink md:text-[19px]">
+                    You check it before you speak. You turn slightly away. You rinse, and the worry comes back before the meeting is over.
+                  </p>
+                  <p className="mt-3 hidden text-[17px] leading-relaxed text-muted md:block md:text-[19px]">
+                    Answer a few quick questions and see whether your breath or gums look more like a habit pattern, a gum and tongue pattern, or something a dentist should check.
                   </p>
                   <div className="mt-6 hidden md:block">
                     <Button type="button" onClick={startQuiz}>
-                      Start the Free Quiz
+                      See What My Breath Is Telling Me
                     </Button>
                     <p className="mt-3 text-base text-muted">
-                      Takes about 60 seconds. No diagnosis. No jargon. Just a clear next step.
+                      About 60 seconds. Private. No diagnosis. Just the pattern and a clear next step.
                     </p>
                   </div>
                 </div>
@@ -234,12 +237,12 @@ export function QuizShell() {
                   height={1200}
                   priority
                   sizes="(max-width: 767px) 100vw, 360px"
-                  className="aspect-[16/9] h-auto max-h-36 w-full rounded-[24px] object-cover md:max-h-none md:aspect-[4/3]"
+                  className="aspect-[16/9] h-auto max-h-28 w-full rounded-[24px] object-cover md:max-h-none md:aspect-[4/3]"
                 />
               </section>
 
               <p className="mt-4 text-base text-muted md:hidden">
-                Takes about 60 seconds. No diagnosis. No jargon. Just a clear next step.
+                About 60 seconds. Private. No diagnosis. Just the pattern and a clear next step.
               </p>
 
               <div className="mt-5 md:mt-8">
@@ -248,10 +251,10 @@ export function QuizShell() {
 
               <section className="mt-14">
                 <h2 className="font-serif text-[32px] leading-tight text-ink md:text-[40px]">
-                  Bad breath is usually a clue, not the whole story.
+                  Covering the smell does not answer why it keeps coming back.
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                  Brushing and mouthwash can cover the smell without answering the real question: why does it keep coming back? This quiz helps you organize what you are experiencing so you can take a more useful next step.
+                  If you have already tried brushing harder, mints, or mouthwash, you already know the short relief. The unfinished part is the same worry tomorrow morning. This check sorts what you are noticing so the next step matches the pattern, including when that next step is a dentist.
                 </p>
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (
@@ -262,6 +265,12 @@ export function QuizShell() {
                   ))}
                 </div>
               </section>
+
+              <div className="mt-8 hidden md:block">
+                <Button type="button" onClick={startQuiz}>
+                  See What My Breath Is Telling Me
+                </Button>
+              </div>
 
               <div className="mt-10">
                 <Disclaimer />
@@ -304,7 +313,7 @@ export function QuizShell() {
       {phase === "landing" ? (
         <div className="fixed inset-x-0 bottom-0 border-t border-teal/10 bg-white/95 p-3 md:hidden">
           <Button type="button" className="w-full" onClick={startQuiz}>
-            Start the Free Quiz
+            See What My Breath Is Telling Me
           </Button>
         </div>
       ) : null}

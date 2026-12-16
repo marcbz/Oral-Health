@@ -56,7 +56,11 @@ If Sender is unavailable, the API logs the failure and the visitor still reaches
 
 ## Scoring
 
-Raw score is the sum of the nine answers. The maximum raw score is 44. The displayed score is `Math.round((raw / 44) * 100)`.
+Raw score is the sum of the nine answers. The maximum raw score is 44. Pattern assignment uses the normalized score `Math.round((raw / 44) * 100)`.
+
+The number shown to the visitor is a concern score. It starts at 47 and rises with the raw score up to 100:
+
+`47 + Math.round((raw / 44) * 53)`
 
 - Pattern C is forced when question 9 is pain or swelling, or a loose tooth or bleeding that will not stop.
 - Otherwise Pattern B is assigned when the gum-tag score is 8 or higher, or the normalized score is 18 or higher.
