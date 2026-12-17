@@ -23,17 +23,21 @@ export function TeaserResult({ pattern, score, onUnlock }: TeaserResultProps) {
     <section className="rounded-card bg-white p-5 shadow-card md:p-8">
       <p className="text-sm font-semibold uppercase tracking-wide text-teal">Your result preview</p>
       <h1 className="mt-2 font-serif text-[32px] leading-tight text-ink md:text-[44px]">
-        Your answers suggest a pattern.
+        {details.painHeadline}
       </h1>
+      <p className="mt-3 text-base text-ink md:text-lg">{details.painPoint}</p>
       <div className="mt-6 flex flex-col gap-2 rounded-2xl bg-paper p-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-sm text-muted">Pattern</p>
           <p className="font-serif text-2xl text-ink md:text-3xl">{details.name}</p>
         </div>
-        <p className="font-serif text-4xl text-teal" aria-label={`Score ${score} out of 100`}>
-          {score}
-          <span className="text-2xl text-muted">/100</span>
-        </p>
+        <div>
+          <p className="text-sm text-muted">Concern score</p>
+          <p className="font-serif text-4xl text-teal" aria-label={`Concern score ${score} out of 100`}>
+            {score}
+            <span className="text-2xl text-muted">/100</span>
+          </p>
+        </div>
       </div>
 
       <div className="relative mt-6 overflow-hidden rounded-[24px]">

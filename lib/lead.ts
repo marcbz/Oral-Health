@@ -61,7 +61,7 @@ export function validateLead(body: unknown): { data?: LeadInput; errors: LeadErr
   if (!consent) errors.consent = "Please agree to receive your quiz result and oral health tips.";
   if (!answers) errors.form = "Quiz answers are incomplete.";
   if (!isPatternId(pattern)) errors.form = "The quiz pattern is not valid.";
-  if (typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 100) {
+  if (typeof score !== "number" || !Number.isFinite(score) || score < 47 || score > 100) {
     errors.form = "The quiz score is not valid.";
   }
   if (Number.isNaN(createdAtDate.getTime())) {

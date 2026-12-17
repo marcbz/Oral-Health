@@ -18,7 +18,9 @@ const patternA = scoreQuiz({
   q9: "q9-a",
 });
 assert(patternA.rawScore === 7, `expected raw 7, got ${patternA.rawScore}`);
-assert(patternA.score === 16, `expected normalized 16, got ${patternA.score}`);
+assert(patternA.normalizedScore === 16, `expected normalized 16, got ${patternA.normalizedScore}`);
+assert(patternA.score === 55, `expected display score 55, got ${patternA.score}`);
+assert(patternA.score >= 47, "display score must be at least 47");
 assert(patternA.gumTagScore === 0, `expected gum score 0, got ${patternA.gumTagScore}`);
 assert(patternA.pattern === "A", `expected pattern A, got ${patternA.pattern}`);
 
@@ -34,7 +36,8 @@ const patternB = scoreQuiz({
   q9: "q9-a",
 });
 assert(patternB.rawScore === 8, `expected raw 8, got ${patternB.rawScore}`);
-assert(patternB.score === 18, `expected normalized 18, got ${patternB.score}`);
+assert(patternB.normalizedScore === 18, `expected normalized 18, got ${patternB.normalizedScore}`);
+assert(patternB.score === 57, `expected display score 57, got ${patternB.score}`);
 assert(patternB.gumTagScore === 0, `expected gum score 0, got ${patternB.gumTagScore}`);
 assert(patternB.pattern === "B", `expected pattern B from normalized score, got ${patternB.pattern}`);
 
@@ -77,5 +80,20 @@ const bleeding = scoreQuiz({
   q9: "q9-d",
 });
 assert(bleeding.pattern === "C", `expected bleeding red flag to force pattern C, got ${bleeding.pattern}`);
+
+const lowest = scoreQuiz({
+  q1: "q1-a",
+  q2: "q2-a",
+  q3: "q3-a",
+  q4: "q4-a",
+  q5: "q5-a",
+  q6: "q6-a",
+  q7: "q7-c",
+  q8: "q8-a",
+  q9: "q9-a",
+});
+assert(lowest.rawScore === 0, `expected raw 0, got ${lowest.rawScore}`);
+assert(lowest.score === 47, `expected minimum display score 47, got ${lowest.score}`);
+assert(lowest.pattern === "A", `expected lowest answers to stay pattern A, got ${lowest.pattern}`);
 
 console.log("Scoring checks passed.");
