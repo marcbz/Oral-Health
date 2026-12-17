@@ -11,7 +11,6 @@ import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { StoryPlaceholders } from "@/components/quiz/StoryPlaceholders";
 import { TeaserResult } from "@/components/quiz/TeaserResult";
 import { Button } from "@/components/ui/Button";
-import { Disclaimer } from "@/components/ui/Disclaimer";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
@@ -312,10 +311,6 @@ export function QuizShell() {
                 <Button type="button" onClick={beginIntro}>
                   See What My Breath Is Telling Me
                 </Button>
-              </div>
-
-              <div className="mt-10">
-                <Disclaimer />
               </div>
             </motion.div>
           ) : null}

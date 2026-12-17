@@ -3,7 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { ExitIntentPopup } from "@/components/result/ExitIntentPopup";
 import { ProductBridge } from "@/components/result/ProductBridge";
-import { Disclaimer } from "@/components/ui/Disclaimer";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { isPatternId } from "@/lib/quiz/patterns";
@@ -44,9 +43,6 @@ export function OfferView() {
         ) : null}
         <div className="mt-8">
           <ProductBridge pattern={pattern} score={score} firstName={firstName} />
-        </div>
-        <div className="mt-8">
-          <Disclaimer />
         </div>
       </main>
       <SiteFooter />
