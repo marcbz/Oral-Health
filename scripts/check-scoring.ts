@@ -1,4 +1,4 @@
-import { scoreQuiz } from "../lib/quiz/scoring";
+import { scoreQuiz, scoreRating } from "../lib/quiz/scoring";
 
 function assert(condition: boolean, message: string) {
   if (!condition) {
@@ -95,5 +95,28 @@ const lowest = scoreQuiz({
 assert(lowest.rawScore === 0, `expected raw 0, got ${lowest.rawScore}`);
 assert(lowest.score === 47, `expected minimum display score 47, got ${lowest.score}`);
 assert(lowest.pattern === "A", `expected lowest answers to stay pattern A, got ${lowest.pattern}`);
+assert(scoreRating(lowest.score) === "Raised", `expected lowest rating Raised, got ${scoreRating(lowest.score)}`);
+assert(scoreRating(patternA.score) === "Raised", `expected pattern A rating Raised, got ${scoreRating(patternA.score)}`);
+assert(scoreRating(59) === "Raised", `expected 59 to stay Raised, got ${scoreRating(59)}`);
+assert(scoreRating(60) === "Bad", `expected 60 to be Bad, got ${scoreRating(60)}`);
+assert(scoreRating(74) === "Bad", `expected 74 to stay Bad, got ${scoreRating(74)}`);
+assert(scoreRating(75) === "Worse", `expected 75 to be Worse, got ${scoreRating(75)}`);
+assert(scoreRating(89) === "Worse", `expected 89 to stay Worse, got ${scoreRating(89)}`);
+assert(scoreRating(90) === "Worst", `expected 90 to be Worst, got ${scoreRating(90)}`);
+assert(scoreRating(100) === "Worst", `expected 100 to be Worst, got ${scoreRating(100)}`);
+
+const highest = scoreQuiz({
+  q1: "q1-d",
+  q2: "q2-d",
+  q3: "q3-c",
+  q4: "q4-d",
+  q5: "q5-d",
+  q6: "q6-d",
+  q7: "q7-d",
+  q8: "q8-d",
+  q9: "q9-d",
+});
+assert(highest.rawScore === 43, `expected highest raw 43, got ${highest.rawScore}`);
+assert(scoreRating(highest.score) === "Worst", `expected highest rating Worst, got ${scoreRating(highest.score)}`);
 
 console.log("Scoring checks passed.");

@@ -83,6 +83,13 @@ The number shown to the visitor is a concern score. It starts at 47 and rises wi
 
 `47 + Math.round((raw / 44) * 53)`
 
+The result and the locked reading show that number as a word rating. Because the displayed score starts at 47, the lowest rating is Raised:
+
+- 47–59: Raised
+- 60–74: Bad
+- 75–89: Worse
+- 90–100: Worst
+
 - Pattern C is forced when question 9 is pain or swelling, or a loose tooth or bleeding that will not stop.
 - Otherwise Pattern B is assigned when the gum-tag score is 8 or higher, or the normalized score is 18 or higher.
 - Otherwise the result is Pattern A.
