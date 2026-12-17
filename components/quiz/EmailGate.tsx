@@ -10,6 +10,7 @@ type EmailGateProps = {
   answers: QuizAnswers;
   pattern: PatternId;
   score: number;
+  initialName?: string;
   onSuccess: (firstName: string, developmentMessage?: string) => void;
 };
 
@@ -19,7 +20,7 @@ type FormValues = {
   consent: boolean;
 };
 
-export function EmailGate({ answers, pattern, score, onSuccess }: EmailGateProps) {
+export function EmailGate({ answers, pattern, score, initialName = "", onSuccess }: EmailGateProps) {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const {
@@ -27,7 +28,7 @@ export function EmailGate({ answers, pattern, score, onSuccess }: EmailGateProps
     handleSubmit,
     formState: { errors },
   } = useForm<FormValues>({
-    defaultValues: { name: "", email: "", consent: false },
+    defaultValues: { name: initialName, email: "", consent: false },
     mode: "onSubmit",
   });
 
@@ -73,9 +74,11 @@ export function EmailGate({ answers, pattern, score, onSuccess }: EmailGateProps
 
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-card bg-white p-5 shadow-card md:p-8">
-      <h2 className="font-serif text-[32px] leading-tight text-ink">Unlock your full result</h2>
+      <h2 className="font-serif text-[32px] leading-tight text-ink">
+        {initialName ? `${initialName}, your full result is ready.` : "Your full result is ready."}
+      </h2>
       <p className="mt-3 text-base text-muted md:text-lg">
-        Enter your first name and email to unlock your full result and receive your 7-day action plan.
+        Enter your email to unlock the pattern, the likely contributors, and your 7-day action plan.
       </p>
 
       <div className="mt-6">

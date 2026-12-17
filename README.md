@@ -2,7 +2,7 @@
 
 Mobile-first quiz funnel for an oral health brand. The free quiz is educational. It does not diagnose, cure, or treat gum disease, bad breath, or any medical condition.
 
-The paid follow-up product is the $27 digital PDF **The 30-Day Gum Health Reset**.
+The paid follow-up product is **The 30-Day Gum Health Reset**, shown at $27 with a compare-at price of $49. The code STAY10 is revealed only after a visitor tries to leave checkout.
 
 ## Local setup
 
@@ -69,7 +69,7 @@ Start the automation with **Subscriber joins a group**, using that same group. S
 3. Wait 1 day, then “It was not the mouthwash”.
 4. Wait 1 day, then “The unexpected win from tracking your gums”.
 5. Wait 1 day, then “The probiotic I hesitate to recommend”.
-6. Wait 2 days, then “Your $10 discount expires tonight”.
+6. Wait 2 days, then “Your $10 discount expires tonight”. Send STAY10 only in the exit-offer email, not in the first result email.
 
 Use conditional content or separate groups if Pattern A, Pattern B, and Pattern C need different sequences.
 

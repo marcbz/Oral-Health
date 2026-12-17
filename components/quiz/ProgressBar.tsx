@@ -16,7 +16,7 @@ export function ProgressBar({ current, total }: ProgressBarProps) {
       aria-label={`Question ${value} of ${total}`}
       className="h-2 w-full overflow-hidden rounded-full bg-mint"
     >
-      <div className="h-full rounded-full bg-teal transition-[width] duration-200" style={{ width: `${percent}%` }} />
+      <div className="h-full rounded-full bg-coral transition-[width] duration-200" style={{ width: `${percent}%` }} />
     </div>
   );
 }

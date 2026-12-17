@@ -4,8 +4,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EmailGate } from "@/components/quiz/EmailGate";
+import { GuideNote } from "@/components/quiz/GuideNote";
+import { NameStep } from "@/components/quiz/NameStep";
 import { ProgressBar } from "@/components/quiz/ProgressBar";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { StoryPlaceholders } from "@/components/quiz/StoryPlaceholders";
 import { TeaserResult } from "@/components/quiz/TeaserResult";
 import { Button } from "@/components/ui/Button";
 import { Disclaimer } from "@/components/ui/Disclaimer";
@@ -14,6 +17,8 @@ import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { TrustStrip } from "@/components/ui/TrustStrip";
 import { track } from "@/lib/analytics";
+import { progressWhisper } from "@/lib/quiz/curiosity";
+import { guideLine, personalizedPrompt } from "@/lib/quiz/personalize";
 import { questions, QUESTION_COUNT } from "@/lib/quiz/questions";
 import { scoreQuiz, type QuizAnswers } from "@/lib/quiz/scoring";
 import {
@@ -46,6 +51,7 @@ export function QuizShell() {
   const [phase, setPhase] = useState<QuizPhase>("landing");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
+  const [firstName, setFirstName] = useState("");
   const [devMessage, setDevMessage] = useState<string | null>(null);
   const advanceTimer = useRef<number | null>(null);
 
@@ -61,24 +67,21 @@ export function QuizShell() {
       setPhase(progress.phase === "landing" ? "landing" : progress.phase);
       setCurrentIndex(Math.min(progress.currentIndex, QUESTION_COUNT - 1));
       setAnswers(progress.answers ?? {});
+      setFirstName(progress.firstName ?? "");
     }
   }, [router]);
 
   useEffect(() => {
     if (phase === "landing") return;
-    writeProgress({ phase, currentIndex, answers });
-  }, [phase, currentIndex, answers]);
+    writeProgress({ phase, currentIndex, answers, firstName });
+  }, [phase, currentIndex, answers, firstName]);
 
   useEffect(() => {
     if (phase !== "quiz") return;
     track("QuizProgress", { question_number: currentIndex + 1 });
     const focusFirstAnswer = () => {
-      const question = questions[currentIndex];
-      const selected = answers[question.id];
-      const target = selected
-        ? document.querySelector<HTMLInputElement>(`input[name="${question.id}"][value="${selected}"]`)
-        : document.querySelector<HTMLInputElement>(`input[name="${question.id}"]`);
-      target?.focus();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      document.getElementById("question-title")?.focus({ preventScroll: true });
     };
     const frame = window.requestAnimationFrame(() => {
       window.requestAnimationFrame(focusFirstAnswer);
@@ -104,8 +107,13 @@ export function QuizShell() {
     }
   }, [answers]);
 
-  const startQuiz = () => {
+  const beginIntro = () => {
     track("QuizStart");
+    setPhase("intro");
+  };
+
+  const continueFromName = (name: string) => {
+    setFirstName(name);
     setPhase("quiz");
     setCurrentIndex(0);
   };
@@ -124,6 +132,7 @@ export function QuizShell() {
           ...result,
           answers: nextAnswers,
           unlocked: false,
+          firstName,
           completedAt: new Date().toISOString(),
         });
         setPhase("teaser");
@@ -144,21 +153,25 @@ export function QuizShell() {
       setCurrentIndex(QUESTION_COUNT - 1);
       return;
     }
-    if (currentIndex === 0) {
+    if (phase === "quiz" && currentIndex === 0) {
+      setPhase("intro");
+      return;
+    }
+    if (phase === "intro") {
       setPhase("landing");
       return;
     }
     setCurrentIndex((index) => index - 1);
   };
 
-  const unlockResult = (firstName: string, developmentMessage?: string) => {
+  const unlockResult = (name: string, developmentMessage?: string) => {
     if (!scored) return;
     track("Lead", { pattern: scored.pattern, score: scored.score });
     writeResult({
       ...scored,
       answers,
       unlocked: true,
-      firstName,
+      firstName: name,
       completedAt: new Date().toISOString(),
     });
     clearProgress();
@@ -177,6 +190,9 @@ export function QuizShell() {
         transition: { duration: 0.18 },
       };
 
+  const question = questions[currentIndex];
+  const answeredCount = questions.filter((item) => answers[item.id]).length;
+
   return (
     <div className="min-h-screen bg-paper">
       <a href="#main" className="skip-link">
@@ -190,17 +206,23 @@ export function QuizShell() {
               <button
                 type="button"
                 onClick={goBack}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl text-teal shadow-soft hover:bg-mint"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl text-coral shadow-soft hover:bg-blush"
                 aria-label="Go back"
               >
                 ←
               </button>
               <p className="text-base font-medium text-ink">
-                {phase === "quiz" ? `Question ${currentIndex + 1} of ${QUESTION_COUNT}` : "Your result"}
+                {phase === "quiz"
+                  ? `Question ${currentIndex + 1} of ${QUESTION_COUNT}`
+                  : phase === "intro"
+                    ? "Just your name"
+                    : "Your result"}
               </p>
             </div>
-            <ProgressBar current={phase === "quiz" ? currentIndex + 1 : QUESTION_COUNT} total={QUESTION_COUNT} />
-            <p className="mt-2 text-sm text-muted">Your answers are private.</p>
+            <ProgressBar current={phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : QUESTION_COUNT} total={QUESTION_COUNT} />
+            <p className="mt-2 text-sm text-muted">
+              {phase === "quiz" ? progressWhisper(answeredCount, QUESTION_COUNT) : "Your answers stay private."}
+            </p>
           </div>
         ) : null}
 
@@ -209,7 +231,7 @@ export function QuizShell() {
             <motion.div key="landing" {...motionProps}>
               <section className="grid items-center gap-8 md:grid-cols-[1.05fr_0.95fr]">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal">
+                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-coral">
                     Free 60-second oral health check
                   </p>
                   <h1 className="mt-3 font-serif text-[32px] leading-[1.1] text-ink md:text-[52px]">
@@ -219,10 +241,10 @@ export function QuizShell() {
                     You check it before you speak. You turn slightly away. You rinse, and the worry comes back before the meeting is over.
                   </p>
                   <p className="mt-3 hidden text-[17px] leading-relaxed text-muted md:block md:text-[19px]">
-                    Answer a few quick questions and see whether your breath or gums look more like a habit pattern, a gum and tongue pattern, or something a dentist should check.
+                    A short, personal check. One question at a time. You leave knowing whether this looks more like a habit pattern, a gum and tongue pattern, or something a dentist should check.
                   </p>
                   <div className="mt-6 hidden md:block">
-                    <Button type="button" onClick={startQuiz}>
+                    <Button type="button" onClick={beginIntro}>
                       See What My Breath Is Telling Me
                     </Button>
                     <p className="mt-3 text-base text-muted">
@@ -232,22 +254,40 @@ export function QuizShell() {
                 </div>
                 <SafeImage
                   src="/images/quiz-hero-placeholder.jpg"
-                  alt="Woman checking her oral health routine at home"
+                  alt="Placeholder illustration for the oral health check"
                   width={1600}
                   height={1200}
                   priority
                   sizes="(max-width: 767px) 100vw, 360px"
-                  className="aspect-[16/9] h-auto max-h-28 w-full rounded-[24px] object-cover md:max-h-none md:aspect-[4/3]"
+                  className="aspect-[16/9] h-auto max-h-28 w-full rounded-[24px] object-cover object-[72%_center] md:max-h-none md:aspect-[4/3] md:object-center"
                 />
               </section>
 
-              <p className="mt-4 text-base text-muted md:hidden">
+              <p className="mt-3 text-base text-muted md:hidden">
                 About 60 seconds. Private. No diagnosis. Just the pattern and a clear next step.
               </p>
 
               <div className="mt-5 md:mt-8">
                 <TrustStrip />
               </div>
+
+              <section className="mt-52 rounded-card bg-white p-5 shadow-card md:mt-12 md:p-8">
+                <div className="flex items-start gap-4">
+                  <SafeImage
+                    src="/images/avatar-guide-placeholder.png"
+                    alt="Placeholder guide avatar"
+                    width={512}
+                    height={512}
+                    className="h-16 w-16 rounded-full object-cover"
+                  />
+                  <div>
+                    <h2 className="font-serif text-2xl text-ink">A calm guide, not a lecture</h2>
+                    <p className="mt-2 text-base text-muted md:text-lg">
+                      The check asks your name, then one question at a time. Each answer shapes the next question, so the result feels like it is about you.
+                    </p>
+                  </div>
+                </div>
+              </section>
 
               <section className="mt-14">
                 <h2 className="font-serif text-[32px] leading-tight text-ink md:text-[40px]">
@@ -259,15 +299,17 @@ export function QuizShell() {
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (
                     <article key={card.title} className="rounded-card bg-white p-5 shadow-card">
-                      <h3 className="font-serif text-2xl text-teal">{card.title}</h3>
+                      <h3 className="font-serif text-2xl text-coral">{card.title}</h3>
                       <p className="mt-2 text-base text-muted md:text-lg">{card.body}</p>
                     </article>
                   ))}
                 </div>
               </section>
 
+              <StoryPlaceholders />
+
               <div className="mt-8 hidden md:block">
-                <Button type="button" onClick={startQuiz}>
+                <Button type="button" onClick={beginIntro}>
                   See What My Breath Is Telling Me
                 </Button>
               </div>
@@ -278,11 +320,19 @@ export function QuizShell() {
             </motion.div>
           ) : null}
 
+          {phase === "intro" ? (
+            <motion.div key="intro" {...motionProps}>
+              <NameStep initialName={firstName} onContinue={continueFromName} />
+            </motion.div>
+          ) : null}
+
           {phase === "quiz" ? (
-            <motion.div key={questions[currentIndex].id} {...motionProps}>
+            <motion.div key={question.id} {...motionProps}>
+              <GuideNote line={guideLine(firstName, currentIndex, answers)} />
               <QuestionCard
-                question={questions[currentIndex]}
-                selectedId={answers[questions[currentIndex].id]}
+                question={{ ...question, prompt: personalizedPrompt(question, firstName) }}
+                selectedId={answers[question.id]}
+                leadIn={currentIndex === QUESTION_COUNT - 1 ? "One last look before your result." : undefined}
                 onSelect={selectAnswer}
               />
             </motion.div>
@@ -290,7 +340,12 @@ export function QuizShell() {
 
           {phase === "teaser" && scored ? (
             <motion.div key="teaser" {...motionProps}>
-              <TeaserResult pattern={scored.pattern} score={scored.score} onUnlock={() => setPhase("gate")} />
+              <TeaserResult
+                pattern={scored.pattern}
+                score={scored.score}
+                firstName={firstName}
+                onUnlock={() => setPhase("gate")}
+              />
             </motion.div>
           ) : null}
 
@@ -300,6 +355,7 @@ export function QuizShell() {
                 answers={answers}
                 pattern={scored.pattern}
                 score={scored.score}
+                initialName={firstName}
                 onSuccess={unlockResult}
               />
               {devMessage ? (
@@ -311,8 +367,8 @@ export function QuizShell() {
       </main>
 
       {phase === "landing" ? (
-        <div className="fixed inset-x-0 bottom-0 border-t border-teal/10 bg-white/95 p-3 md:hidden">
-          <Button type="button" className="w-full" onClick={startQuiz}>
+        <div className="fixed inset-x-0 bottom-0 border-t border-coral/10 bg-white/95 p-3 md:hidden">
+          <Button type="button" className="w-full" onClick={beginIntro}>
             See What My Breath Is Telling Me
           </Button>
         </div>

@@ -18,14 +18,14 @@ export function ResultSummary({ pattern, score, firstName }: ResultSummaryProps)
 
   return (
     <section className="rounded-card bg-white p-5 shadow-card md:p-8">
-      <p className="text-sm font-semibold uppercase tracking-wide text-teal">Your oral health pattern</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-coral">Your oral health pattern</p>
       <h1 className="mt-2 font-serif text-[32px] leading-tight text-ink md:text-[48px]">{details.painHeadline}</h1>
-      <p className="mt-3 font-serif text-2xl text-teal">{details.name}</p>
+      <p className="mt-3 font-serif text-2xl text-coral">{details.name}</p>
       {firstName ? <p className="mt-2 text-base text-muted">Prepared for {firstName}.</p> : null}
       <div className="mt-5 flex flex-wrap items-end gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-muted">Concern score</p>
-          <p className="font-serif text-5xl text-teal" aria-label={`Concern score ${score} out of 100`}>
+          <p className="font-serif text-5xl text-coral" aria-label={`Concern score ${score} out of 100`}>
             {score}/100
           </p>
         </div>

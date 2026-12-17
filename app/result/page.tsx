@@ -5,12 +5,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ExitIntentPopup } from "@/components/result/ExitIntentPopup";
 import { ProductBridge } from "@/components/result/ProductBridge";
 import { ResultSummary } from "@/components/result/ResultSummary";
+import { StoryPlaceholders } from "@/components/quiz/StoryPlaceholders";
 import { Button } from "@/components/ui/Button";
 import { Disclaimer } from "@/components/ui/Disclaimer";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { track } from "@/lib/analytics";
-import { buildCheckoutUrl, DISCOUNT_CODE } from "@/lib/checkout";
+import { buildCheckoutUrl } from "@/lib/checkout";
 import { isPatternId, patterns, type PatternId } from "@/lib/quiz/patterns";
 import { answersAreComplete, scoreQuiz } from "@/lib/quiz/scoring";
 import {
@@ -76,7 +77,7 @@ function ResultClient() {
   };
 
   return (
-    <div className="min-h-screen bg-paper pb-24 md:pb-0">
+    <div className="min-h-screen bg-paper pb-36 md:pb-0">
       <SiteHeader />
       <main className="mx-auto w-full max-w-sales px-4 pb-28 pt-8 md:px-6 md:pb-16">
         <ResultSummary pattern={result.pattern} score={result.score} firstName={result.firstName} />
@@ -97,8 +98,15 @@ function ResultClient() {
           <p className="mt-3 text-[17px] text-ink md:text-lg">{details.freeNextStep}</p>
         </section>
 
+        <StoryPlaceholders />
+
         <div className="mt-6">
-          <ProductBridge pattern={result.pattern} score={result.score} bridgeCopy={details.productBridge} />
+          <ProductBridge
+            pattern={result.pattern}
+            score={result.score}
+            bridgeCopy={details.productBridge}
+            firstName={result.firstName}
+          />
         </div>
 
         <div className="mt-8">
@@ -108,18 +116,17 @@ function ResultClient() {
         <button
           type="button"
           onClick={retake}
-          className="mt-6 text-base font-medium text-teal underline-offset-4 hover:underline"
+          className="mt-6 text-base font-medium text-coral underline-offset-4 hover:underline"
         >
           Retake the quiz
         </button>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-teal/10 bg-white/95 p-3 md:hidden">
+      <div className="fixed inset-x-0 bottom-0 border-t border-coral/10 bg-white/95 p-3 md:hidden">
         <Button
           href={buildCheckoutUrl({
             pattern: result.pattern,
             score: result.score,
-            coupon: DISCOUNT_CODE,
           })}
           className="w-full"
           onClick={() => {
@@ -127,16 +134,18 @@ function ResultClient() {
             track("InitiateCheckout", {
               pattern: result.pattern,
               score: result.score,
-              discount_code: DISCOUNT_CODE,
             });
           }}
         >
-          See How the 30-Day Reset Works
+          Get the Reset for $27
         </Button>
+        <p className="mt-1 text-center text-sm text-muted">
+          <span className="line-through">$49</span> · one-time PDF
+        </p>
       </div>
 
       <SiteFooter />
-      <ExitIntentPopup pattern={result.pattern} score={result.score} />
+      <ExitIntentPopup pattern={result.pattern} score={result.score} reveal="after-checkout-attempt" />
     </div>
   );
 }
