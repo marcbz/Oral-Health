@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <LegalPage title="Medical disclaimer" showFooterDisclaimer={false}>
+    <LegalPage title="Medical disclaimer">
       <p>{MEDICAL_DISCLAIMER}</p>
       <p>
         The quiz sorts answers into educational patterns: a habit and dry mouth pattern, a gum and tongue pattern, or a pattern that should be checked by a dentist. Those labels are not diagnoses.

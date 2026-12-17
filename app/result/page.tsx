@@ -141,13 +141,13 @@ function ResultClient() {
       </main>
 
       {showSticky ? (
-      <div className="fixed inset-x-0 bottom-0 border-t border-coral/15 bg-night/95 p-3 md:hidden">
+      <div className="fixed inset-x-0 bottom-0 overflow-visible border-t border-coral/15 bg-night/95 p-3 md:hidden">
         <Button
           href={buildCheckoutUrl({
             pattern: result.pattern,
             score: result.score,
           })}
-          className="w-full"
+          className="cta-breathe w-full"
           onClick={() => {
             writeSessionFlag(CHECKOUT_CLICKED_KEY);
             track("InitiateCheckout", {
