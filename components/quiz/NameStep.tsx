@@ -28,7 +28,7 @@ export function NameStep({ initialName = "", onContinue }: NameStepProps) {
   };
 
   return (
-    <form onSubmit={submit} className="rounded-card bg-white p-5 shadow-card md:p-8">
+    <form onSubmit={submit} className="rounded-card bg-panel p-5 shadow-card md:p-8">
       <div className="flex items-center gap-3">
         <SafeImage
           src="/images/avatar-guide-placeholder.png"
@@ -53,7 +53,7 @@ export function NameStep({ initialName = "", onContinue }: NameStepProps) {
         autoComplete="given-name"
         value={name}
         onChange={(event) => setName(event.target.value)}
-        className="min-h-12 w-full rounded-2xl border border-coral/20 bg-paper px-4 text-base text-ink"
+          className="min-h-12 w-full rounded-2xl border border-coral/25 bg-night px-4 text-base text-ink"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? "quiz-first-name-error" : undefined}
       />

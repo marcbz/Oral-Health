@@ -29,7 +29,7 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center bg-gradient-to-br from-mint via-white to-paper px-6 text-center text-base font-medium text-teal ${className}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-blush via-panel to-night px-6 text-center text-base font-medium text-coral ${className}`}
       >
         {alt}
       </div>

@@ -81,7 +81,7 @@ function ResultClient() {
       <main className="mx-auto w-full max-w-sales px-4 pb-28 pt-8 md:px-6 md:pb-16">
         <ResultSummary pattern={result.pattern} score={result.score} firstName={result.firstName} />
 
-        <section className="mt-6 rounded-card bg-white p-5 shadow-card md:p-8">
+        <section className="mt-6 rounded-card bg-panel p-5 shadow-card md:p-8">
           <h2 className="font-serif text-[32px] text-ink">Your 3 likely contributors</h2>
           <ul className="mt-4 space-y-3">
             {details.contributors.map((item) => (
@@ -117,7 +117,7 @@ function ResultClient() {
         </button>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-coral/10 bg-white/95 p-3 md:hidden">
+      <div className="fixed inset-x-0 bottom-0 border-t border-coral/15 bg-night/95 p-3 md:hidden">
         <Button
           href={buildCheckoutUrl({
             pattern: result.pattern,

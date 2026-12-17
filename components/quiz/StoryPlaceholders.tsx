@@ -27,7 +27,7 @@ export function StoryPlaceholders() {
       </p>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {stories.map((story) => (
-          <article key={story.image} className="rounded-card bg-white p-5 shadow-card">
+          <article key={story.image} className="rounded-card bg-panel p-5 shadow-card">
             <SafeImage
               src={story.image}
               alt={story.alt}

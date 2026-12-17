@@ -9,13 +9,16 @@ export const EXIT_DISMISSED_KEY = "oral-health-exit-dismissed";
 export const CHECKOUT_CLICKED_KEY = "oral-health-checkout-clicked";
 export const COUPON_KEY = "oral-health-coupon";
 
-export type QuizPhase = "landing" | "intro" | "quiz" | "teaser" | "gate";
+export type QuizPhase = "landing" | "intro" | "quiz" | "pause" | "analyzing" | "teaser" | "gate";
+
+export type QuizPause = "deeper" | "recap";
 
 export type QuizProgress = {
   phase: QuizPhase;
   currentIndex: number;
   answers: QuizAnswers;
   firstName?: string;
+  pause?: QuizPause;
 };
 
 export type StoredResult = {

@@ -73,12 +73,12 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-card bg-white p-5 shadow-card md:p-8">
-      <h2 className="font-serif text-[32px] leading-tight text-ink">
-        {initialName ? `${initialName}, your full result is ready.` : "Your full result is ready."}
+    <form onSubmit={onSubmit} noValidate className="rounded-card bg-panel p-5 shadow-card md:p-8">
+      <h2 className="font-serif text-[34px] leading-tight text-ink">
+        {initialName ? `${initialName}, open the full reading.` : "Open the full reading."}
       </h2>
       <p className="mt-3 text-base text-muted md:text-lg">
-        Enter your email to unlock the pattern, the likely contributors, and your 7-day action plan.
+        Enter your real first name and the email you actually check. That is where the full answer, the likely contributors, and the 7-day plan will be tied to you.
       </p>
 
       <div className="mt-6">
@@ -88,7 +88,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
         <input
           id="first-name"
           autoComplete="given-name"
-          className="min-h-12 w-full rounded-2xl border border-teal/15 bg-paper px-4 text-base text-ink"
+          className="min-h-12 w-full rounded-2xl border border-coral/25 bg-night px-4 text-base text-ink"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "first-name-error" : undefined}
           {...register("name", {
@@ -111,7 +111,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
           id="email"
           type="email"
           autoComplete="email"
-          className="min-h-12 w-full rounded-2xl border border-teal/15 bg-paper px-4 text-base text-ink"
+          className="min-h-12 w-full rounded-2xl border border-coral/25 bg-night px-4 text-base text-ink"
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email", {
@@ -155,10 +155,10 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
 
       <div className="mt-6">
         <Button type="submit" className="w-full" disabled={submitting}>
-          {submitting ? "Saving your result…" : "Show My Full Result"}
+          {submitting ? "Opening your reading…" : "Send me the full reading"}
         </Button>
       </div>
-      <p className="mt-3 text-base text-muted">We will not sell your email. No spam. Unsubscribe anytime.</p>
+      <p className="mt-3 text-base text-muted">Use an inbox you check. We will not sell your email. Unsubscribe anytime.</p>
     </form>
   );
 }

@@ -8,16 +8,16 @@ type ResultSummaryProps = {
 };
 
 const toneClass = {
-  green: "bg-[#E5F4EC] text-success",
-  amber: "bg-[#FBF3E4] text-[#7A4E10]",
-  red: "bg-[#FDECEC] text-urgent",
+  green: "bg-[#1E3A2C] text-success",
+  amber: "bg-blush text-coral",
+  red: "bg-[#3A1C1C] text-urgent",
 };
 
 export function ResultSummary({ pattern, score, firstName }: ResultSummaryProps) {
   const details = patterns[pattern];
 
   return (
-    <section className="rounded-card bg-white p-5 shadow-card md:p-8">
+    <section className="rounded-card bg-panel p-5 shadow-card md:p-8">
       <p className="text-sm font-semibold uppercase tracking-wide text-coral">Your oral health pattern</p>
       <h1 className="mt-2 font-serif text-[32px] leading-tight text-ink md:text-[48px]">{details.painHeadline}</h1>
       <p className="mt-3 font-serif text-2xl text-coral">{details.name}</p>
