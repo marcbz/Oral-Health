@@ -1,3 +1,4 @@
+import { ScoreRating } from "@/components/result/ScoreRating";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { patterns, type PatternId } from "@/lib/quiz/patterns";
 
@@ -22,18 +23,15 @@ export function ResultSummary({ pattern, score, firstName }: ResultSummaryProps)
       <h1 className="mt-2 font-serif text-[32px] leading-tight text-ink md:text-[48px]">{details.painHeadline}</h1>
       <p className="mt-3 font-serif text-2xl text-coral">{details.name}</p>
       {firstName ? <p className="mt-2 text-base text-muted">Prepared for {firstName}.</p> : null}
-      <div className="mt-5 flex flex-wrap items-end gap-4">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-muted">Concern score</p>
-          <p className="font-serif text-5xl text-coral" aria-label={`Concern score ${score} out of 100`}>
-            {score}/100
-          </p>
-        </div>
+      <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
+        <ScoreRating score={score} />
         <span className={`rounded-full px-3 py-1 text-sm font-semibold ${toneClass[details.tone]}`}>
           {details.name}
         </span>
       </div>
-      <p className="mt-3 text-base text-muted">This concern score is based on your answers. The scale on this check starts at 47.</p>
+      <p className="mt-3 text-base text-muted">
+        This rating is based on your answers. Raised, Bad, Worse, and Worst describe the concern score. The number starts at 47.
+      </p>
       <p className="mt-4 text-[17px] leading-relaxed text-ink md:text-lg">{details.painPoint}</p>
       <p className="mt-3 text-[17px] leading-relaxed text-muted md:text-lg">{details.summary}</p>
       <SafeImage

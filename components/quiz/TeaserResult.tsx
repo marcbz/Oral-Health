@@ -1,5 +1,6 @@
 "use client";
 
+import { ScoreRating } from "@/components/result/ScoreRating";
 import { Button } from "@/components/ui/Button";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { patterns, type PatternId } from "@/lib/quiz/patterns";
@@ -35,14 +36,12 @@ export function TeaserResult({ pattern, score, firstName, onUnlock }: TeaserResu
           <p className="mt-1 font-serif text-3xl text-coral">{details.name}</p>
         </div>
         <div className="rounded-[22px] bg-panel p-4">
-          <p className="text-sm text-muted">Concern score</p>
-          <p className="mt-1 font-serif text-4xl text-ink" aria-label={`Concern score ${score} out of 100`}>
-            {score}
-            <span className="text-2xl text-muted">/100</span>
-          </p>
+          <ScoreRating score={score} size="teaser" />
         </div>
       </div>
-      <p className="mt-3 text-sm text-muted">This concern score is based on your answers. The scale on this check starts at 47.</p>
+      <p className="mt-3 text-sm text-muted">
+        This rating is based on your answers. Raised, Bad, Worse, and Worst describe the concern score. The number starts at 47.
+      </p>
 
       <div className="relative mt-6 overflow-hidden rounded-[24px]">
         <SafeImage

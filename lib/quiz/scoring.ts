@@ -20,6 +20,17 @@ export function toDisplayScore(rawScore: number): number {
   return Math.min(100, Math.max(MIN_DISPLAY_SCORE, scaled));
 }
 
+export const SCORE_RATINGS = ["Raised", "Bad", "Worse", "Worst"] as const;
+
+export type ScoreRatingLabel = (typeof SCORE_RATINGS)[number];
+
+export function scoreRating(score: number): ScoreRatingLabel {
+  if (score >= 90) return "Worst";
+  if (score >= 75) return "Worse";
+  if (score >= 60) return "Bad";
+  return "Raised";
+}
+
 export function answersAreComplete(answers: QuizAnswers): boolean {
   return questions.every((question) => Boolean(getOption(question.id, answers[question.id] ?? "")));
 }
