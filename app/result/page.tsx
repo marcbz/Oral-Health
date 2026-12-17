@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ExitIntentPopup } from "@/components/result/ExitIntentPopup";
 import { ProductBridge } from "@/components/result/ProductBridge";
@@ -27,6 +27,8 @@ function ResultClient() {
   const searchParams = useSearchParams();
   const [result, setResult] = useState<StoredResult | null>(null);
   const [ready, setReady] = useState(false);
+  const [showSticky, setShowSticky] = useState(false);
+  const reachedNextStep = useRef(false);
 
   useEffect(() => {
     const stored = readResult();
@@ -58,6 +60,27 @@ function ResultClient() {
     track("ViewContent", { pattern: next.pattern, score: next.score });
   }, [router, searchParams]);
 
+  useEffect(() => {
+    if (!ready) return;
+    const target = document.getElementById("result-next-step");
+    if (!target) return;
+
+    const update = () => {
+      const top = target.getBoundingClientRect().top;
+      if (top < window.innerHeight - 72) reachedNextStep.current = true;
+      if (top > window.innerHeight) reachedNextStep.current = false;
+      setShowSticky(reachedNextStep.current && window.innerWidth < 768);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [ready]);
+
   if (!ready || !result) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-paper text-muted">
@@ -76,7 +99,7 @@ function ResultClient() {
   };
 
   return (
-    <div className="min-h-screen bg-paper pb-36 md:pb-0">
+    <div className={`min-h-screen bg-paper md:pb-0 ${showSticky ? "pb-36" : ""}`}>
       <SiteHeader />
       <main className="mx-auto w-full max-w-sales px-4 pb-28 pt-8 md:px-6 md:pb-16">
         <ResultSummary pattern={result.pattern} score={result.score} firstName={result.firstName} />
@@ -117,6 +140,7 @@ function ResultClient() {
         </button>
       </main>
 
+      {showSticky ? (
       <div className="fixed inset-x-0 bottom-0 border-t border-coral/15 bg-night/95 p-3 md:hidden">
         <Button
           href={buildCheckoutUrl({
@@ -138,6 +162,7 @@ function ResultClient() {
           <span className="line-through">$49</span> · one-time PDF
         </p>
       </div>
+      ) : null}
 
       <SiteFooter />
       <ExitIntentPopup pattern={result.pattern} score={result.score} reveal="after-checkout-attempt" />
