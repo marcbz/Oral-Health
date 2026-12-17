@@ -34,7 +34,7 @@ export function ProductBridge({ pattern, score, bridgeCopy, firstName }: Product
   };
 
   return (
-    <section className="overflow-hidden rounded-card bg-panel shadow-card">
+    <section id="result-next-step" className="overflow-hidden rounded-card bg-panel shadow-card">
       <div className="bg-[#2A1C14] px-5 py-6 text-ink md:px-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-coral">Your next step</p>
         <h2 className="mt-2 font-serif text-[32px] leading-tight md:text-[40px]">
