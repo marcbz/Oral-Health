@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnalyzingReading } from "@/components/quiz/AnalyzingReading";
 import { EmailGate } from "@/components/quiz/EmailGate";
 import { GuideNote } from "@/components/quiz/GuideNote";
 import { NameStep } from "@/components/quiz/NameStep";
+import { PauseCard } from "@/components/quiz/PauseCard";
 import { ProgressBar } from "@/components/quiz/ProgressBar";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { StoryPlaceholders } from "@/components/quiz/StoryPlaceholders";
@@ -26,6 +28,7 @@ import {
   readResult,
   writeProgress,
   writeResult,
+  type QuizPause,
   type QuizPhase,
 } from "@/lib/storage";
 
@@ -48,6 +51,7 @@ export function QuizShell() {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const [phase, setPhase] = useState<QuizPhase>("landing");
+  const [pause, setPause] = useState<QuizPause>("deeper");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [firstName, setFirstName] = useState("");
@@ -67,30 +71,36 @@ export function QuizShell() {
       setCurrentIndex(Math.min(progress.currentIndex, QUESTION_COUNT - 1));
       setAnswers(progress.answers ?? {});
       setFirstName(progress.firstName ?? "");
+      if (progress.pause) setPause(progress.pause);
     }
   }, [router]);
 
   useEffect(() => {
     if (phase === "landing") return;
-    writeProgress({ phase, currentIndex, answers, firstName });
-  }, [phase, currentIndex, answers, firstName]);
+    writeProgress({ phase, currentIndex, answers, firstName, pause });
+  }, [phase, currentIndex, answers, firstName, pause]);
+
+  useEffect(() => {
+    if (phase === "landing") return;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [phase, currentIndex, pause]);
 
   useEffect(() => {
     if (phase !== "quiz") return;
     track("QuizProgress", { question_number: currentIndex + 1 });
-    const focusFirstAnswer = () => {
+    const focusQuestion = () => {
       window.scrollTo({ top: 0, behavior: "auto" });
       document.getElementById("question-title")?.focus({ preventScroll: true });
     };
     const frame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(focusFirstAnswer);
+      window.requestAnimationFrame(focusQuestion);
     });
-    const timer = window.setTimeout(focusFirstAnswer, reduceMotion ? 0 : 240);
+    const timer = window.setTimeout(focusQuestion, reduceMotion ? 0 : 240);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [phase, currentIndex, answers, reduceMotion]);
+  }, [phase, currentIndex, reduceMotion]);
 
   useEffect(() => {
     return () => {
@@ -117,6 +127,10 @@ export function QuizShell() {
     setCurrentIndex(0);
   };
 
+  const finishAnalyzing = useCallback(() => {
+    setPhase("teaser");
+  }, []);
+
   const selectAnswer = (optionId: string) => {
     const question = questions[currentIndex];
     const nextAnswers = { ...answers, [question.id]: optionId };
@@ -134,11 +148,21 @@ export function QuizShell() {
           firstName,
           completedAt: new Date().toISOString(),
         });
-        setPhase("teaser");
+        setPhase("analyzing");
+        return;
+      }
+      if (currentIndex === 2 || currentIndex === 5) {
+        setPause(currentIndex === 2 ? "deeper" : "recap");
+        setPhase("pause");
         return;
       }
       setCurrentIndex((index) => index + 1);
-    }, 250);
+    }, 280);
+  };
+
+  const continueFromPause = () => {
+    setPhase("quiz");
+    setCurrentIndex(pause === "deeper" ? 3 : 6);
   };
 
   const goBack = () => {
@@ -147,13 +171,22 @@ export function QuizShell() {
       setPhase("teaser");
       return;
     }
-    if (phase === "teaser") {
+    if (phase === "teaser" || phase === "analyzing") {
       setPhase("quiz");
       setCurrentIndex(QUESTION_COUNT - 1);
       return;
     }
+    if (phase === "pause") {
+      setPhase("quiz");
+      return;
+    }
     if (phase === "quiz" && currentIndex === 0) {
       setPhase("intro");
+      return;
+    }
+    if (phase === "quiz" && (currentIndex === 3 || currentIndex === 6)) {
+      setPause(currentIndex === 3 ? "deeper" : "recap");
+      setPhase("pause");
       return;
     }
     if (phase === "intro") {
@@ -183,14 +216,16 @@ export function QuizShell() {
   const motionProps = reduceMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 8 },
+        initial: { opacity: 0, y: 10 },
         animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -6 },
-        transition: { duration: 0.18 },
+        exit: { opacity: 0, y: -8 },
+        transition: { duration: 0.22 },
       };
 
   const question = questions[currentIndex];
   const answeredCount = questions.filter((item) => answers[item.id]).length;
+  const progressValue =
+    phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 3 : 6) : QUESTION_COUNT;
 
   return (
     <div className="min-h-screen bg-paper">
@@ -198,27 +233,29 @@ export function QuizShell() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-quiz px-4 pb-36 pt-8 md:px-6 md:pb-16">
-        {phase !== "landing" ? (
+      <main id="main" className="mx-auto w-full max-w-quiz px-4 pb-36 pt-6 md:px-6 md:pb-16">
+        {phase !== "landing" && phase !== "analyzing" ? (
           <div className="mb-6">
             <div className="mb-3 flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={goBack}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl text-coral shadow-soft hover:bg-blush"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-panel text-2xl text-coral shadow-soft hover:bg-blush"
                 aria-label="Go back"
               >
                 ←
               </button>
               <p className="text-base font-medium text-ink">
                 {phase === "quiz"
-                  ? `Question ${currentIndex + 1} of ${QUESTION_COUNT}`
+                  ? `${currentIndex + 1} / ${QUESTION_COUNT}`
                   : phase === "intro"
                     ? "Just your name"
-                    : "Your result"}
+                    : phase === "pause"
+                      ? "A pause, not another question"
+                      : "Your reading"}
               </p>
             </div>
-            <ProgressBar current={phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : QUESTION_COUNT} total={QUESTION_COUNT} />
+            <ProgressBar current={progressValue} total={QUESTION_COUNT} />
             <p className="mt-2 text-sm text-muted">
               {phase === "quiz" ? progressWhisper(answeredCount, QUESTION_COUNT) : "Your answers stay private."}
             </p>
@@ -230,17 +267,17 @@ export function QuizShell() {
             <motion.div key="landing" {...motionProps}>
               <section className="grid items-center gap-8 md:grid-cols-[1.05fr_0.95fr]">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-coral">
+                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
                     Free 60-second oral health check
                   </p>
-                  <h1 className="mt-3 font-serif text-[32px] leading-[1.1] text-ink md:text-[52px]">
-                    What Is Your Breath Trying to Tell You?
+                  <h1 className="mt-3 font-serif text-[40px] leading-[0.98] text-ink md:text-[64px]">
+                    What is your breath <span className="text-coral">trying to tell you?</span>
                   </h1>
                   <p className="mt-4 text-[17px] leading-relaxed text-ink md:text-[19px]">
                     You check it before you speak. You turn slightly away. You rinse, and the worry comes back before the meeting is over.
                   </p>
                   <p className="mt-3 hidden text-[17px] leading-relaxed text-muted md:block md:text-[19px]">
-                    A short, personal check. One question at a time. You leave knowing whether this looks more like a habit pattern, a gum and tongue pattern, or something a dentist should check.
+                    A short, personal check. Questions, then a pause, then the next clue. The full reading stays locked until you ask for it.
                   </p>
                   <div className="mt-6 hidden md:block">
                     <Button type="button" onClick={beginIntro}>
@@ -258,7 +295,7 @@ export function QuizShell() {
                   height={1200}
                   priority
                   sizes="(max-width: 767px) 100vw, 360px"
-                  className="aspect-[16/9] h-auto max-h-28 w-full rounded-[24px] object-cover object-[72%_center] md:max-h-none md:aspect-[4/3] md:object-center"
+                  className="aspect-[16/9] h-auto max-h-36 w-full rounded-[28px] object-cover object-[72%_center] md:max-h-none md:aspect-[4/3] md:object-center"
                 />
               </section>
 
@@ -270,7 +307,7 @@ export function QuizShell() {
                 <TrustStrip />
               </div>
 
-              <section className="mt-52 rounded-card bg-white p-5 shadow-card md:mt-12 md:p-8">
+              <section className="mt-52 rounded-card bg-panel p-5 shadow-card md:mt-12 md:p-8">
                 <div className="flex items-start gap-4">
                   <SafeImage
                     src="/images/avatar-guide-placeholder.png"
@@ -280,16 +317,16 @@ export function QuizShell() {
                     className="h-16 w-16 rounded-full object-cover"
                   />
                   <div>
-                    <h2 className="font-serif text-2xl text-ink">A calm guide, not a lecture</h2>
+                    <h2 className="font-serif text-3xl text-ink">Not just a list of questions</h2>
                     <p className="mt-2 text-base text-muted md:text-lg">
-                      The check asks your name, then one question at a time. Each answer shapes the next question, so the result feels like it is about you.
+                      The check asks your name, then moves between questions and short pauses, so each answer has somewhere to land.
                     </p>
                   </div>
                 </div>
               </section>
 
               <section className="mt-14">
-                <h2 className="font-serif text-[32px] leading-tight text-ink md:text-[40px]">
+                <h2 className="font-serif text-[34px] leading-tight text-ink md:text-[44px]">
                   Covering the smell does not answer why it keeps coming back.
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
@@ -297,8 +334,8 @@ export function QuizShell() {
                 </p>
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (
-                    <article key={card.title} className="rounded-card bg-white p-5 shadow-card">
-                      <h3 className="font-serif text-2xl text-coral">{card.title}</h3>
+                    <article key={card.title} className="rounded-card bg-panel p-5 shadow-card">
+                      <h3 className="font-serif text-3xl text-coral">{card.title}</h3>
                       <p className="mt-2 text-base text-muted md:text-lg">{card.body}</p>
                     </article>
                   ))}
@@ -327,9 +364,21 @@ export function QuizShell() {
               <QuestionCard
                 question={{ ...question, prompt: personalizedPrompt(question, firstName) }}
                 selectedId={answers[question.id]}
-                leadIn={currentIndex === QUESTION_COUNT - 1 ? "One last look before your result." : undefined}
+                leadIn={currentIndex === QUESTION_COUNT - 1 ? "One last look before your reading." : undefined}
                 onSelect={selectAnswer}
               />
+            </motion.div>
+          ) : null}
+
+          {phase === "pause" ? (
+            <motion.div key={pause} {...motionProps}>
+              <PauseCard pause={pause} firstName={firstName} answers={answers} onContinue={continueFromPause} />
+            </motion.div>
+          ) : null}
+
+          {phase === "analyzing" ? (
+            <motion.div key="analyzing" {...motionProps}>
+              <AnalyzingReading firstName={firstName} onDone={finishAnalyzing} />
             </motion.div>
           ) : null}
 
@@ -354,7 +403,7 @@ export function QuizShell() {
                 onSuccess={unlockResult}
               />
               {devMessage ? (
-                <p className="mt-4 rounded-2xl bg-white px-4 py-3 text-base text-muted shadow-soft">{devMessage}</p>
+                <p className="mt-4 rounded-2xl bg-panel px-4 py-3 text-base text-muted shadow-soft">{devMessage}</p>
               ) : null}
             </motion.div>
           ) : null}
@@ -362,7 +411,7 @@ export function QuizShell() {
       </main>
 
       {phase === "landing" ? (
-        <div className="fixed inset-x-0 bottom-0 border-t border-coral/10 bg-white/95 p-3 md:hidden">
+        <div className="fixed inset-x-0 bottom-0 border-t border-coral/15 bg-night/95 p-3 md:hidden">
           <Button type="button" className="w-full" onClick={beginIntro}>
             See What My Breath Is Telling Me
           </Button>

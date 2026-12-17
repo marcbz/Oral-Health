@@ -51,7 +51,7 @@ export function TrustStrip() {
       {items.map((item) => (
         <li
           key={item.label}
-          className="flex min-h-14 items-center gap-2 rounded-2xl bg-white px-3 py-2 text-sm font-medium text-teal shadow-soft md:min-h-16 md:gap-3 md:py-3 md:text-base"
+          className="flex min-h-14 items-center gap-2 rounded-2xl bg-panel px-3 py-2 text-sm font-medium text-coral shadow-soft md:min-h-16 md:gap-3 md:py-3 md:text-base"
         >
           <span className="text-teal">{item.icon}</span>
           <span>{item.label}</span>

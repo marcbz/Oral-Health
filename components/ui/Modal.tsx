@@ -61,7 +61,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 md:items-center md:p-6">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 md:items-center md:p-6">
       <button
         type="button"
         aria-label="Close offer"
@@ -73,7 +73,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-t-[24px] bg-white p-5 shadow-card md:rounded-card md:p-7"
+        className="relative z-10 max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-t-[24px] bg-panel p-5 shadow-card md:rounded-card md:p-7"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 id={titleId} className="font-serif text-[28px] leading-tight text-ink md:text-[32px]">

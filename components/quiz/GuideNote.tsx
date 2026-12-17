@@ -6,7 +6,7 @@ type GuideNoteProps = {
 
 export function GuideNote({ line }: GuideNoteProps) {
   return (
-    <div className="mb-4 flex items-start gap-3 rounded-card bg-white p-4 shadow-soft">
+    <div className="mb-4 flex items-start gap-3 rounded-card bg-panel p-4 shadow-soft">
       <SafeImage
         src="/images/avatar-guide-placeholder.png"
         alt=""

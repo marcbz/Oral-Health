@@ -34,16 +34,16 @@ export function ProductBridge({ pattern, score, bridgeCopy, firstName }: Product
   };
 
   return (
-    <section className="overflow-hidden rounded-card bg-white shadow-card">
-      <div className="bg-ink px-5 py-6 text-white md:px-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-blush">Your next step</p>
+    <section className="overflow-hidden rounded-card bg-panel shadow-card">
+      <div className="bg-[#2A1C14] px-5 py-6 text-ink md:px-8">
+        <p className="text-sm font-semibold uppercase tracking-wide text-coral">Your next step</p>
         <h2 className="mt-2 font-serif text-[32px] leading-tight md:text-[40px]">
           {firstName ? `${firstName}, keep the pattern from staying a guess.` : "Keep the pattern from staying a guess."}
         </h2>
-        <p className="mt-3 text-base text-white/80 md:text-lg">
+        <p className="mt-3 text-base text-muted md:text-lg">
           For this pattern, the next structured step is the 30-Day Gum Health Reset.
         </p>
-        {bridgeCopy ? <p className="mt-3 text-base text-white/75">{bridgeCopy}</p> : null}
+        {bridgeCopy ? <p className="mt-3 text-base text-muted">{bridgeCopy}</p> : null}
       </div>
 
       <div className="grid gap-6 p-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:p-8">

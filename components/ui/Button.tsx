@@ -5,9 +5,9 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-coral text-white hover:bg-[#9e3428] active:bg-[#8c2e24] shadow-soft",
+    "bg-gradient-to-r from-[#F0C27A] to-[#E0A45A] text-[#2A160C] hover:from-[#F6D094] hover:to-[#E8B56A] active:from-[#E0A45A] active:to-[#C98B3E] shadow-soft",
   secondary:
-    "bg-white text-ink border border-coral/20 hover:bg-blush active:bg-mint",
+    "bg-panel text-ink border border-coral/30 hover:bg-blush active:bg-mint",
   ghost: "bg-transparent text-coral hover:bg-blush active:bg-mint",
 };
 
