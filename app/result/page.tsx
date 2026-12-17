@@ -7,7 +7,6 @@ import { ProductBridge } from "@/components/result/ProductBridge";
 import { ResultSummary } from "@/components/result/ResultSummary";
 import { StoryPlaceholders } from "@/components/quiz/StoryPlaceholders";
 import { Button } from "@/components/ui/Button";
-import { Disclaimer } from "@/components/ui/Disclaimer";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { track } from "@/lib/analytics";
@@ -107,10 +106,6 @@ function ResultClient() {
             bridgeCopy={details.productBridge}
             firstName={result.firstName}
           />
-        </div>
-
-        <div className="mt-8">
-          <Disclaimer />
         </div>
 
         <button

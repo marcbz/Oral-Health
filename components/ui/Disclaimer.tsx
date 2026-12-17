@@ -3,6 +3,6 @@ export const MEDICAL_DISCLAIMER =
 
 export function Disclaimer({ className = "" }: { className?: string }) {
   return (
-    <p className={`text-base leading-relaxed text-muted ${className}`}>{MEDICAL_DISCLAIMER}</p>
+    <p className={`text-sm leading-snug text-muted ${className}`}>{MEDICAL_DISCLAIMER}</p>
   );
 }
