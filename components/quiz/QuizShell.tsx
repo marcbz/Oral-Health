@@ -411,8 +411,8 @@ export function QuizShell() {
       </main>
 
       {phase === "landing" ? (
-        <div className="fixed inset-x-0 bottom-0 border-t border-coral/15 bg-night/95 p-3 md:hidden">
-          <Button type="button" className="w-full" onClick={beginIntro}>
+        <div className="fixed inset-x-0 bottom-0 overflow-visible border-t border-coral/15 bg-night/95 p-3 md:hidden">
+          <Button type="button" className="cta-breathe w-full" onClick={beginIntro}>
             See What My Breath Is Telling Me
           </Button>
         </div>

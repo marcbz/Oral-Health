@@ -4,11 +4,9 @@ import { SiteHeader } from "@/components/ui/SiteHeader";
 export function LegalPage({
   title,
   children,
-  showFooterDisclaimer = true,
 }: {
   title: string;
   children: React.ReactNode;
-  showFooterDisclaimer?: boolean;
 }) {
   return (
     <div className="min-h-screen bg-paper">
@@ -22,7 +20,7 @@ export function LegalPage({
           </p>
         </article>
       </main>
-      <SiteFooter showDisclaimer={showFooterDisclaimer} />
+      <SiteFooter />
     </div>
   );
 }
