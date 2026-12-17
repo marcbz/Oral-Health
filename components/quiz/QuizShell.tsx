@@ -228,7 +228,7 @@ export function QuizShell() {
     phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 3 : 6) : QUESTION_COUNT;
 
   return (
-    <div className="min-h-screen bg-paper">
+    <div className={`min-h-screen bg-paper ${phase === "landing" ? "pb-24 md:pb-0" : ""}`}>
       <a href="#main" className="skip-link">
         Skip to content
       </a>

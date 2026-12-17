@@ -1,5 +1,6 @@
 "use client";
 
+import { PauseStories } from "@/components/quiz/PauseStories";
 import { Button } from "@/components/ui/Button";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { getOption, questions } from "@/lib/quiz/questions";
@@ -66,6 +67,8 @@ export function PauseCard({ pause, firstName, answers, onContinue }: PauseCardPr
       <div className="mt-6 rounded-card bg-blush p-4 text-base text-ink">
         Your answers stay private. Nothing here is a diagnosis. The full reading names the pattern, the likely contributors, and the next step.
       </div>
+
+      <PauseStories />
 
       <div className="mt-6">
         <Button type="button" className="w-full" onClick={onContinue}>
