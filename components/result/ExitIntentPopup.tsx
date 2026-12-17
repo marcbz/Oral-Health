@@ -6,6 +6,7 @@ import { Modal } from "@/components/ui/Modal";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { track } from "@/lib/analytics";
 import { buildCheckoutUrl, DISCOUNT_CODE } from "@/lib/checkout";
+import { EXIT_PRICE, LIST_PRICE, SALE_PRICE } from "@/lib/pricing";
 import type { PatternId } from "@/lib/quiz/patterns";
 import {
   CHECKOUT_CLICKED_KEY,
@@ -25,6 +26,7 @@ const FIFTEEN_MINUTES = 15 * 60 * 1000;
 type ExitIntentPopupProps = {
   pattern?: PatternId;
   score?: number;
+  reveal?: "checkout" | "after-checkout-attempt";
 };
 
 function formatRemaining(ms: number): string {
@@ -34,7 +36,7 @@ function formatRemaining(ms: number): string {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-export function ExitIntentPopup({ pattern, score }: ExitIntentPopupProps) {
+export function ExitIntentPopup({ pattern, score, reveal = "checkout" }: ExitIntentPopupProps) {
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [deadline, setDeadline] = useState<number | null>(null);
@@ -47,7 +49,7 @@ export function ExitIntentPopup({ pattern, score }: ExitIntentPopupProps) {
 
     const canShow = () => {
       if (!armed) return false;
-      if (readSessionFlag(CHECKOUT_CLICKED_KEY)) return false;
+      if (reveal === "after-checkout-attempt" && !readSessionFlag(CHECKOUT_CLICKED_KEY)) return false;
       if (readSessionFlag(EXIT_DISMISSED_KEY)) return false;
       if (readLocalFlag(EXIT_SEEN_KEY)) return false;
       return true;
@@ -90,17 +92,26 @@ export function ExitIntentPopup({ pattern, score }: ExitIntentPopupProps) {
       }
     };
 
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (reveal !== "after-checkout-attempt") return;
+      if (!readSessionFlag(CHECKOUT_CLICKED_KEY)) return;
+      const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (event.persisted || navigation?.type === "back_forward") openPopup();
+    };
+
     document.documentElement.addEventListener("mouseleave", onMouseLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("popstate", onPopState);
+    window.addEventListener("pageshow", onPageShow);
 
     return () => {
       window.clearTimeout(arm);
       document.documentElement.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("pageshow", onPageShow);
     };
-  }, []);
+  }, [reveal]);
 
   useEffect(() => {
     if (!open) return;
@@ -165,8 +176,8 @@ export function ExitIntentPopup({ pattern, score }: ExitIntentPopupProps) {
           className="h-20 w-20 object-contain"
         />
         <div>
-          <p className="font-serif text-2xl text-teal">Your price today: $17 instead of $27.</p>
-          <p className="text-base text-ink">Use code STAY10 at checkout.</p>
+          <p className="font-serif text-2xl text-coral">Your price today: ${EXIT_PRICE} instead of ${SALE_PRICE}.</p>
+          <p className="text-base text-ink">The workbook is ${SALE_PRICE}, compared with ${LIST_PRICE}. Use code STAY10 at checkout.</p>
         </div>
       </div>
 

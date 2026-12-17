@@ -9,23 +9,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        teal: "#0F4C5C",
-        coral: "#E3644A",
-        mint: "#DDF3EC",
-        ink: "#172026",
-        muted: "#5B6770",
+        teal: "#8C3A2F",
+        coral: "#B83E2E",
+        mint: "#F8E4DB",
+        ink: "#241816",
+        muted: "#6E5B55",
         success: "#2E7D5B",
         amber: "#B7791F",
         urgent: "#B42318",
-        paper: "#F7F5F2",
+        paper: "#FFF6F1",
+        blush: "#FFE8DF",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         serif: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       boxShadow: {
-        card: "0 16px 40px rgba(15, 76, 92, 0.08)",
-        soft: "0 8px 24px rgba(23, 32, 38, 0.06)",
+        card: "0 18px 40px rgba(92, 42, 32, 0.08)",
+        soft: "0 8px 24px rgba(36, 24, 22, 0.06)",
       },
       maxWidth: {
         quiz: "760px",

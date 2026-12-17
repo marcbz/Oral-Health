@@ -82,7 +82,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl text-teal hover:bg-mint active:bg-[#cfe8df]"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl text-coral hover:bg-blush active:bg-mint"
             aria-label="Close"
           >
             ×
