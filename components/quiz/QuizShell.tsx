@@ -3,25 +3,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Landing } from "@/components/landing/Landing";
 import { AnalyzingReading } from "@/components/quiz/AnalyzingReading";
 import { BlurredResult } from "@/components/quiz/BlurredResult";
 import { EmailGate } from "@/components/quiz/EmailGate";
 import { NameStep } from "@/components/quiz/NameStep";
 import { PauseCard } from "@/components/quiz/PauseCard";
-import { ProgressBar } from "@/components/quiz/ProgressBar";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { QuizHeader } from "@/components/quiz/QuizHeader";
 import { ThoughtAvatar } from "@/components/quiz/ThoughtAvatar";
-import { ThoughtCarousel } from "@/components/quiz/ThoughtCarousel";
-import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
-import { TrustStrip } from "@/components/ui/TrustStrip";
 import { track } from "@/lib/analytics";
+import { characterForQuestion } from "@/lib/characters";
 import { progressWhisper } from "@/lib/quiz/curiosity";
 import { personalizedPrompt } from "@/lib/quiz/personalize";
 import { questions, QUESTION_COUNT } from "@/lib/quiz/questions";
-import { scoreQuiz, type QuizAnswers } from "@/lib/quiz/scoring";
+import { noticedChanges, scoreQuiz, type QuizAnswers } from "@/lib/quiz/scoring";
 import {
   clearProgress,
   readProgress,
@@ -32,20 +31,7 @@ import {
   type QuizPhase,
 } from "@/lib/storage";
 
-const patternCards = [
-  {
-    title: "The dates stopped being a clue.",
-    body: "Sooner, later, skipped, or impossible to predict. The change was real, and it still had no name.",
-  },
-  {
-    title: "The labs looked fine. The nights did not.",
-    body: "Sleep, heat, mood, focus, and aches can still be the loudest part when the numbers look ordinary.",
-  },
-  {
-    title: "The visit moved on. The questions stayed.",
-    body: "The reading names the stage pattern, what showed up, and a note you can take back in.",
-  },
-];
+const SELECT_FEEDBACK_MS = 420;
 
 export function QuizShell() {
   const router = useRouter();
@@ -89,25 +75,13 @@ export function QuizShell() {
 
   useEffect(() => {
     if (phase === "landing") return;
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [phase, currentIndex, pause]);
 
   useEffect(() => {
     if (phase !== "quiz") return;
     track("QuizProgress", { question_number: currentIndex + 1 });
-    const focusQuestion = () => {
-      window.scrollTo({ top: 0, behavior: "auto" });
-      document.getElementById("question-title")?.focus({ preventScroll: true });
-    };
-    const frame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(focusQuestion);
-    });
-    const timer = window.setTimeout(focusQuestion, reduceMotion ? 0 : 240);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-    };
-  }, [phase, currentIndex, reduceMotion]);
+  }, [phase, currentIndex]);
 
   useEffect(() => {
     return () => {
@@ -184,7 +158,7 @@ export function QuizShell() {
         return;
       }
       setCurrentIndex((index) => index + 1);
-    }, 280);
+    }, SELECT_FEEDBACK_MS);
   };
 
   const continueFromPause = () => {
@@ -245,113 +219,35 @@ export function QuizShell() {
   const progressValue =
     phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 6 : 11) : QUESTION_COUNT;
 
+  if (phase === "landing") {
+    return (
+      <div className="min-h-screen pb-20 md:pb-0">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <SiteHeader onStart={beginIntro} />
+        <Landing onStart={beginIntro} />
+        <SiteFooter />
+      </div>
+    );
+  }
+
+  const inQuestions = phase === "intro" || phase === "quiz" || phase === "pause";
+  const status =
+    phase === "quiz" ? `${currentIndex + 1} of ${QUESTION_COUNT}` : phase === "intro" ? "Just your name" : phase === "pause" ? "A pause" : undefined;
+
   return (
-    <div className={`min-h-screen bg-paper ${phase === "landing" ? "pb-28 md:pb-0" : ""}`}>
+    <div className="flex min-h-dvh flex-col">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-quiz px-4 pb-36 pt-6 md:px-6 md:pb-16">
-        {phase !== "landing" && phase !== "analyzing" && phase !== "teaser" ? (
-          <div className="mb-6">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={goBack}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-panel text-2xl text-coral shadow-soft hover:bg-blush"
-                aria-label="Go back"
-              >
-                ←
-              </button>
-              <p className="text-base font-medium text-ink">
-                {phase === "quiz"
-                  ? `${currentIndex + 1} / ${QUESTION_COUNT}`
-                  : phase === "intro"
-                    ? "Just your name"
-                    : phase === "pause"
-                      ? "A pause, not another question"
-                      : "Your reading"}
-              </p>
-            </div>
-            <ProgressBar current={progressValue} total={QUESTION_COUNT} />
-            <p className="mt-2 text-sm text-muted">
-              {phase === "quiz" ? progressWhisper(answeredCount, QUESTION_COUNT) : "Your answers stay private."}
-            </p>
-          </div>
-        ) : null}
-
+      <QuizHeader
+        onBack={inQuestions ? goBack : undefined}
+        status={status}
+        progress={inQuestions ? { current: progressValue, total: QUESTION_COUNT } : undefined}
+      />
+      <main id="main" className="mx-auto w-full max-w-[960px] flex-1 px-5 pb-14 pt-6 md:px-8 md:pt-12">
         <AnimatePresence mode="wait">
-          {phase === "landing" ? (
-            <motion.div key="landing" {...motionProps}>
-              <section className="flex min-h-[calc(100dvh-9.5rem)] flex-col justify-center pb-4 md:min-h-0 md:justify-start md:pb-0">
-                <motion.p
-                  className="text-center text-sm font-semibold uppercase tracking-[0.16em] text-coral"
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  Perimenopause check · 2 minutes
-                </motion.p>
-                <motion.h1
-                  className="mt-3 text-center font-serif text-[22px] leading-[1.15] text-ink md:text-[26px]"
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.08 }}
-                >
-                  Over 85% of Women Aged 35–59 in Perimenopause Didn’t Recognize{" "}
-                  <span className="text-coral">These 7 Hidden Signs</span> at First
-                </motion.h1>
-                <motion.p
-                  className="mx-auto mt-3 max-w-xl text-center text-[13px] leading-relaxed text-muted md:text-sm"
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.16 }}
-                >
-                  Nearly 1 in 4 women experience symptoms severe enough to disrupt daily life. Discover what your symptoms could reveal about your hormonal stage in just 2 minutes.
-                </motion.p>
-                <ThoughtCarousel />
-                <p className="mt-4 text-base text-muted md:hidden">
-                  About 2 minutes. Private. No diagnosis.
-                </p>
-                <div className="mt-6 hidden md:block">
-                  <Button type="button" onClick={beginIntro}>
-                    Name what changed
-                  </Button>
-                  <p className="mt-3 text-base text-muted">
-                    About 2 minutes. Private. No diagnosis.
-                  </p>
-                </div>
-              </section>
-
-              <div className="mt-5 md:mt-8">
-                <TrustStrip />
-              </div>
-
-              <section className="mt-14">
-                <h2 className="font-serif text-[34px] leading-tight text-ink md:text-[44px]">
-                  It got called stress, age, or a normal lab.
-                </h2>
-                <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                  The cycle slipped. Sleep broke. Heat arrived without warning. The visit ended before anyone named the pattern. Each choice on this check describes what actually happened. The reading opens after your name and email. It is educational, not a diagnosis.
-                </p>
-                <div className="mt-6 grid gap-4">
-                  {patternCards.map((card) => (
-                    <article key={card.title} className="rounded-card bg-panel p-5 shadow-card">
-                      <h3 className="font-serif text-3xl text-coral">{card.title}</h3>
-                      <p className="mt-2 text-base text-muted md:text-lg">{card.body}</p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-
-              <div className="mt-8 hidden md:block">
-                <Button type="button" onClick={beginIntro}>
-                  Name what changed
-                </Button>
-              </div>
-            </motion.div>
-          ) : null}
-
           {phase === "intro" ? (
             <motion.div key="intro" {...motionProps}>
               <NameStep initialName={firstName} onContinue={continueFromName} />
@@ -360,14 +256,23 @@ export function QuizShell() {
 
           {phase === "quiz" ? (
             <motion.div key={question.id} {...motionProps}>
-              <div className="mb-5">
-                <ThoughtAvatar thought={question.thought} variant={currentIndex} />
+              <div className="grid gap-6 md:grid-cols-[320px_1fr] md:items-center md:gap-14">
+                <ThoughtAvatar
+                  thought={question.thought}
+                  character={characterForQuestion(question.id)}
+                  layout="portrait"
+                />
+                <div>
+                  <QuestionCard
+                    question={{ ...question, prompt: personalizedPrompt(question, firstName) }}
+                    selectedId={answers[question.id]}
+                    onSelect={selectAnswer}
+                  />
+                  <p className="mt-5 text-center text-[15px] text-muted md:text-left">
+                    {progressWhisper(answeredCount, QUESTION_COUNT)}
+                  </p>
+                </div>
               </div>
-              <QuestionCard
-                question={{ ...question, prompt: personalizedPrompt(question, firstName) }}
-                selectedId={answers[question.id]}
-                onSelect={selectAnswer}
-              />
             </motion.div>
           ) : null}
 
@@ -379,28 +284,23 @@ export function QuizShell() {
 
           {phase === "analyzing" ? (
             <motion.div key="analyzing" {...motionProps}>
-              <AnalyzingReading firstName={firstName} onDone={finishAnalyzing} />
+              <AnalyzingReading firstName={firstName} answers={answers} onDone={finishAnalyzing} />
             </motion.div>
           ) : null}
 
           {phase === "teaser" ? (
             <motion.div key="teaser" {...motionProps}>
-              <BlurredResult firstName={firstName} onUnlock={() => setFormOpen(true)} />
+              <BlurredResult
+                firstName={firstName}
+                changeCount={noticedChanges(answers).length}
+                onUnlock={() => setFormOpen(true)}
+              />
             </motion.div>
           ) : null}
-
         </AnimatePresence>
       </main>
 
-      {phase === "landing" ? (
-        <div className="fixed inset-x-0 bottom-0 overflow-visible border-t border-coral/15 bg-night/95 p-3 md:hidden">
-          <Button type="button" className="cta-breathe w-full" onClick={beginIntro}>
-            Name what changed
-          </Button>
-        </div>
-      ) : null}
-
-      <SiteFooter />
+      <SiteFooter minimal />
       <Modal open={formOpen && Boolean(scored)} title="See your results" onClose={() => setFormOpen(false)}>
         {scored ? (
           <EmailGate

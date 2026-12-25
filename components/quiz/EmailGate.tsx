@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import type { PatternId } from "@/lib/quiz/patterns";
 import type { QuizAnswers } from "@/lib/quiz/scoring";
 
@@ -74,8 +75,8 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <p className="text-base text-muted md:text-lg">
-        Enter your name and the email you actually check. That opens your stage reading. We will not sell your email.
+      <p className="text-base text-muted">
+        Enter your name and the email you actually check. That opens your stage reading.
       </p>
 
       <div className="mt-6">
@@ -85,7 +86,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
         <input
           id="first-name"
           autoComplete="given-name"
-          className="min-h-12 w-full rounded-2xl border border-coral/25 bg-night px-4 text-base text-ink"
+          className="field"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "first-name-error" : undefined}
           {...register("name", {
@@ -108,7 +109,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
           id="email"
           type="email"
           autoComplete="email"
-          className="min-h-12 w-full rounded-2xl border border-coral/25 bg-night px-4 text-base text-ink"
+          className="field"
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email", {
@@ -127,10 +128,10 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
       </div>
 
       <div className="mt-4">
-        <label className="flex items-start gap-3 text-base text-ink">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-petal p-4 text-[15px] leading-snug text-ink">
           <input
             type="checkbox"
-            className="mt-1 h-5 w-5 accent-teal"
+            className="h-5 w-5 shrink-0 accent-plum"
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? "consent-error" : undefined}
             {...register("consent", { required: "Please agree before we show your result." })}
@@ -151,11 +152,14 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
       ) : null}
 
       <div className="mt-6">
-        <Button type="submit" className="w-full" disabled={submitting}>
+        <Button type="submit" arrow={!submitting} className="w-full" disabled={submitting}>
           {submitting ? "Opening your results…" : "Show my results"}
         </Button>
       </div>
-      <p className="mt-3 text-base text-muted">Use an inbox you check. We will not sell your email. Unsubscribe anytime.</p>
+      <p className="mt-4 flex items-center justify-center gap-2 text-sm text-muted">
+        <Icon name="lock" className="h-4 w-4 text-coral" />
+        We will not sell your email. Unsubscribe anytime.
+      </p>
     </form>
   );
 }

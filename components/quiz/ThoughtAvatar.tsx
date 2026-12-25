@@ -1,51 +1,56 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-
-const palettes = [
-  { skin: "#E7C2A4", hair: "#3A2418", shirt: "#E8896A" },
-  { skin: "#C98962", hair: "#1C120E", shirt: "#C96A8A" },
-  { skin: "#F0D2B8", hair: "#6A3E28", shirt: "#8C6AA8" },
-];
+import type { Character } from "@/lib/characters";
 
 type ThoughtAvatarProps = {
   thought: string;
-  variant?: number;
-  size?: "sm" | "md";
+  character: Character;
+  /** `portrait` becomes a tall picture on wide screens. `row` stays an avatar with a bubble. */
+  layout?: "row" | "portrait";
 };
 
-export function ThoughtAvatar({ thought, variant = 0, size = "md" }: ThoughtAvatarProps) {
+function Bubble({ thought, className }: { thought: string; className: string }) {
   const reduceMotion = useReducedMotion();
-  const palette = palettes[variant % palettes.length];
-  const face = size === "sm" ? 56 : 72;
-
   return (
-    <div className="flex items-end gap-3">
-      <motion.div
-        aria-hidden="true"
-        animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
-        transition={reduceMotion ? undefined : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-        className="shrink-0"
-      >
-        <svg width={face} height={face} viewBox="0 0 72 72" role="img" aria-label="Illustrated person with a thought">
-          <circle cx="36" cy="36" r="36" fill="#2A1C36" />
-          <circle cx="36" cy="30" r="16" fill={palette.skin} />
-          <path d="M18 30c2-16 34-16 36 0-8-8-28-8-36 0Z" fill={palette.hair} />
-          <circle cx="30" cy="31" r="1.6" fill="#2A160C" />
-          <circle cx="42" cy="31" r="1.6" fill="#2A160C" />
-          <path d="M31 38c3 2 7 2 10 0" stroke="#8A4E32" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-          <path d="M18 68c4-14 32-14 36 0" fill={palette.shirt} />
-        </svg>
-      </motion.div>
-      <motion.p
-        key={thought}
-        initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="relative max-w-[16rem] rounded-[22px] rounded-bl-md bg-panel px-4 py-3 text-base leading-snug text-ink shadow-soft"
-      >
-        <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-coral">A thought that shows up</span>
-        {thought}
-      </motion.p>
-    </div>
+    <motion.p
+      key={thought}
+      initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.94, y: reduceMotion ? 0 : 6 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: reduceMotion ? 0 : 0.12, ease: "easeOut" }}
+      className={`rounded-[20px] ${className}`}
+    >
+      <span className="block text-[13px] font-medium text-coral">A thought that shows up</span>
+      <span className="mt-0.5 block font-serif text-lg leading-snug text-ink">{thought}</span>
+    </motion.p>
+  );
+}
+
+export function ThoughtAvatar({ thought, character, layout = "row" }: ThoughtAvatarProps) {
+  return (
+    <>
+      <div className={`flex items-center gap-3 ${layout === "portrait" ? "md:hidden" : ""}`}>
+        <Image
+          src={character.face}
+          alt={character.alt}
+          width={76}
+          height={76}
+          className="h-[76px] w-[76px] shrink-0 rounded-full object-cover"
+        />
+        <Bubble thought={thought} className={`origin-left rounded-bl-md px-4 py-3 ${character.tint}`} />
+      </div>
+      {layout === "portrait" ? (
+        <div className="hidden md:block">
+          <div className={`relative aspect-[3/4] overflow-hidden rounded-[32px] ${character.tint}`}>
+            <Image src={character.portrait} alt={character.alt} fill sizes="340px" className="object-cover" />
+          </div>
+          <Bubble
+            thought={thought}
+            className="relative z-10 mx-auto -mt-14 w-[86%] origin-bottom bg-white px-5 py-4 shadow-card"
+          />
+        </div>
+      ) : null}
+    </>
   );
 }
