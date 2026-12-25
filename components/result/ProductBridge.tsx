@@ -1,11 +1,13 @@
 "use client";
 
+import { GuideGallery } from "@/components/offer/GuideGallery";
+import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
-import { SafeImage } from "@/components/ui/SafeImage";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { track } from "@/lib/analytics";
 import { buildCheckoutUrl } from "@/lib/checkout";
 import { LIST_PRICE, SALE_PRICE, SAVE_AMOUNT } from "@/lib/pricing";
-import { PRODUCT_IMAGE, PRODUCT_IMAGE_ALT, PRODUCT_NAME } from "@/lib/product";
+import { PRODUCT_NAME } from "@/lib/product";
 import type { PatternId } from "@/lib/quiz/patterns";
 import { CHECKOUT_CLICKED_KEY, writeSessionFlag } from "@/lib/storage";
 
@@ -15,7 +17,28 @@ const bullets = [
   "A short appointment script for a visit that runs out of time.",
   "Questions to ask if you were told the labs are normal.",
   "A simple tracker for the next few cycles or weeks.",
-  "A 30-day money-back guarantee.",
+];
+
+const assurances: { icon: IconName; label: string }[] = [
+  { icon: "download", label: "Instant PDF" },
+  { icon: "shield", label: "30-day money-back" },
+  { icon: "check", label: "No subscription" },
+];
+
+const details = [
+  {
+    title: "How it arrives",
+    content: "It is a digital PDF, delivered after checkout. Read it on a screen or print the pages you want to write on. Nothing is shipped.",
+  },
+  {
+    title: "The 30-day guarantee",
+    content: "A 30-day money-back guarantee applies to the workbook, as described at checkout.",
+  },
+  {
+    title: "What it does not do",
+    content:
+      "It helps you track the pattern and prepare questions for a clinician. It does not diagnose or treat any condition.",
+  },
 ];
 
 type ProductBridgeProps = {
@@ -23,10 +46,13 @@ type ProductBridgeProps = {
   score?: number;
   bridgeCopy?: string;
   firstName?: string;
+  /** The offer page leads with the product. The result page leads with the free reading. */
+  headingLevel?: "h1" | "h2";
 };
 
-export function ProductBridge({ pattern, score, bridgeCopy, firstName }: ProductBridgeProps) {
+export function ProductBridge({ pattern, score, bridgeCopy, firstName, headingLevel = "h2" }: ProductBridgeProps) {
   const href = buildCheckoutUrl({ pattern, score });
+  const Heading = headingLevel;
 
   const onCheckout = () => {
     writeSessionFlag(CHECKOUT_CLICKED_KEY);
@@ -34,64 +60,51 @@ export function ProductBridge({ pattern, score, bridgeCopy, firstName }: Product
   };
 
   return (
-    <section id="result-next-step" className="overflow-hidden rounded-card bg-panel shadow-card">
-      <div className="bg-[#2A1C14] px-5 py-6 text-ink md:px-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-coral">If you want the longer version</p>
-        <h2 className="mt-2 font-serif text-[32px] leading-tight md:text-[40px]">
-          {firstName ? `${firstName}, the free reading is yours to keep.` : "The free reading is yours to keep."}
-        </h2>
-        <p className="mt-3 text-base text-muted md:text-lg">
-          {PRODUCT_NAME} is a working title for the paid guide. The name can change. The free reading stays free.
-        </p>
-        {bridgeCopy ? <p className="mt-3 text-base text-muted">{bridgeCopy}</p> : null}
+    <section id="result-next-step" className="grid gap-7 md:grid-cols-[1.1fr_1fr] md:items-start md:gap-14">
+      <div className="md:sticky md:top-28">
+        <GuideGallery />
       </div>
 
-      <div className="grid gap-6 p-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:p-8">
-        <SafeImage
-          src={PRODUCT_IMAGE}
-          alt={PRODUCT_IMAGE_ALT}
-          width={864}
-          height={1152}
-          className="mx-auto h-auto w-full max-w-sm rounded-[24px] object-cover"
-          sizes="(max-width: 768px) 100vw, 360px"
-        />
-        <div>
-          <div className="inline-flex rounded-full bg-blush px-3 py-1 text-sm font-semibold text-coral">
-            Save ${SAVE_AMOUNT}
-          </div>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted">Working title</p>
-          <h3 className="mt-1 font-serif text-3xl text-ink">{PRODUCT_NAME}</h3>
-          <p className="mt-2 text-base text-muted md:text-lg">
-            A longer guide for the stage map, the notes, and the appointment.
-          </p>
-          <div className="mt-4 flex items-end gap-3">
-            <p className="font-serif text-5xl text-ink">${SALE_PRICE}</p>
-            <p className="pb-1 text-xl text-muted line-through">${LIST_PRICE}</p>
-          </div>
-          <p className="mt-1 text-base text-muted">One-time PDF. No subscription.</p>
-          <ul className="mt-5 space-y-3 text-base text-ink">
-            {bullets.map((bullet) => (
-              <li key={bullet} className="flex gap-3">
-                <span aria-hidden="true" className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-blush text-coral">
-                  ✓
-                </span>
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Button href={href} onClick={onCheckout} className="w-full sm:w-auto">
-              Get the guide for ${SALE_PRICE}
-            </Button>
-            <SafeImage
-              src="/images/guarantee-badge-placeholder.png"
-              alt="30-day money-back guarantee"
-              width={640}
-              height={640}
-              className="h-20 w-20 object-contain"
-            />
-          </div>
-          <p className="mt-3 text-base text-muted">Instant PDF download. 30-day money-back guarantee.</p>
+      <div>
+        <p className="eyebrow">
+          {firstName ? `${firstName}, the free reading is yours to keep` : "The free reading is yours to keep"}
+        </p>
+        <Heading className="h-section mt-2">{PRODUCT_NAME}</Heading>
+        <p className="mt-3 text-muted">
+          {bridgeCopy ?? "A longer map of the pattern, the notes, and the appointment, in one digital workbook."}
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span className="font-serif text-[44px] leading-none text-ink">${SALE_PRICE}</span>
+          <span className="text-xl text-muted line-through">${LIST_PRICE}</span>
+          <span className="rounded-full bg-petal px-3 py-1 text-sm font-semibold text-coral">Save ${SAVE_AMOUNT}</span>
+        </div>
+        <p className="mt-2 text-[15px] text-muted">One-time PDF. No subscription.</p>
+
+        <Button href={href} arrow onClick={onCheckout} className="mt-5 w-full" id="guide-buy">
+          Get the guide for ${SALE_PRICE}
+        </Button>
+
+        <ul className="mt-4 grid grid-cols-3 gap-2">
+          {assurances.map((item) => (
+            <li key={item.label} className="flex flex-col items-center gap-1.5 text-center text-[13px] font-medium leading-tight text-ink md:text-sm">
+              <Icon name={item.icon} className="h-5 w-5 text-coral" />
+              {item.label}
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="mt-8 font-serif text-2xl text-ink">What is inside</h3>
+        <ul className="mt-3 space-y-3 text-base text-ink">
+          {bullets.map((bullet) => (
+            <li key={bullet} className="flex gap-3">
+              <Icon name="check" className="mt-0.5 h-5 w-5 text-coral" />
+              {bullet}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-7">
+          <Accordion items={details} compact />
         </div>
       </div>
     </section>

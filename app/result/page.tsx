@@ -2,26 +2,29 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { AppointmentNote } from "@/components/result/AppointmentNote";
 import { ExitIntentPopup } from "@/components/result/ExitIntentPopup";
 import { ProductBridge } from "@/components/result/ProductBridge";
 import { ResultSummary } from "@/components/result/ResultSummary";
-import { Button } from "@/components/ui/Button";
+import { StickyBuyBar } from "@/components/result/StickyBuyBar";
+import { SymptomBoard } from "@/components/result/SymptomBoard";
+import { Icon } from "@/components/ui/Icon";
+import { Reveal } from "@/components/ui/Reveal";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { track } from "@/lib/analytics";
-import { buildCheckoutUrl } from "@/lib/checkout";
-import { SALE_PRICE, LIST_PRICE } from "@/lib/pricing";
+import { PRODUCT_NAME } from "@/lib/product";
 import { isPatternId, patterns, type PatternId } from "@/lib/quiz/patterns";
 import { answersAreComplete, noticedChanges, priorityLabel, scoreQuiz } from "@/lib/quiz/scoring";
 import {
-  CHECKOUT_CLICKED_KEY,
   clearProgress,
   clearResult,
   readResult,
   writeResult,
-  writeSessionFlag,
   type StoredResult,
 } from "@/lib/storage";
+
+const noteTints = ["bg-lilac", "bg-butter", "bg-sage"];
 
 function ResultClient() {
   const router = useRouter();
@@ -84,7 +87,7 @@ function ResultClient() {
 
   if (!ready || !result) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper text-muted">
+      <div className="flex min-h-screen items-center justify-center text-muted">
         Loading your result…
       </div>
     );
@@ -99,54 +102,58 @@ function ResultClient() {
   };
 
   return (
-    <div className={`min-h-screen bg-paper md:pb-0 ${showSticky ? "pb-36" : ""}`}>
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-sales px-4 pb-28 pt-8 md:px-6 md:pb-16">
+    <div className={`min-h-screen md:pb-0 ${showSticky ? "pb-24" : ""}`}>
+      <SiteHeader action={{ href: "#result-next-step", label: PRODUCT_NAME }} />
+      <main className="shell pb-16 pt-5 md:pb-24 md:pt-10">
         <ResultSummary pattern={result.pattern} load={result.load} firstName={result.firstName} />
 
-        <section className="mt-6 rounded-card bg-panel p-5 shadow-card md:p-8">
-          <h2 className="font-serif text-[32px] text-ink">What showed up in your answers</h2>
-          {noticedChanges(result.answers).length > 0 ? (
-            <ul className="mt-4 space-y-3">
-              {noticedChanges(result.answers).map((item) => (
-                <li key={item} className="rounded-2xl bg-paper px-4 py-3 text-base text-ink md:text-lg">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-3 text-[17px] text-ink md:text-lg">
-              Sleep, heat, mood, focus, and aches did not stand out in these answers. The cycle pattern is still worth tracking.
+        <section className="mt-14 md:mt-20">
+          <Reveal>
+            <h2 className="h-section">What showed up in your answers</h2>
+            <p className="mt-3 max-w-2xl text-muted">
+              {noticedChanges(result.answers).length === 0
+                ? "Sleep, heat, mood, focus, and aches did not stand out in these answers. The cycle pattern is still worth tracking. "
+                : null}
+              You asked the reading to start here: {priorityLabel(result.answers)}
+              {result.answers.q12 === "q12-yes" ? " You also said the labs were called normal." : ""}
             </p>
-          )}
-          <p className="mt-4 text-base text-muted">
-            You asked the reading to start here: {priorityLabel(result.answers)}.
-            {result.answers.q12 === "q12-yes" ? " You also said the labs were called normal." : ""}
-          </p>
+          </Reveal>
+          <Reveal className="mt-7" delay={80}>
+            <SymptomBoard answers={result.answers} />
+          </Reveal>
         </section>
 
-        <section className="mt-6 rounded-card bg-panel p-5 shadow-card md:p-8">
-          <h2 className="font-serif text-[32px] text-ink">What this pattern is pointing at</h2>
-          <ul className="mt-4 space-y-3">
-            {details.notes.map((item) => (
-              <li key={item} className="rounded-2xl bg-paper px-4 py-3 text-base text-ink md:text-lg">
-                {item}
+        <section className="mt-14 md:mt-20">
+          <Reveal>
+            <h2 className="h-section">What this pattern is pointing at</h2>
+          </Reveal>
+          <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-5">
+            {details.notes.map((item, index) => (
+              <li key={item}>
+                <Reveal delay={index * 80} className={`h-full rounded-card p-6 text-ink ${noteTints[index]}`}>
+                  {item}
+                </Reveal>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="mt-6 rounded-card bg-mint p-5 shadow-soft md:p-8">
-          <h2 className="font-serif text-[32px] text-ink">What to track next</h2>
-          <p className="mt-3 text-[17px] text-ink md:text-lg">{details.trackNext}</p>
+        <section className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-6">
+          <Reveal className="h-full">
+            <div className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 shadow-soft md:p-9">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-petal text-plum">
+                <Icon name="calendar" className="h-6 w-6" />
+              </span>
+              <h2 className="mt-5 font-serif text-[28px] leading-tight text-ink md:text-[34px]">What to track next</h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-ink">{details.trackNext}</p>
+            </div>
+          </Reveal>
+          <Reveal className="h-full" delay={80}>
+            <AppointmentNote note={details.appointment} />
+          </Reveal>
         </section>
 
-        <section className="mt-6 rounded-card bg-panel p-5 shadow-card md:p-8">
-          <h2 className="font-serif text-[32px] text-ink">A note for the appointment</h2>
-          <p className="mt-3 text-[17px] text-ink md:text-lg">{details.appointment}</p>
-        </section>
-
-        <div className="mt-6">
+        <div className="no-print mt-20 border-t border-line pt-14 md:mt-28 md:pt-20">
           <ProductBridge
             pattern={result.pattern}
             score={result.score}
@@ -158,35 +165,13 @@ function ResultClient() {
         <button
           type="button"
           onClick={retake}
-          className="mt-6 text-base font-medium text-coral underline-offset-4 hover:underline"
+          className="no-print mt-12 min-h-11 text-base font-semibold text-plum underline decoration-plum/30 underline-offset-4 hover:decoration-plum"
         >
           Retake the quiz
         </button>
       </main>
 
-      {showSticky ? (
-        <div className="fixed inset-x-0 bottom-0 overflow-visible border-t border-coral/15 bg-night/95 p-3 md:hidden">
-          <Button
-            href={buildCheckoutUrl({
-              pattern: result.pattern,
-              score: result.score,
-            })}
-            className="cta-breathe w-full"
-            onClick={() => {
-              writeSessionFlag(CHECKOUT_CLICKED_KEY);
-              track("InitiateCheckout", {
-                pattern: result.pattern,
-                score: result.score,
-              });
-            }}
-          >
-            Get the guide for ${SALE_PRICE}
-          </Button>
-          <p className="mt-1 text-center text-sm text-muted">
-            <span className="line-through">${LIST_PRICE}</span> · one-time PDF
-          </p>
-        </div>
-      ) : null}
+      {showSticky ? <StickyBuyBar pattern={result.pattern} score={result.score} /> : null}
 
       <SiteFooter />
       <ExitIntentPopup pattern={result.pattern} score={result.score} reveal="after-checkout-attempt" />
@@ -198,7 +183,7 @@ export default function ResultPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-paper text-muted">
+        <div className="flex min-h-screen items-center justify-center text-muted">
           Loading your result…
         </div>
       }

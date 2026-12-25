@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { track } from "@/lib/analytics";
@@ -21,6 +22,15 @@ import {
   writeLocalFlag,
   writeSessionFlag,
 } from "@/lib/storage";
+
+const included = [
+  "The stage map and cycle notes",
+  "The appointment script",
+  "The symptom tracker",
+  "The questions to bring if the labs were called normal",
+  "Instant PDF access",
+  "30-day money-back guarantee",
+];
 
 const FIFTEEN_MINUTES = 15 * 60 * 1000;
 
@@ -138,53 +148,50 @@ export function ExitIntentPopup({ pattern, score, reveal = "checkout" }: ExitInt
     writeCoupon(DISCOUNT_CODE);
     writeSessionFlag(CHECKOUT_CLICKED_KEY);
     track("InitiateCheckout", { pattern, score, discount_code: DISCOUNT_CODE });
+    setOpen(false);
   };
 
   const payLater = () => {
     writeSessionFlag(CHECKOUT_CLICKED_KEY);
     track("InitiateCheckout", { pattern, score });
+    setOpen(false);
   };
 
   return (
-    <Modal open={open} title="Wait — before you go…" onClose={close}>
-      <p className="text-base text-muted md:text-lg">
-        Here is what you&apos;re leaving behind — and a $10 discount to make the decision easier.
+    <Modal open={open} title="Before you go" onClose={close}>
+      <p className="text-base text-muted">
+        Here is what you&apos;re leaving behind, and a $10 discount to make the decision easier.
       </p>
-      <div className="mt-4 grid gap-4 md:grid-cols-[120px_1fr] md:items-start">
+      <div className="mt-4 grid grid-cols-[104px_1fr] items-start gap-4 md:grid-cols-[132px_1fr]">
         <SafeImage
           src={PRODUCT_IMAGE}
           alt={PRODUCT_IMAGE_ALT}
-          width={1200}
-          height={1500}
-          className="mx-auto h-auto w-28 rounded-2xl object-cover md:w-full"
+          width={1000}
+          height={1000}
+          sizes="132px"
+          className="aspect-square w-full rounded-2xl object-cover"
         />
-        <ul className="space-y-2 text-base text-ink">
-          <li>The stage map and cycle notes</li>
-          <li>The appointment script</li>
-          <li>The symptom tracker</li>
-          <li>The questions to bring if the labs were called normal</li>
-          <li>Instant PDF access</li>
-          <li>30-day money-back guarantee</li>
+        <ul className="space-y-1.5 text-[15px] leading-snug text-ink">
+          {included.map((item) => (
+            <li key={item} className="flex gap-2">
+              <Icon name="check" className="mt-px h-[18px] w-[18px] text-coral" />
+              {item}
+            </li>
+          ))}
         </ul>
       </div>
 
-      <div className="mt-5 flex items-center gap-4">
-        <SafeImage
-          src="/images/guarantee-badge-placeholder.png"
-          alt="30-day money-back guarantee"
-          width={640}
-          height={640}
-          className="h-20 w-20 object-contain"
-        />
-        <div>
-          <p className="font-serif text-2xl text-coral">Your price today: ${EXIT_PRICE} instead of ${SALE_PRICE}.</p>
-          <p className="text-base text-ink">The workbook is ${SALE_PRICE}, compared with ${LIST_PRICE}. Use code STAY10 at checkout.</p>
-        </div>
+      <div className="mt-5 rounded-2xl bg-petal p-5">
+        <p className="font-serif text-2xl leading-tight text-plum">
+          Your price today: ${EXIT_PRICE} instead of ${SALE_PRICE}.
+        </p>
+        <p className="mt-1.5 text-[15px] text-ink">
+          The workbook is ${SALE_PRICE}, compared with ${LIST_PRICE}. Use code STAY10 at checkout.
+        </p>
+        <p className="mt-3 text-[15px] font-semibold tabular-nums text-coral">
+          {expired ? "This discount has expired." : `Discount reserved for ${formatRemaining(remaining)}`}
+        </p>
       </div>
-
-      <p className="mt-4 rounded-2xl bg-paper px-4 py-3 text-base font-semibold text-ink" aria-live="polite">
-        {expired ? "This discount has expired." : `Discount reserved for ${formatRemaining(remaining)}`}
-      </p>
 
       {expired ? (
         <p className="mt-3 text-base text-muted">
