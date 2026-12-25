@@ -284,14 +284,33 @@ export function QuizShell() {
           {phase === "landing" ? (
             <motion.div key="landing" {...motionProps}>
               <section className="flex min-h-[calc(100dvh-9.5rem)] flex-col justify-center pb-4 md:min-h-0 md:justify-start md:pb-0">
-                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
+                <motion.p
+                  className="text-center text-sm font-semibold uppercase tracking-[0.16em] text-coral"
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                >
                   Perimenopause check · 2 minutes
-                </p>
-                <h1 className="mt-3 font-serif text-[40px] leading-[0.98] text-ink md:text-[62px]">
-                  The 7 hidden <span className="text-coral">perimenopause signs</span>
-                </h1>
-                <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-ink md:text-[20px]">
-                  In just 2 minutes, see which stage pattern your answers point to. The check asks about cycle timing, a skipped period, sleep, heat, mood, focus, and new aches.
+                </motion.p>
+                <motion.h1
+                  className="mt-3 text-center font-serif text-[30px] leading-[1.08] text-ink md:text-[46px]"
+                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.08 }}
+                >
+                  The 7 Hidden Perimenopause Signs{" "}
+                  <span className="text-coral">86% of Women in Perimenopause, Ages 35 to 59, Did Not Recognize Right Away</span>
+                </motion.h1>
+                <motion.p
+                  className="mx-auto mt-4 max-w-2xl text-center text-[18px] leading-relaxed text-ink md:text-[20px]"
+                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.16 }}
+                >
+                  Nearly 1 in 4 women experience symptoms severe enough to disrupt daily life. Discover what your symptoms could reveal about your hormonal stage in just 2 minutes.
+                </motion.p>
+                <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted">
+                  The 86% figure comes from a ThisIsMenopause survey of 1,000 U.S. women ages 35 to 59 in perimenopause: 14% recognized the signs right away. The 1 in 4 figure is from the Australian Government Department of Health.
                 </p>
                 <ThoughtCarousel />
                 <p className="mt-4 text-base text-muted md:hidden">
