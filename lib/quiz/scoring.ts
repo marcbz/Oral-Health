@@ -41,10 +41,7 @@ export function noticedChanges(answers: QuizAnswers): string[] {
       const answer = answers[item.id];
       return answer === `${item.id}-yes` || answer === `${item.id}-sometimes`;
     })
-    .map((item) => {
-      const answer = answers[item.id];
-      return answer === `${item.id}-sometimes` ? `${item.label}, sometimes` : item.label;
-    });
+    .map((item) => getOption(item.id, answers[item.id] ?? "")?.label ?? item.label);
 }
 
 export function priorityLabel(answers: QuizAnswers): string {

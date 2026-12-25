@@ -34,16 +34,16 @@ import {
 
 const patternCards = [
   {
-    title: "Name the stage pattern.",
-    body: "Short cycle questions, one at a time. No long list to decode.",
+    title: "The cycle stopped making sense.",
+    body: "Sooner, later, skipped, or impossible to predict. Each answer describes the change in plain words.",
   },
   {
-    title: "See what else showed up.",
-    body: "Sleep, heat, mood, focus, and aches each get their own yes, sometimes, or no.",
+    title: "The labs came back normal.",
+    body: "Sleep, heat, mood, focus, and aches can still be real when the numbers look fine.",
   },
   {
-    title: "Leave with a next step.",
-    body: "The free reading says what to track, and gives you a note for the appointment.",
+    title: "The visit ended too soon.",
+    body: "The reading names the pattern, what showed up, and a note you can take in.",
   },
 ];
 
@@ -285,18 +285,18 @@ export function QuizShell() {
             <motion.div key="landing" {...motionProps}>
               <section>
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
-                  Free stage check
+                  Named
                 </p>
                 <h1 className="mt-3 font-serif text-[44px] leading-[0.95] text-ink md:text-[68px]">
-                  You are not <span className="text-coral">imagining this.</span>
+                  Nobody named <span className="text-coral">what changed.</span>
                 </h1>
                 <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-ink md:text-[20px]">
-                  Short questions. A clear stage pattern. A free reading you can actually use.
+                  The cycle slipped. Sleep broke. The labs came back normal. This check names the stage pattern behind those changes.
                 </p>
                 <ThoughtCarousel />
                 <div className="mt-6 hidden md:block">
                   <Button type="button" onClick={beginIntro}>
-                    Start the short check
+                    Name what changed
                   </Button>
                   <p className="mt-3 text-base text-muted">
                     About 2 minutes. Private. No diagnosis.
@@ -314,10 +314,10 @@ export function QuizShell() {
 
               <section className="mt-14">
                 <h2 className="font-serif text-[34px] leading-tight text-ink md:text-[44px]">
-                  One clear answer at a time.
+                  The pain is specific. The answers should be too.
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                  Each question is a short yes, no, or sometimes. The check is free. The reading opens after your name and email. It is educational, not a diagnosis.
+                  Each choice describes what actually happened, not a bare yes or no. The check is free. The reading opens after your name and email. It is educational, not a diagnosis.
                 </p>
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (
@@ -331,7 +331,7 @@ export function QuizShell() {
 
               <div className="mt-8 hidden md:block">
                 <Button type="button" onClick={beginIntro}>
-                  Start the short check
+                  Name what changed
                 </Button>
               </div>
             </motion.div>
@@ -380,7 +380,7 @@ export function QuizShell() {
       {phase === "landing" ? (
         <div className="fixed inset-x-0 bottom-0 overflow-visible border-t border-coral/15 bg-night/95 p-3 md:hidden">
           <Button type="button" className="cta-breathe w-full" onClick={beginIntro}>
-            Start the short check
+            Name what changed
           </Button>
         </div>
       ) : null}

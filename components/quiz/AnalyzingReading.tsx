@@ -52,7 +52,7 @@ export function AnalyzingReading({ firstName, onDone }: AnalyzingReadingProps) {
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-panel">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#F0C27A] to-[#E0A45A] transition-[width] duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#F0B39A] to-[#E8896A] transition-[width] duration-500"
                   style={{ width: done ? "100%" : "18%" }}
                 />
               </div>

@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const palettes = [
-  { skin: "#E7C2A4", hair: "#3A2418", shirt: "#C4784A" },
-  { skin: "#C98962", hair: "#1C120E", shirt: "#E0A45A" },
-  { skin: "#F0D2B8", hair: "#6A3E28", shirt: "#8C5A3C" },
+  { skin: "#E7C2A4", hair: "#3A2418", shirt: "#E8896A" },
+  { skin: "#C98962", hair: "#1C120E", shirt: "#C96A8A" },
+  { skin: "#F0D2B8", hair: "#6A3E28", shirt: "#8C6AA8" },
 ];
 
 type ThoughtAvatarProps = {
@@ -28,7 +28,7 @@ export function ThoughtAvatar({ thought, variant = 0, size = "md" }: ThoughtAvat
         className="shrink-0"
       >
         <svg width={face} height={face} viewBox="0 0 72 72" role="img" aria-label="Illustrated person with a thought">
-          <circle cx="36" cy="36" r="36" fill="#2A1C14" />
+          <circle cx="36" cy="36" r="36" fill="#2A1C36" />
           <circle cx="36" cy="30" r="16" fill={palette.skin} />
           <path d="M18 30c2-16 34-16 36 0-8-8-28-8-36 0Z" fill={palette.hair} />
           <circle cx="30" cy="31" r="1.6" fill="#2A160C" />

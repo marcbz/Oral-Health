@@ -12,108 +12,132 @@ export type Question = {
   options: AnswerOption[];
 };
 
-const yesNo = (id: string, yesScore: number): AnswerOption[] => [
-  { id: `${id}-yes`, label: "Yes", score: yesScore },
-  { id: `${id}-no`, label: "No", score: 0 },
-];
-
-const often = (id: string): AnswerOption[] => [
-  { id: `${id}-yes`, label: "Yes", score: 2 },
-  { id: `${id}-sometimes`, label: "Sometimes", score: 1 },
-  { id: `${id}-no`, label: "No", score: 0 },
-];
-
 export const questions: Question[] = [
   {
     id: "q1",
-    prompt: "Has your period changed lately?",
+    prompt: "What has your period been doing lately?",
     thought: "It used to arrive like clockwork.",
     helper: "Think about the last 6 months.",
     options: [
-      { id: "q1-yes", label: "Yes", score: 1 },
-      { id: "q1-no", label: "No", score: 0 },
-      { id: "q1-unsure", label: "Hard to tell", score: 1 },
+      { id: "q1-no", label: "It still arrives on the dates I expect.", score: 0 },
+      { id: "q1-yes", label: "The timing has started to slip, even if I cannot name how.", score: 1 },
+      { id: "q1-unsure", label: "I no longer know when it will show up.", score: 1 },
     ],
   },
   {
     id: "q2",
-    prompt: "Are your cycles getting shorter?",
+    prompt: "Has the gap between periods gotten shorter?",
     thought: "The next one came sooner than I expected.",
-    options: yesNo("q2", 1),
+    options: [
+      { id: "q2-yes", label: "Yes. The next period has been arriving sooner than my usual cycle.", score: 1 },
+      { id: "q2-no", label: "No. The gap has stayed the same, or it has not gotten shorter.", score: 0 },
+    ],
   },
   {
     id: "q3",
-    prompt: "Are your cycles getting longer?",
+    prompt: "Has the gap between periods gotten longer?",
     thought: "I keep waiting for a period that is late.",
-    options: yesNo("q3", 1),
+    options: [
+      { id: "q3-yes", label: "Yes. I am waiting more days than I used to between periods.", score: 1 },
+      { id: "q3-no", label: "No. I am not seeing a longer wait between periods.", score: 0 },
+    ],
   },
   {
     id: "q4",
-    prompt: "Have you skipped a period?",
+    prompt: "Has a period failed to arrive at all?",
     thought: "A month went by, and nothing came.",
-    options: yesNo("q4", 2),
+    options: [
+      { id: "q4-yes", label: "Yes. At least one period never came, then the cycle started again.", score: 2 },
+      { id: "q4-no", label: "No. Even if the timing moved, a period still arrived.", score: 0 },
+    ],
   },
   {
     id: "q5",
-    prompt: "Has it been 12 months since your last period?",
+    prompt: "How long has it been since your last period?",
     thought: "I cannot remember the last date anymore.",
-    options: yesNo("q5", 1),
+    options: [
+      { id: "q5-yes", label: "12 months or more. I have not had a period in that whole stretch.", score: 1 },
+      { id: "q5-no", label: "Less than 12 months. I have had a period more recently than that.", score: 0 },
+    ],
   },
   {
     id: "q6",
-    prompt: "Did surgery, treatment, or an IUD change your periods?",
+    prompt: "Did something other than time change your periods?",
     thought: "The usual timeline does not fit what happened to me.",
-    options: yesNo("q6", 1),
+    options: [
+      { id: "q6-yes", label: "Yes. Surgery, treatment, or a hormonal IUD changed or stopped them.", score: 1 },
+      { id: "q6-no", label: "No. Nothing like that changed my periods.", score: 0 },
+    ],
   },
   {
     id: "q7",
-    prompt: "Is sleep harder than it used to be?",
+    prompt: "What has sleep been like?",
     thought: "I wake at 3am, and my mind will not switch off.",
-    options: often("q7"),
+    options: [
+      { id: "q7-yes", label: "I wake in the night, and getting back to sleep is a fight.", score: 2 },
+      { id: "q7-sometimes", label: "Some nights are broken. Other nights are still fine.", score: 1 },
+      { id: "q7-no", label: "Sleep still feels like mine.", score: 0 },
+    ],
   },
   {
     id: "q8",
-    prompt: "Do you get sudden heat or night sweats?",
+    prompt: "What happens with heat?",
     thought: "I am fine, then suddenly I am not.",
-    options: often("q8"),
+    options: [
+      { id: "q8-yes", label: "Heat, chills, or night sweats arrive suddenly, and they are hard to ignore.", score: 2 },
+      { id: "q8-sometimes", label: "It happens, but not often enough to plan my day around it.", score: 1 },
+      { id: "q8-no", label: "I have not noticed sudden heat or night sweats.", score: 0 },
+    ],
   },
   {
     id: "q9",
-    prompt: "Is your mood swinging faster?",
+    prompt: "What has your mood been doing?",
     thought: "Small things hit harder than they should.",
-    options: often("q9"),
+    options: [
+      { id: "q9-yes", label: "My mood turns faster, and small things hit harder than they used to.", score: 2 },
+      { id: "q9-sometimes", label: "Some days feel sharper. Other days feel like my usual self.", score: 1 },
+      { id: "q9-no", label: "My mood has stayed close to what I know.", score: 0 },
+    ],
   },
   {
     id: "q10",
-    prompt: "Are words or focus dropping?",
+    prompt: "What happens when you need to focus?",
     thought: "I walk into a room and forget why.",
-    options: often("q10"),
+    options: [
+      { id: "q10-yes", label: "Words drop, or I lose the thread in the middle of a thought.", score: 2 },
+      { id: "q10-sometimes", label: "Focus slips on some days, then comes back.", score: 1 },
+      { id: "q10-no", label: "Focus still feels steady.", score: 0 },
+    ],
   },
   {
     id: "q11",
-    prompt: "Do your joints or hands ache more?",
+    prompt: "What has your body been telling you?",
     thought: "My body feels older than it did last year.",
-    options: often("q11"),
+    options: [
+      { id: "q11-yes", label: "Joints, shoulders, or hands ache in a way that feels new.", score: 2 },
+      { id: "q11-sometimes", label: "The ache shows up, then eases, then shows up again.", score: 1 },
+      { id: "q11-no", label: "I have not noticed a new ache in my joints or hands.", score: 0 },
+    ],
   },
   {
     id: "q12",
-    prompt: "Were you told your labs are normal?",
+    prompt: "What happened the last time someone checked?",
     thought: "The numbers looked fine. I still do not feel fine.",
     options: [
-      { id: "q12-yes", label: "Yes", score: 2 },
-      { id: "q12-no", label: "No", score: 0 },
-      { id: "q12-unchecked", label: "Not checked", score: 1 },
+      { id: "q12-yes", label: "I was told the labs are normal, and the visit moved on.", score: 2 },
+      { id: "q12-no", label: "The check did not end with “everything is normal.”", score: 0 },
+      { id: "q12-unchecked", label: "I have not had this checked.", score: 1 },
     ],
   },
   {
     id: "q13",
-    prompt: "What should this reading make clearer first?",
+    prompt: "Where should this reading start?",
     thought: "I just want one clear place to start.",
     options: [
-      { id: "q13-sleep", label: "Sleep", score: 1 },
-      { id: "q13-mood", label: "Mood", score: 1 },
-      { id: "q13-cycle", label: "My cycle", score: 1 },
-      { id: "q13-pattern", label: "The pattern", score: 1 },
+      { id: "q13-sleep", label: "Sleep. I want the nights to make sense first.", score: 1 },
+      { id: "q13-mood", label: "Mood. The short fuse is the loudest part.", score: 1 },
+      { id: "q13-cycle", label: "My cycle. I need the dates to make sense again.", score: 1 },
+      { id: "q13-pattern", label: "The whole pattern. I want it named, not listed.", score: 1 },
     ],
   },
 ];

@@ -31,7 +31,10 @@ assert(early.pattern === "early", `expected early, got ${early.pattern}`);
 
 const late = scoreQuiz({ ...quiet, q1: "q1-yes", q4: "q4-yes", q8: "q8-sometimes" });
 assert(late.pattern === "late", `expected late, got ${late.pattern}`);
-assert(noticedChanges({ ...quiet, q8: "q8-sometimes" }).includes("Heat or night sweats, sometimes"), "expected heat note");
+assert(
+  noticedChanges({ ...quiet, q8: "q8-sometimes" }).includes("It happens, but not often enough to plan my day around it."),
+  "expected the detailed heat answer",
+);
 
 const post = scoreQuiz({ ...quiet, q5: "q5-yes" });
 assert(post.pattern === "post", `expected post, got ${post.pattern}`);

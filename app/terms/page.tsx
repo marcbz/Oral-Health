@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms | Stage Check",
+  title: "Terms | Named",
   alternates: { canonical: "/terms" },
 };
 

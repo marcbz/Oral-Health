@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Fraunces, Outfit } from "next/font/google";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
 import "./globals.css";
 
@@ -9,9 +9,8 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -20,15 +19,15 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:30
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "You Are Not Imagining This | Free Perimenopause Quiz",
+  title: "Nobody Named What Changed | Named",
   description:
-    "Take a free short quiz to see which stage pattern your answers point to, what showed up, and a note you can take to an appointment.",
+    "A free check for the cycle slip, the broken sleep, and the normal labs. Name the stage pattern, then take a clear note to the appointment.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "You Are Not Imagining This | Free Perimenopause Quiz",
+    title: "Nobody Named What Changed | Named",
     description:
-      "Take a free short quiz to see which stage pattern your answers point to, what showed up, and a note you can take to an appointment.",
+      "A free check for the cycle slip, the broken sleep, and the normal labs. Name the stage pattern, then take a clear note to the appointment.",
     url: "/",
     type: "website",
     images: [
@@ -47,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${cormorant.variable} antialiased`}>
+      <body className={`${outfit.variable} ${fraunces.variable} antialiased`}>
         <AnalyticsScripts />
         {children}
       </body>
