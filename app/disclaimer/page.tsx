@@ -18,7 +18,7 @@ export default function DisclaimerPage() {
         The Stage Guide is a working title for a tracker and appointment workbook. It is not a treatment, cure, or substitute for professional care. If you have heavy bleeding, fainting, chest pain, or pain that feels severe, contact a clinician or emergency service.
       </p>
       <p>
-        The landing page cites two figures. A July 2026 ThisIsMenopause survey of 1,000 U.S. women ages 35 to 59 in perimenopause found that 14% recognized what was happening right away, so 86% did not. The Australian Government Department of Health says around 1 in 4 women have menopause-related symptoms severe enough to affect daily activities. Those figures describe those sources. They are not a diagnosis and they do not mean the quiz can tell you your stage.
+        The landing page cites two figures. A July 2026 ThisIsMenopause survey of 1,000 U.S. women ages 35 to 59 in perimenopause found that 14% recognized what was happening right away, so 86% did not. That is the “over 85%” in the headline. The Australian Government Department of Health says around 1 in 4 women have menopause-related symptoms severe enough to affect daily activities. Those figures describe those sources. They are not a diagnosis and they do not mean the quiz can tell you your stage.
       </p>
     </LegalPage>
   );
