@@ -19,15 +19,15 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:30
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Waking at 3 AM, and the Labs Came Back Normal? | Named",
+  title: "The 7 Hidden Perimenopause Signs | Named",
   description:
-    "A 2-minute check for 3 AM wake-ups, a slipping cycle, and labs called normal. Name the stage pattern, then take a clear note to the appointment.",
+    "A 2-minute perimenopause check for cycle timing, a skipped period, sleep, heat, mood, focus, and new aches. See which stage pattern your answers point to.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Waking at 3 AM, and the Labs Came Back Normal? | Named",
+    title: "The 7 Hidden Perimenopause Signs | Named",
     description:
-      "A 2-minute check for 3 AM wake-ups, a slipping cycle, and labs called normal. Name the stage pattern, then take a clear note to the appointment.",
+      "A 2-minute perimenopause check for cycle timing, a skipped period, sleep, heat, mood, focus, and new aches. See which stage pattern your answers point to.",
     url: "/",
     type: "website",
     images: [
