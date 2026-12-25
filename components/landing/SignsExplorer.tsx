@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,139 +12,97 @@ type SignsExplorerProps = {
   onStart: () => void;
 };
 
-const CARD_MS = 3400;
-
 export function SignsExplorer({ marked, onToggle, onStart }: SignsExplorerProps) {
-  const reduceMotion = useReducedMotion();
   const count = marked.length;
-  const rail = useRef<HTMLUListElement>(null);
-  const card = useRef(0);
-  const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = rail.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const node = rail.current;
-    // Desktop shows every card, so there is nothing to scroll.
-    if (!node || reduceMotion || paused || !visible || window.innerWidth >= 768) return;
-
-    const timer = window.setInterval(() => {
-      const cards = node.children.length;
-      card.current = (card.current + 1) % cards;
-      const target = node.children[card.current] as HTMLElement;
-      const left = target.offsetLeft - (node.clientWidth - target.offsetWidth) / 2;
-      node.scrollTo({ left, behavior: "smooth" });
-    }, CARD_MS);
-
-    return () => window.clearInterval(timer);
-  }, [paused, reduceMotion, visible]);
-
-  const hold = () => setPaused(true);
 
   return (
-    <section id="signs" className="py-16 md:py-24">
+    <section id="signs" className="overflow-x-clip py-16 md:py-24">
       <Reveal className="shell">
         <h2 className="h-section max-w-2xl">The 7 signs, and what they get mistaken for</h2>
-        <p className="mt-4 max-w-xl text-muted">
-          Tap the ones that feel familiar. The check asks about each of them.
-          <span className="md:hidden"> The cards move on their own, and stop when you touch them.</span>
-        </p>
+        <p className="mt-4 max-w-xl text-muted">Tap the ones that feel familiar. The check asks about each of them.</p>
       </Reveal>
 
-      <Reveal className="mt-8 md:mt-10" delay={80}>
-        <ul
-          ref={rail}
-          className="rail flex gap-4 overflow-x-auto px-5 pb-4 md:mx-auto md:grid md:max-w-sales md:grid-cols-4 md:gap-5 md:overflow-visible md:px-8 md:pb-0"
-          onPointerDown={hold}
-          onTouchStart={hold}
-          onWheel={hold}
-          onFocus={hold}
-        >
+      <Reveal className="shell mt-8 md:mt-10" delay={80}>
+        <ul className="mx-auto flex max-w-[640px] flex-col">
           {signs.map((sign, index) => {
             const id = sign.character.id;
             const active = marked.includes(id);
+            const dark = index % 2 === 1;
             return (
               <li
                 key={id}
-                className="sign-in w-[74vw] max-w-[290px] shrink-0 snap-center md:w-auto md:max-w-none"
-                style={{ animationDelay: `${index * 70}ms` }}
+                className={`sign-in relative ${index === 0 ? "" : "-mt-3"}`}
+                style={{ zIndex: index + 1, animationDelay: `${index * 70}ms` }}
               >
                 <button
                   type="button"
                   aria-pressed={active}
-                  onClick={() => {
-                    hold();
-                    onToggle(id);
-                  }}
-                  className={`group flex h-full w-full flex-col overflow-hidden rounded-card border bg-white text-left transition duration-300 active:scale-[0.985] md:hover:-translate-y-1 md:hover:shadow-card ${
-                    active ? "border-plum shadow-card ring-1 ring-plum" : "border-line shadow-soft"
-                  }`}
+                  onClick={() => onToggle(id)}
+                  className={`relative flex min-h-[108px] w-full items-center rounded-[22px] py-3.5 pl-[78px] pr-3 text-left shadow-[0_14px_32px_rgba(47,24,48,0.22)] transition duration-300 active:scale-[0.99] min-[360px]:py-4 min-[360px]:pl-[92px] min-[360px]:pr-4 md:min-h-[124px] md:rounded-[26px] md:py-5 md:pl-[118px] md:pr-6 ${
+                    dark ? "bg-plum-deep" : "bg-plum"
+                  } ${active ? "ring-2 ring-coral-bright ring-offset-2 ring-offset-paper" : ""}`}
                 >
-                  <span className={`relative block aspect-[5/4] w-full overflow-hidden ${sign.character.tint}`}>
+                  <span
+                    className={`absolute left-[-8px] top-1/2 h-[70px] w-[70px] -translate-y-1/2 overflow-hidden rounded-full border-[4px] bg-petal shadow-[0_8px_18px_rgba(47,24,48,0.28)] min-[360px]:left-[-10px] min-[360px]:h-[84px] min-[360px]:w-[84px] min-[360px]:border-[5px] md:left-[-14px] md:h-[104px] md:w-[104px] md:border-[6px] ${
+                      active ? "border-coral-bright" : "border-white"
+                    }`}
+                  >
                     <Image
-                      src={sign.character.portrait}
+                      src={sign.character.face}
                       alt={sign.character.alt}
                       fill
-                      sizes="(max-width: 768px) 290px, 270px"
-                      className="sign-photo object-cover object-[50%_42%]"
+                      sizes="104px"
+                      className="object-cover object-[50%_28%]"
                     />
-                    <span
-                      className={`absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full transition duration-300 ${
-                        active ? "bg-plum text-white" : "bg-white/90 text-plum"
-                      }`}
-                    >
-                      <Icon key={String(active)} name={active ? "check" : "plus"} className="pop-in h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-bold uppercase leading-tight tracking-[0.03em] text-white min-[360px]:text-[15px] md:text-[18px]">
+                      {sign.title}
+                    </span>
+                    <span className="mt-1 block text-[12px] leading-snug text-white/85 min-[360px]:mt-1.5 min-[360px]:text-[13px] md:text-[15px]">{sign.body}</span>
+                    <span className="mt-1 block text-[12px] leading-snug text-coral-soft min-[360px]:text-[13px] md:text-[14px]">
+                      Mistaken for {sign.mistakenFor}
                     </span>
                   </span>
-                  <span className="flex flex-1 flex-col p-5">
-                    <span className="font-serif text-[22px] leading-tight text-ink">{sign.title}</span>
-                    <span className="mt-2 text-[15px] leading-relaxed text-muted">{sign.body}</span>
-                    <span className="mt-auto pt-4 text-[15px] text-ink">
-                      Mistaken for <span className="font-medium text-coral">{sign.mistakenFor}</span>
-                    </span>
+                  <span
+                    className={`ml-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition duration-300 min-[360px]:ml-3 min-[360px]:h-8 min-[360px]:w-8 ${
+                      active ? "bg-coral-bright text-white" : "bg-white/15 text-white"
+                    }`}
+                  >
+                    <Icon key={String(active)} name={active ? "check" : "plus"} className="pop-in h-4 w-4" />
                   </span>
                 </button>
               </li>
             );
           })}
-          <li className="w-[74vw] max-w-[290px] shrink-0 snap-center md:w-auto md:max-w-none">
-            <div className="flex h-full min-h-[340px] flex-col justify-between rounded-card bg-plum p-6 text-white">
-              <div>
-                <p className="font-serif text-[64px] leading-none tabular-nums">
-                  {count}
-                  <span className="text-[28px] text-white/60"> of {signs.length}</span>
-                </p>
-                <div className="mt-4 flex gap-1.5" aria-hidden="true">
-                  {signs.map((sign, index) => (
-                    <span
-                      key={sign.title}
-                      className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
-                        index < count ? "bg-coral-bright" : "bg-white/20"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <p className="mt-5 text-base text-white/85" aria-live="polite">
-                  {count === 0
-                    ? "Not sure yet? The check describes each one, so you only choose what happened."
-                    : count === 1
-                      ? "One feels familiar. See how it fits with everything else."
-                      : `${count} feel familiar. See what they look like as one pattern.`}
-                </p>
-              </div>
-              <Button type="button" variant="light" arrow className="cta-breathe mt-6 w-full" onClick={onStart}>
-                Take the check
-              </Button>
-            </div>
-          </li>
         </ul>
+
+        <div className="mx-auto mt-6 max-w-[640px] rounded-[22px] bg-plum p-6 text-white md:rounded-[26px] md:p-7">
+          <p className="font-serif text-[48px] leading-none tabular-nums md:text-[56px]">
+            {count}
+            <span className="text-[24px] text-white/60"> of {signs.length}</span>
+          </p>
+          <div className="mt-4 flex gap-1.5" aria-hidden="true">
+            {signs.map((sign, index) => (
+              <span
+                key={sign.title}
+                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
+                  index < count ? "bg-coral-bright" : "bg-white/20"
+                }`}
+              />
+            ))}
+          </div>
+          <p className="mt-5 text-base text-white/85" aria-live="polite">
+            {count === 0
+              ? "Not sure yet? The check describes each one, so you only choose what happened."
+              : count === 1
+                ? "One feels familiar. See how it fits with everything else."
+                : `${count} feel familiar. See what they look like as one pattern.`}
+          </p>
+          <Button type="button" variant="light" arrow className="cta-breathe mt-6 w-full" onClick={onStart}>
+            Take the check
+          </Button>
+        </div>
       </Reveal>
     </section>
   );
