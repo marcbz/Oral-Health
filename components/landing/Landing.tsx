@@ -73,7 +73,7 @@ export function Landing({ onStart }: { onStart: () => void }) {
         <FinalCall onStart={onStart} />
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md md:hidden">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden">
         {marked.length > 0 ? (
           <p className="fade-in mb-2 text-center text-sm font-medium text-coral" aria-live="polite">
             You marked {marked.length} of {signs.length} signs
@@ -82,7 +82,7 @@ export function Landing({ onStart }: { onStart: () => void }) {
         <Button
           type="button"
           arrow
-          className="cta-breathe min-h-[58px] w-full whitespace-nowrap px-4 text-[15px] min-[360px]:text-[16px] min-[390px]:px-6 min-[390px]:text-[18px]"
+          className="cta-breathe pointer-events-auto min-h-[58px] w-full whitespace-nowrap px-4 text-[15px] min-[360px]:text-[16px] min-[390px]:px-6 min-[390px]:text-[18px]"
           onClick={onStart}
         >
           Check Your Perimenopause Now
