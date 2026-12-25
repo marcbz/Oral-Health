@@ -1,3 +1,4 @@
+import { analyzingSteps, cycleChangeCount, insightLines, loudestArea } from "../lib/quiz/insights";
 import { questions } from "../lib/quiz/questions";
 import { noticedChanges, scoreQuiz } from "../lib/quiz/scoring";
 
@@ -62,9 +63,20 @@ assert(heavy.score >= 0 && heavy.score <= 100, "score must stay within 0 to 100"
 
 const bareAnswer = /^(yes|no|sometimes)\b/i;
 for (const question of questions) {
+  assert(Boolean(question.helper), `${question.id} is missing a highlighted helper`);
   for (const option of question.options) {
     assert(!bareAnswer.test(option.label), `${question.id} still uses a bare answer: ${option.label}`);
   }
 }
+
+const insightAnswers = { ...quiet, q1: "q1-yes", q2: "q2-yes", q7: "q7-yes", q8: "q8-sometimes", q13: "q13-sleep" };
+const insightScore = scoreQuiz(insightAnswers);
+assert(cycleChangeCount(insightAnswers) === 2, "expected two cycle changes");
+assert(loudestArea(insightAnswers)?.label === "Sleep", "expected sleep to be the loudest area");
+assert(
+  insightLines(insightAnswers, insightScore.pattern, insightScore.load).some((line) => line.includes("Sleep stood out")),
+  "expected the insight to name sleep",
+);
+assert(analyzingSteps(insightAnswers, "Nauin")[0].includes("analyzing your answers"), "expected the analyzing line");
 
 console.log("Scoring checks passed.");

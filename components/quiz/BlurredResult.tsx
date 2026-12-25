@@ -16,6 +16,7 @@ export function BlurredResult({ firstName, changeCount, onUnlock }: BlurredResul
     changeCount > 0
       ? `The ${changeCount === 1 ? "change" : `${changeCount} changes`} you named beside it`
       : "What stood out, and what did not",
+    "A chart of sleep, heat, mood, focus, and aches, beside the cycle answers",
     "What to track next, and a note for the appointment",
   ];
 

@@ -65,9 +65,9 @@ export function OfferView() {
   }, []);
 
   return (
-    <div className={`min-h-screen ${showSticky ? "pb-24 md:pb-0" : ""}`}>
+    <div className={`flex min-h-dvh flex-col ${showSticky ? "pb-24 md:pb-0" : ""}`}>
       <SiteHeader action={{ href: "/", label: hasReading ? "Your free reading" : "Take the free check" }} />
-      <main className="shell pb-16 pt-6 md:pb-24 md:pt-12">
+      <main className="shell flex-1 pb-16 pt-6 md:pb-24 md:pt-12">
         {revealedCoupon ? (
           <p className="mb-6 rounded-2xl bg-butter px-5 py-4 text-base text-ink">
             Your exit offer is ready. Use code <strong>STAY10</strong> at checkout for $10 off the ${SALE_PRICE} workbook.
@@ -94,7 +94,9 @@ export function OfferView() {
           </ul>
         </section>
       </main>
-      <SiteFooter />
+      <div className="mt-auto">
+        <SiteFooter />
+      </div>
       {showSticky ? <StickyBuyBar pattern={pattern} score={score} /> : null}
       <ExitIntentPopup pattern={pattern} score={score} reveal="checkout" />
     </div>

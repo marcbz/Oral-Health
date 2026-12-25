@@ -9,9 +9,9 @@ export function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-paper">
+    <div className="flex min-h-dvh flex-col bg-paper">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-quiz px-5 pb-20 pt-10 md:px-6 md:pt-16">
+      <main className="mx-auto w-full max-w-quiz flex-1 px-5 pb-20 pt-10 md:px-6 md:pt-16">
         <article>
           <h1 className="h-section">{title}</h1>
           <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink md:text-lg">{children}</div>
@@ -20,7 +20,9 @@ export function LegalPage({
           </p>
         </article>
       </main>
-      <SiteFooter />
+      <div className="mt-auto">
+        <SiteFooter />
+      </div>
     </div>
   );
 }

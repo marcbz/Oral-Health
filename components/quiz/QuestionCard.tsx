@@ -32,7 +32,11 @@ export function QuestionCard({ question, selectedId, onSelect }: QuestionCardPro
       <h1 ref={titleRef} id="question-title" tabIndex={-1} className="display text-[29px] outline-none md:text-[40px]">
         {question.prompt}
       </h1>
-      {question.helper ? <p className="mt-2 text-base text-muted">{question.helper}</p> : null}
+      {question.helper ? (
+        <p className="mt-3 text-[16px] leading-relaxed text-ink">
+          <span className="question-mark">{question.helper}</span>
+        </p>
+      ) : null}
       <div className="mt-6 grid gap-3" role="radiogroup" aria-labelledby="question-title">
         {question.options.map((option, index) => {
           const selected = selectedId === option.id;
