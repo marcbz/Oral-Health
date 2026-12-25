@@ -55,15 +55,6 @@ body {
     @apply border-urgent;
   }
 
-  .rail {
-    scrollbar-width: none;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .rail::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 /* Headings that receive focus from script announce themselves without looking clickable. */
@@ -104,15 +95,6 @@ body {
   }
 }
 
-@keyframes sign-drift {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.045);
-  }
-}
-
 @keyframes sign-in {
   from {
     opacity: 0;
@@ -131,10 +113,6 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .sign-in {
     animation: sign-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-
-  .sign-photo {
-    animation: sign-drift 9s ease-in-out infinite alternate;
   }
 }
 
