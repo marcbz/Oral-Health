@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { Icon } from "@/components/ui/Icon";
 import type { Question } from "@/lib/quiz/questions";
 
 type QuestionCardProps = {
@@ -11,29 +13,41 @@ type QuestionCardProps = {
 
 export function QuestionCard({ question, selectedId, onSelect }: QuestionCardProps) {
   const reduceMotion = useReducedMotion();
+  const [justPicked, setJustPicked] = useState(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  // Each question mounts after the previous one has left, so focus is moved here, not on a timer.
+  useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  const pick = (optionId: string) => {
+    setJustPicked(true);
+    onSelect(optionId);
+  };
 
   return (
     <fieldset>
       <legend className="sr-only">{question.prompt}</legend>
-      <h1 id="question-title" tabIndex={-1} className="font-serif text-[34px] leading-[1.05] text-ink outline-none md:text-[46px]">
+      <h1 ref={titleRef} id="question-title" tabIndex={-1} className="display text-[29px] outline-none md:text-[40px]">
         {question.prompt}
       </h1>
-      {question.helper ? <p className="mt-3 text-base text-muted md:text-lg">{question.helper}</p> : null}
+      {question.helper ? <p className="mt-2 text-base text-muted">{question.helper}</p> : null}
       <div className="mt-6 grid gap-3" role="radiogroup" aria-labelledby="question-title">
         {question.options.map((option, index) => {
           const selected = selectedId === option.id;
           return (
             <motion.label
               key={option.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={reduceMotion ? undefined : { duration: 0.28, delay: index * 0.06, ease: "easeOut" }}
-              className={`flex min-h-16 w-full cursor-pointer items-start gap-3 rounded-[22px] border px-4 py-4 text-left text-base font-medium leading-snug transition duration-200 focus-within:ring-2 focus-within:ring-coral focus-within:ring-offset-2 focus-within:ring-offset-paper md:text-lg ${
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: justPicked && !selected ? 0.45 : 1, y: 0 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.26, delay: justPicked ? 0 : 0.08 + index * 0.06, ease: "easeOut" }}
+              className={`group flex min-h-[72px] w-full cursor-pointer items-center justify-between gap-4 rounded-[20px] border px-5 py-4 text-left text-[17px] leading-snug text-ink transition-[background-color,border-color,box-shadow] duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-coral has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-paper ${
                 selected
-                  ? "translate-x-1 border-coral bg-blush text-ink shadow-soft"
-                  : "border-coral/10 bg-panel text-ink hover:border-coral/40 hover:bg-blush/40"
+                  ? "border-plum bg-petal shadow-soft"
+                  : "border-line bg-white shadow-soft hover:border-plum-soft hover:shadow-card active:border-plum active:bg-petal"
               }`}
-              onClick={() => onSelect(option.id)}
+              onClick={() => pick(option.id)}
             >
               <input
                 type="radio"
@@ -41,13 +55,17 @@ export function QuestionCard({ question, selectedId, onSelect }: QuestionCardPro
                 name={question.id}
                 value={option.id}
                 checked={selected}
-                onChange={() => onSelect(option.id)}
-              />
-              <span
-                aria-hidden="true"
-                className={`mt-1 h-3 w-3 shrink-0 rounded-full ${selected ? "bg-coral" : "bg-coral/35"}`}
+                onChange={() => pick(option.id)}
               />
               <span>{option.label}</span>
+              <span
+                aria-hidden="true"
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
+                  selected ? "border-plum bg-plum text-white" : "border-plum/25 bg-paper group-hover:border-plum"
+                }`}
+              >
+                {selected ? <Icon name="check" className="pop-in h-4 w-4" /> : null}
+              </span>
             </motion.label>
           );
         })}

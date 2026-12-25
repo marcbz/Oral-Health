@@ -2,47 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #140f18;
-  --foreground: #f8f1ea;
-}
-
 html {
   scroll-behavior: smooth;
+  scroll-padding: 88px 0 120px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  color: #f8f1ea;
-  background:
-    radial-gradient(circle at 12% -10%, rgba(232, 137, 106, 0.18), transparent 32%),
-    radial-gradient(circle at 90% 8%, rgba(122, 86, 148, 0.2), transparent 28%),
-    #140f18;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  color: #2f1830;
+  background: #fffcfb;
+  font-family: var(--font-outfit), system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.6;
 }
 
-@media (min-width: 768px) {
-  body {
-    font-size: 18px;
-  }
+::selection {
+  background: #f5b9a5;
+  color: #35122f;
 }
 
 :focus-visible {
-  outline: 3px solid #e8896a;
+  outline: 3px solid #b93f28;
   outline-offset: 3px;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+@layer components {
+  .display {
+    @apply font-serif text-ink;
+    font-weight: 460;
+    letter-spacing: -0.018em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .h-section {
+    @apply display text-[31px] md:text-[46px];
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold text-coral;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-sales px-5 md:px-8;
+  }
+
+  .field {
+    @apply min-h-14 w-full rounded-2xl border border-[#CDB7C6] bg-white px-4 text-[17px] text-ink transition duration-200 placeholder:text-muted/70 hover:border-plum-soft focus:border-plum focus:outline-none focus:ring-4 focus:ring-plum/10;
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-urgent;
+  }
+
+  .rail {
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Headings that receive focus from script announce themselves without looking clickable. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 .skip-link {
@@ -55,31 +81,95 @@ body {
   left: 1rem;
   top: 1rem;
   z-index: 60;
-  width: auto;
-  height: auto;
-  clip: auto;
-  overflow: visible;
   background: white;
   padding: 0.5rem 1rem;
   border-radius: 999px;
 }
 
-@keyframes sticky-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-  }
-
-  50% {
-    transform: scale(1.018);
-    box-shadow: 0 0 18px rgba(232, 137, 106, 0.38);
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes cta-breathe {
+  0%,
+  100% {
+    box-shadow: 0 8px 20px rgba(74, 30, 72, 0.18);
+  }
+  50% {
+    box-shadow: 0 10px 30px rgba(74, 30, 72, 0.38);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.fade-in {
+  animation: fade-in 0.25s ease-out backwards;
+}
+
+.sheet-in {
+  animation: sheet-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.pop-in {
+  animation: pop-in 0.32s ease-out;
+}
+
 .cta-breathe {
-  animation: sticky-breathe 2.8s ease-in-out infinite;
-  transform-origin: center;
+  animation: cta-breathe 2.8s ease-in-out infinite;
+}
+
+/* Hidden only when motion is welcome, so reduced-motion visitors always see the content. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,8 +181,10 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

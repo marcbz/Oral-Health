@@ -1,21 +1,28 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { Icon } from "@/components/ui/Icon";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "light";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-gradient-to-r from-[#F0B39A] to-[#E8896A] text-[#2A1218] hover:from-[#F6C4B0] hover:to-[#F09A7C] active:from-[#E8896A] active:to-[#C96A4E] shadow-soft",
-  secondary:
-    "bg-panel text-ink border border-coral/30 hover:bg-blush active:bg-mint",
-  ghost: "bg-transparent text-coral hover:bg-blush active:bg-mint",
+  primary: "bg-plum text-white shadow-soft hover:bg-plum-deep hover:shadow-card",
+  secondary: "border border-plum/25 bg-white text-plum hover:border-plum hover:bg-petal",
+  ghost: "text-plum hover:bg-petal",
+  light: "bg-white text-plum shadow-soft hover:bg-petal",
 };
 
 const baseClass =
-  "inline-flex min-h-12 items-center justify-center rounded-full px-6 text-center text-base font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-2 rounded-full text-center font-semibold leading-tight transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
+
+const sizes = {
+  md: "min-h-[54px] px-7 text-[17px]",
+  sm: "min-h-11 px-5 text-[15px]",
+};
 
 type CommonProps = {
   variant?: Variant;
+  size?: keyof typeof sizes;
+  arrow?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -31,8 +38,16 @@ type LinkProps = CommonProps &
   };
 
 export function Button(props: ButtonProps | LinkProps) {
-  const { variant = "primary", className = "", children, ...rest } = props;
-  const classes = `${baseClass} ${variants[variant]} ${className}`;
+  const { variant = "primary", size = "md", arrow = false, className = "", children, ...rest } = props;
+  const classes = `${baseClass} ${sizes[size]} ${variants[variant]} ${className}`;
+  const content = (
+    <>
+      {children}
+      {arrow ? (
+        <Icon name="arrow" className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+      ) : null}
+    </>
+  );
 
   if ("href" in rest && rest.href) {
     const { href, ...anchorProps } = rest;
@@ -40,13 +55,13 @@ export function Button(props: ButtonProps | LinkProps) {
     if (external) {
       return (
         <a href={href} className={classes} {...anchorProps}>
-          {children}
+          {content}
         </a>
       );
     }
     return (
       <Link href={href} className={classes} {...anchorProps}>
-        {children}
+        {content}
       </Link>
     );
   }
@@ -54,7 +69,7 @@ export function Button(props: ButtonProps | LinkProps) {
   const buttonProps = rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
     <button className={classes} {...buttonProps}>
-      {children}
+      {content}
     </button>
   );
 }
