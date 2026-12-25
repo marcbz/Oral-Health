@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { FinalCall } from "@/components/landing/FinalCall";
-import { GuideShelf } from "@/components/landing/GuideShelf";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { MomentsTimeline } from "@/components/landing/MomentsTimeline";
 import { SignsExplorer } from "@/components/landing/SignsExplorer";
@@ -55,7 +54,6 @@ export function Landing({ onStart }: { onStart: () => void }) {
         <SignsExplorer marked={marked} onToggle={toggleSign} onStart={onStart} />
         <MomentsTimeline />
         <HowItWorks onStart={onStart} />
-        <GuideShelf />
 
         <section id="faq" className="shell py-16 md:py-24">
           <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
