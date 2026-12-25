@@ -285,13 +285,13 @@ export function QuizShell() {
             <motion.div key="landing" {...motionProps}>
               <section className="flex min-h-[calc(100dvh-9.5rem)] flex-col justify-center pb-4 md:min-h-0 md:justify-start md:pb-0">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
-                  Named
+                  Perimenopause check · 2 minutes
                 </p>
-                <h1 className="mt-3 font-serif text-[44px] leading-[0.95] text-ink md:text-[68px]">
-                  Nobody named <span className="text-coral">what changed.</span>
+                <h1 className="mt-3 font-serif text-[40px] leading-[0.98] text-ink md:text-[62px]">
+                  The 7 hidden <span className="text-coral">perimenopause signs</span>
                 </h1>
                 <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-ink md:text-[20px]">
-                  The cycle slipped. Sleep broke. The labs came back normal. This check names the stage pattern behind those changes.
+                  In just 2 minutes, see which stage pattern your answers point to. The check asks about cycle timing, a skipped period, sleep, heat, mood, focus, and new aches.
                 </p>
                 <ThoughtCarousel />
                 <p className="mt-4 text-base text-muted md:hidden">
