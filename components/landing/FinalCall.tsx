@@ -9,8 +9,13 @@ export function FinalCall({ onStart }: { onStart: () => void }) {
     >
       <div className="relative z-10 px-5 pt-14 text-center md:pt-20">
         <h2 className="h-section mx-auto max-w-2xl text-plum-deep">Start with the thing you noticed first</h2>
-        <Button type="button" arrow className="cta-breathe mt-6 min-h-[58px] px-8 text-[18px]" onClick={onStart}>
-          Name what changed
+        <Button
+          type="button"
+          arrow
+          className="cta-breathe mt-6 min-h-[58px] whitespace-nowrap px-5 text-[16px] min-[390px]:px-8 min-[390px]:text-[18px]"
+          onClick={onStart}
+        >
+          Check Your Perimenopause Now
         </Button>
         <p className="mt-3 text-[15px] font-medium text-plum-deep">Free, private, about 2 minutes.</p>
       </div>
