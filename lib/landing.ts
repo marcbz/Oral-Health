@@ -5,52 +5,64 @@ export type Sign = {
   title: string;
   mistakenFor: string;
   body: string;
+  /** Higher means the sign disrupts daily life more often. */
+  pain: number;
 };
 
 export const signs: Sign[] = [
-  {
-    character: characters.dates,
-    title: "Periods that shift",
-    mistakenFor: "a busy month",
-    body: "Cycles that run shorter or longer than the one you know.",
-  },
-  {
-    character: characters.skipped,
-    title: "A month that goes missing",
-    mistakenFor: "stress or travel",
-    body: "One period never comes, then the cycle starts again.",
-  },
   {
     character: characters.night,
     title: "The 3 a.m. wake-up",
     mistakenFor: "too much coffee",
     body: "Falling asleep is fine. Getting back to sleep is the fight.",
+    pain: 96,
   },
   {
     character: characters.heat,
     title: "Sudden heat",
     mistakenFor: "a warm room",
     body: "Heat, chills or night sweats that arrive without warning.",
+    pain: 92,
+  },
+  {
+    character: characters.skipped,
+    title: "A month that goes missing",
+    mistakenFor: "stress or travel",
+    body: "One period never comes, then the cycle starts again.",
+    pain: 88,
   },
   {
     character: characters.fuse,
     title: "A shorter fuse",
     mistakenFor: "a bad week",
     body: "Your mood turns faster, and small things land harder.",
+    pain: 84,
+  },
+  {
+    character: characters.dates,
+    title: "Periods that shift",
+    mistakenFor: "a busy month",
+    body: "Cycles that run shorter or longer than the one you know.",
+    pain: 76,
   },
   {
     character: characters.words,
     title: "Lost words",
     mistakenFor: "being tired",
     body: "The word, the name, the reason you walked into the room.",
+    pain: 72,
   },
   {
     character: characters.aches,
     title: "New aches",
     mistakenFor: "getting older",
     body: "Joints, shoulders or hands that are sore in a way that feels new.",
+    pain: 68,
   },
 ];
+
+export const featuredSigns = [...signs].sort((a, b) => b.pain - a.pain).slice(0, 4);
+export const moreSigns = signs.filter((sign) => !featuredSigns.includes(sign));
 
 export type Moment = {
   id: string;
