@@ -1,15 +1,16 @@
 import type { PatternId } from "@/lib/quiz/patterns";
-import type { QuizAnswers } from "@/lib/quiz/scoring";
+import type { LoadLabel, QuizAnswers } from "@/lib/quiz/scoring";
 
-export const PROGRESS_KEY = "oral-health-quiz-progress";
-export const RESULT_KEY = "oral-health-quiz-result";
-export const EXIT_SEEN_KEY = "oral-health-exit-seen";
-export const EXIT_DEADLINE_KEY = "oral-health-exit-deadline";
-export const EXIT_DISMISSED_KEY = "oral-health-exit-dismissed";
-export const CHECKOUT_CLICKED_KEY = "oral-health-checkout-clicked";
-export const COUPON_KEY = "oral-health-coupon";
+export const PROGRESS_KEY = "stage-quiz-progress";
+export const RESULT_KEY = "stage-quiz-result";
+export const EXIT_SEEN_KEY = "stage-quiz-exit-seen";
+export const EXIT_DEADLINE_KEY = "stage-quiz-exit-deadline";
+export const EXIT_DISMISSED_KEY = "stage-quiz-exit-dismissed";
+export const CHECKOUT_CLICKED_KEY = "stage-quiz-checkout-clicked";
+export const COUPON_KEY = "stage-quiz-coupon";
+export const EMAIL_SAVED_KEY = "stage-quiz-email-saved";
 
-export type QuizPhase = "landing" | "intro" | "quiz" | "pause" | "analyzing" | "teaser" | "gate";
+export type QuizPhase = "landing" | "intro" | "quiz" | "pause" | "analyzing";
 
 export type QuizPause = "deeper" | "recap";
 
@@ -24,11 +25,9 @@ export type QuizProgress = {
 export type StoredResult = {
   answers: QuizAnswers;
   rawScore: number;
-  gumTagScore: number;
   score: number;
   pattern: PatternId;
-  redFlag: boolean;
-  unlocked: boolean;
+  load: LoadLabel;
   firstName?: string;
   completedAt: string;
 };
@@ -70,6 +69,11 @@ export function readResult(): StoredResult | null {
 export function writeResult(result: StoredResult): void {
   if (!canUseStorage()) return;
   window.localStorage.setItem(RESULT_KEY, JSON.stringify(result));
+}
+
+export function clearResult(): void {
+  if (!canUseStorage()) return;
+  window.localStorage.removeItem(RESULT_KEY);
 }
 
 export function readSessionFlag(key: string): boolean {

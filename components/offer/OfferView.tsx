@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { isPatternId } from "@/lib/quiz/patterns";
 import { LIST_PRICE, SALE_PRICE } from "@/lib/pricing";
+import { PRODUCT_NAME } from "@/lib/product";
 import { COUPON_KEY, readResult } from "@/lib/storage";
 import { useEffect, useState } from "react";
 
@@ -29,12 +30,12 @@ export function OfferView() {
     <div className="min-h-screen bg-paper">
       <SiteHeader />
       <main className="mx-auto w-full max-w-sales px-4 py-8 md:px-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-coral">The 30-Day Gum Health Reset</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-coral">Working title · {PRODUCT_NAME}</p>
         <h1 className="mt-2 font-serif text-[32px] leading-tight text-ink md:text-[48px]">
-          A calmer 30 days of tracking, instead of guessing.
+          A longer map of the pattern, the notes, and the appointment.
         </h1>
         <p className="mt-4 max-w-3xl text-[17px] text-muted md:text-lg">
-          The workbook is ${SALE_PRICE}, shown against ${LIST_PRICE}. It helps you notice patterns and prepare questions for a dentist. It does not diagnose or treat any condition.
+          The workbook is ${SALE_PRICE}, shown against ${LIST_PRICE}. It helps you track the pattern and prepare questions for a clinician. It does not diagnose or treat any condition.
         </p>
         {revealedCoupon ? (
           <p className="mt-4 rounded-2xl bg-blush px-4 py-3 text-base text-ink">

@@ -7,6 +7,7 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { track } from "@/lib/analytics";
 import { buildCheckoutUrl, DISCOUNT_CODE } from "@/lib/checkout";
 import { EXIT_PRICE, LIST_PRICE, SALE_PRICE } from "@/lib/pricing";
+import { PRODUCT_IMAGE, PRODUCT_IMAGE_ALT } from "@/lib/product";
 import type { PatternId } from "@/lib/quiz/patterns";
 import {
   CHECKOUT_CLICKED_KEY,
@@ -151,17 +152,17 @@ export function ExitIntentPopup({ pattern, score, reveal = "checkout" }: ExitInt
       </p>
       <div className="mt-4 grid gap-4 md:grid-cols-[120px_1fr] md:items-start">
         <SafeImage
-          src="/images/gum-reset-mockup-placeholder.jpg"
-          alt="The 30-Day Gum Health Reset printable workbook"
+          src={PRODUCT_IMAGE}
+          alt={PRODUCT_IMAGE_ALT}
           width={1200}
           height={1500}
           className="mx-auto h-auto w-28 rounded-2xl object-cover md:w-full"
         />
         <ul className="space-y-2 text-base text-ink">
-          <li>The full 30-day gum and breath tracker</li>
-          <li>The dentist appointment preparation sheet</li>
-          <li>The bleeding and sensitivity score</li>
-          <li>The printable bathroom checklist</li>
+          <li>The stage map and cycle notes</li>
+          <li>The appointment script</li>
+          <li>The symptom tracker</li>
+          <li>The questions to bring if the labs were called normal</li>
           <li>Instant PDF access</li>
           <li>30-day money-back guarantee</li>
         </ul>

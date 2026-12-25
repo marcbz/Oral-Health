@@ -10,8 +10,8 @@ type AnalyzingReadingProps = {
 
 const steps = [
   "Reading the answers you gave",
-  "Sorting habit clues from gum clues",
-  "Locking the full reading until you ask for it",
+  "Sorting the cycle clue from the other changes",
+  "Writing the free reading from those answers",
 ];
 
 export function AnalyzingReading({ firstName, onDone }: AnalyzingReadingProps) {
@@ -41,7 +41,7 @@ export function AnalyzingReading({ firstName, onDone }: AnalyzingReadingProps) {
         {firstName ? `${firstName}, your answers are being read.` : "Your answers are being read."}
       </h1>
       <p className="mx-auto mt-4 max-w-xl text-base text-muted md:text-lg">
-        This takes a moment. The preview comes next. The full explanation stays locked until you choose to open it.
+        This takes a moment. Your reading comes next, and it stays free to read.
       </p>
       <div className="mx-auto mt-10 max-w-md space-y-5 text-left">
         {steps.map((step, index) => {

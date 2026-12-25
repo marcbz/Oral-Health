@@ -48,7 +48,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
           pattern,
           score,
           consent: values.consent,
-          source: "bad_breath_quiz",
+          source: "stage_quiz",
           createdAt,
         }),
       });
@@ -75,10 +75,10 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-card bg-panel p-5 shadow-card md:p-8">
       <h2 className="font-serif text-[34px] leading-tight text-ink">
-        {initialName ? `${initialName}, open the full reading.` : "Open the full reading."}
+        {initialName ? `${initialName}, save this reading.` : "Save this reading."}
       </h2>
       <p className="mt-3 text-base text-muted md:text-lg">
-        Enter your real first name and the email you actually check. That is where the full answer, the likely contributors, and the 7-day plan will be tied to you.
+        The reading above is already yours. Leave the email you actually check if you want a copy and the later notes. We will not sell it.
       </p>
 
       <div className="mt-6">
@@ -136,9 +136,9 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
             className="mt-1 h-5 w-5 accent-teal"
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? "consent-error" : undefined}
-            {...register("consent", { required: "Please agree before we show your full result." })}
+            {...register("consent", { required: "Please agree before we send the reading." })}
           />
-          <span>I agree to receive my quiz result and oral health tips. I can unsubscribe anytime.</span>
+          <span>I agree to receive my quiz result and stage notes. I can unsubscribe anytime.</span>
         </label>
         {errors.consent ? (
           <p id="consent-error" role="alert" className="mt-2 text-base text-urgent">
@@ -155,7 +155,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
 
       <div className="mt-6">
         <Button type="submit" className="w-full" disabled={submitting}>
-          {submitting ? "Opening your reading…" : "Send me the full reading"}
+          {submitting ? "Saving your reading…" : "Send me this reading"}
         </Button>
       </div>
       <p className="mt-3 text-base text-muted">Use an inbox you check. We will not sell your email. Unsubscribe anytime.</p>

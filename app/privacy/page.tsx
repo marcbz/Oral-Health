@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy | Oral Health Quiz",
+  title: "Privacy | Stage Check",
   alternates: { canonical: "/privacy" },
 };
 
@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy">
       <p>
-        This quiz stores your answers and result on your device so you can finish the check and reopen your result. If you choose to enter your first name and email, those details are sent to our email provider, Sender.net, so we can deliver your result and oral health tips.
+        This quiz stores your answers and result on your device so you can finish the check and reopen your reading. The reading is shown without an email. If you choose to enter your first name and email, those details are sent to our email provider, Sender.net, so we can send your reading and later stage notes.
       </p>
       <p>
         We do not sell your email. You can unsubscribe from emails at any time. Quiz answers are used to prepare your educational result and to personalize follow-up messages.

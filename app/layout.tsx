@@ -20,21 +20,21 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:30
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "What Is Your Breath Trying to Tell You? | Free Oral Health Quiz",
+  title: "Which Stage Pattern Are Your Answers Pointing To? | Free Perimenopause Quiz",
   description:
-    "Take a free 60-second quiz to identify whether your bad breath or bleeding gums look more like a habit pattern, a gum and tongue pattern, or something a dentist should check.",
+    "Take a free 60-second quiz to see which stage pattern your answers point to, what to track next, and a note you can take to an appointment.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "What Is Your Breath Trying to Tell You? | Free Oral Health Quiz",
+    title: "Which Stage Pattern Are Your Answers Pointing To? | Free Perimenopause Quiz",
     description:
-      "Take a free 60-second quiz to identify whether your bad breath or bleeding gums look more like a habit pattern, a gum and tongue pattern, or something a dentist should check.",
+      "Take a free 60-second quiz to see which stage pattern your answers point to, what to track next, and a note you can take to an appointment.",
     url: "/",
     type: "website",
     images: [
       {
         url: "/images/quiz-hero-placeholder.jpg",
-        alt: "Woman checking her oral health routine at home",
+        alt: "Placeholder image for the free stage check",
       },
     ],
   },

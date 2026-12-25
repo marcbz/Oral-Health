@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       score: data.score,
       quizAnswers: JSON.stringify(data.answers),
       consent: "yes",
-      source: data.source || "bad_breath_quiz",
+      source: data.source || "stage_quiz",
       lastQuizAt: data.createdAt,
     });
     delivered = result.delivered;
