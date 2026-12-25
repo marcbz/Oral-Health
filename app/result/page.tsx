@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AppointmentNote } from "@/components/result/AppointmentNote";
 import { ExitIntentPopup } from "@/components/result/ExitIntentPopup";
 import { ProductBridge } from "@/components/result/ProductBridge";
+import { ReadingInsights } from "@/components/result/ReadingInsights";
 import { ResultSummary } from "@/components/result/ResultSummary";
 import { StickyBuyBar } from "@/components/result/StickyBuyBar";
 import { SymptomBoard } from "@/components/result/SymptomBoard";
@@ -102,10 +103,11 @@ function ResultClient() {
   };
 
   return (
-    <div className={`min-h-screen md:pb-0 ${showSticky ? "pb-24" : ""}`}>
+    <div className="flex min-h-dvh flex-col">
       <SiteHeader action={{ href: "#result-next-step", label: PRODUCT_NAME }} />
-      <main className="shell pb-16 pt-5 md:pb-24 md:pt-10">
+      <main className="shell flex-1 pb-16 pt-5 md:pb-24 md:pt-10">
         <ResultSummary pattern={result.pattern} load={result.load} firstName={result.firstName} />
+        <ReadingInsights answers={result.answers} pattern={result.pattern as PatternId} load={result.load} />
 
         <section className="mt-14 md:mt-20">
           <Reveal>
@@ -173,7 +175,9 @@ function ResultClient() {
 
       {showSticky ? <StickyBuyBar pattern={result.pattern} score={result.score} /> : null}
 
-      <SiteFooter />
+      <div className="mt-auto">
+        <SiteFooter reserveMobileCta />
+      </div>
       <ExitIntentPopup pattern={result.pattern} score={result.score} reveal="after-checkout-attempt" />
     </div>
   );

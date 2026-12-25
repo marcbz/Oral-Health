@@ -300,7 +300,9 @@ export function QuizShell() {
         </AnimatePresence>
       </main>
 
-      <SiteFooter minimal />
+      <div className="mt-auto">
+        <SiteFooter minimal />
+      </div>
       <Modal open={formOpen && Boolean(scored)} title="See your results" onClose={() => setFormOpen(false)}>
         {scored ? (
           <EmailGate
