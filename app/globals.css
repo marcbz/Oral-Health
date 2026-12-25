@@ -103,11 +103,15 @@ body {
 }
 
 .moment-zoom {
-  animation: moment-zoom 5.2s ease-out forwards;
+  animation: moment-zoom 2.5s ease-out forwards;
 }
 
 .moment-progress {
-  animation: moment-progress 5.2s linear forwards;
+  animation: moment-progress 2.5s linear forwards;
+}
+
+.moment-zoom-paused {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: no-preference) {
