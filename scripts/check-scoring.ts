@@ -1,5 +1,5 @@
 import { analyzingSteps, cycleChangeCount, insightLines, loudestArea } from "../lib/quiz/insights";
-import { questions } from "../lib/quiz/questions";
+import { highlightDelayMs, questions } from "../lib/quiz/questions";
 import { noticedChanges, scoreQuiz } from "../lib/quiz/scoring";
 
 function assert(condition: boolean, message: string) {
@@ -78,5 +78,11 @@ assert(
   "expected the insight to name sleep",
 );
 assert(analyzingSteps(insightAnswers, "Nauin")[0].includes("analyzing your answers"), "expected the analyzing line");
+assert(highlightDelayMs("And the longer waits?") === 2000, "short questions should wait 2 seconds");
+assert(
+  highlightDelayMs("Nauin, what has your period been doing lately?") > highlightDelayMs("And the longer waits?"),
+  "longer questions should wait longer",
+);
+assert(highlightDelayMs("Nauin, what has your period been doing lately?") >= 2000, "highlight delay must stay at least 2 seconds");
 
 console.log("Scoring checks passed.");

@@ -163,3 +163,11 @@ export function getQuestion(id: string): Question | undefined {
 export function getOption(questionId: string, optionId: string): AnswerOption | undefined {
   return getQuestion(questionId)?.options.find((option) => option.id === optionId);
 }
+
+/** Wait long enough to read the question, never less than 2 seconds. Longer questions wait longer. */
+export function highlightDelayMs(questionText: string): number {
+  const text = questionText.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  const extra = Math.max(0, words - 5) * 160 + Math.max(0, text.length - 28) * 10;
+  return Math.min(4500, Math.round(2000 + extra));
+}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Icon } from "@/components/ui/Icon";
-import type { Question } from "@/lib/quiz/questions";
+import { highlightDelayMs, type Question } from "@/lib/quiz/questions";
 
 type QuestionCardProps = {
   question: Question;
@@ -14,12 +14,20 @@ type QuestionCardProps = {
 export function QuestionCard({ question, selectedId, onSelect }: QuestionCardProps) {
   const reduceMotion = useReducedMotion();
   const [justPicked, setJustPicked] = useState(false);
+  const [highlighted, setHighlighted] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const highlightDelay = highlightDelayMs(question.prompt);
 
   // Each question mounts after the previous one has left, so focus is moved here, not on a timer.
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
   }, []);
+
+  useEffect(() => {
+    setHighlighted(false);
+    const timer = window.setTimeout(() => setHighlighted(true), highlightDelay);
+    return () => window.clearTimeout(timer);
+  }, [highlightDelay, question.id]);
 
   const pick = (optionId: string) => {
     setJustPicked(true);
@@ -34,7 +42,7 @@ export function QuestionCard({ question, selectedId, onSelect }: QuestionCardPro
       </h1>
       {question.helper ? (
         <p className="mt-3 text-[16px] leading-relaxed text-ink">
-          <span className="question-mark">{question.helper}</span>
+          <span className={highlighted ? "question-mark" : undefined}>{question.helper}</span>
         </p>
       ) : null}
       <div className="mt-6 grid gap-3" role="radiogroup" aria-labelledby="question-title">
