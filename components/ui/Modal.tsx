@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { Icon } from "@/components/ui/Icon";
 
 type ModalProps = {
   open: boolean;
@@ -16,7 +17,13 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
 
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  // Depends on `open` only, so a parent that re-renders every second does not steal focus back.
   useEffect(() => {
     if (!open) return;
 
@@ -28,7 +35,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== "Tab" || !dialog) return;
@@ -56,16 +63,17 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
       document.body.style.overflow = previousOverflow;
       previouslyFocused.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 md:items-center md:p-6">
+    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
       <button
         type="button"
-        aria-label="Close offer"
-        className="absolute inset-0 cursor-default"
+        aria-label="Close dialog"
+        tabIndex={-1}
+        className="fade-in absolute inset-0 cursor-default bg-plum-deep/55 backdrop-blur-sm"
         onClick={onClose}
       />
       <div
@@ -73,19 +81,19 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-t-[24px] bg-panel p-5 shadow-card md:rounded-card md:p-7"
+        className="sheet-in relative z-10 max-h-[92dvh] w-full max-w-[520px] overflow-y-auto rounded-t-[28px] bg-paper p-5 pb-7 shadow-lift md:rounded-[28px] md:p-8"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 id={titleId} className="font-serif text-[28px] leading-tight text-ink md:text-[32px]">
+          <h2 id={titleId} className="display text-[28px] md:text-[34px]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl text-coral hover:bg-blush active:bg-mint"
+            className="-mr-1 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-petal text-plum transition hover:bg-apricot"
             aria-label="Close"
           >
-            ×
+            <Icon name="close" />
           </button>
         </div>
         {children}
