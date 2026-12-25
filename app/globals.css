@@ -195,14 +195,13 @@ body {
 }
 
 .mark-sweep {
-  font-weight: 560;
-  padding: 0 0.06em;
-  background-image:
-    linear-gradient(105deg, transparent 0%, transparent 36%, rgba(255, 253, 240, 0.9) 50%, transparent 64%, transparent 100%),
-    linear-gradient(180deg, rgba(255, 229, 102, 0.15), #ffe14a 28%, #f6d23a);
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0.04em 0.1em 0.08em;
+  background-image: linear-gradient(#ffe033, #ffd000);
   background-repeat: no-repeat;
-  background-position: -60% 70%, 0 78%;
-  background-size: 48% 0.62em, 100% 0.58em;
+  background-position: left 62%;
+  background-size: 100% 0.78em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -213,27 +212,17 @@ body {
   }
 
   .mark-sweep {
-    background-size: 48% 0.62em, 0% 0.58em;
-    animation:
-      mark-draw 0.95s cubic-bezier(0.22, 0.8, 0.3, 1) 0.28s forwards,
-      mark-sheen 2.4s ease-in-out 1.3s infinite;
+    background-size: 0% 0.78em;
+    animation: mark-draw 0.9s ease-out 0.35s forwards;
   }
 }
 
 @keyframes mark-draw {
+  from {
+    background-size: 0% 0.78em;
+  }
   to {
-    background-size: 48% 0.62em, 100% 0.58em;
-  }
-}
-
-@keyframes mark-sheen {
-  0%,
-  22% {
-    background-position: -70% 70%, 0 78%;
-  }
-  68%,
-  100% {
-    background-position: 170% 70%, 0 78%;
+    background-size: 100% 0.78em;
   }
 }
 
