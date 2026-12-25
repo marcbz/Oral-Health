@@ -19,15 +19,15 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:30
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Nobody Named What Changed | Named",
+  title: "Waking at 3 AM, and the Labs Came Back Normal? | Named",
   description:
-    "A free check for the cycle slip, the broken sleep, and the normal labs. Name the stage pattern, then take a clear note to the appointment.",
+    "A 2-minute check for 3 AM wake-ups, a slipping cycle, and labs called normal. Name the stage pattern, then take a clear note to the appointment.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Nobody Named What Changed | Named",
+    title: "Waking at 3 AM, and the Labs Came Back Normal? | Named",
     description:
-      "A free check for the cycle slip, the broken sleep, and the normal labs. Name the stage pattern, then take a clear note to the appointment.",
+      "A 2-minute check for 3 AM wake-ups, a slipping cycle, and labs called normal. Name the stage pattern, then take a clear note to the appointment.",
     url: "/",
     type: "website",
     images: [

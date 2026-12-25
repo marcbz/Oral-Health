@@ -285,13 +285,13 @@ export function QuizShell() {
             <motion.div key="landing" {...motionProps}>
               <section className="flex min-h-[calc(100dvh-9.5rem)] flex-col justify-center pb-4 md:min-h-0 md:justify-start md:pb-0">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
-                  Named
+                  13 questions · about 2 minutes
                 </p>
-                <h1 className="mt-3 font-serif text-[44px] leading-[0.95] text-ink md:text-[68px]">
-                  Nobody named <span className="text-coral">what changed.</span>
+                <h1 className="mt-3 font-serif text-[36px] leading-[0.98] text-ink md:text-[58px]">
+                  Waking at 3 AM, and the labs came back <span className="text-coral">normal?</span>
                 </h1>
                 <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-ink md:text-[20px]">
-                  The cycle slipped. Sleep broke. The labs came back normal. This check names the stage pattern behind those changes.
+                  Name what changed in 2 minutes. A slipping cycle, broken sleep, and a visit that ended too soon. The free reading names the stage pattern.
                 </p>
                 <ThoughtCarousel />
                 <p className="mt-4 text-base text-muted md:hidden">
