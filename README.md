@@ -6,6 +6,18 @@ After the quiz, the answers are analyzed for a few seconds. The result stays blu
 
 The paid follow-up product currently uses the working title **The Stage Guide**, shown at $27 with a compare-at price of $47. The name can change later. The code STAY10 is revealed only after a visitor tries to leave checkout.
 
+## Characters and images
+
+The seven women on the site are fictional and were created with AI. One stands for each of the seven signs the quiz asks about. They are defined in `lib/characters.ts`, along with the question and result pattern each one appears beside. Use them only for a thought or a scenario, never as a customer, reviewer, or clinician. The footer and the FAQ say so.
+
+- `public/images/woman-*.webp`: portraits
+- `public/images/face-*.webp`: small face crops for avatars
+- `public/images/scene-*.webp`: everyday scenes
+- `public/images/cast-together.webp` and `og-named.jpg`: the group, and the link preview
+- `public/images/stage-guide-product.webp`: The Stage Guide
+
+Landing copy (signs, moments, FAQ) lives in `lib/landing.ts`. The FAQ structured data is built from the same list.
+
 ## Local setup
 
 ```bash
