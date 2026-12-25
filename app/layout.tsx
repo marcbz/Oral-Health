@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
 import "./globals.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-outfit",
   display: "swap",
 });
 
 const fraunces = Fraunces({
   subsets: ["latin"],
+  axes: ["opsz"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -32,11 +33,17 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/quiz-hero-placeholder.jpg",
-        alt: "Placeholder image for the free stage check",
+        url: "/images/og-named.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Five fictional women in their forties and fifties laughing together",
       },
     ],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#4A1E48",
 };
 
 export default function RootLayout({
@@ -47,6 +54,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${outfit.variable} ${fraunces.variable} antialiased`}>
+        <noscript>
+          <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
         <AnalyticsScripts />
         {children}
       </body>
