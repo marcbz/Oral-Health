@@ -1,17 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AnalyzingReading } from "@/components/quiz/AnalyzingReading";
-import { EmailGate } from "@/components/quiz/EmailGate";
 import { GuideNote } from "@/components/quiz/GuideNote";
 import { NameStep } from "@/components/quiz/NameStep";
 import { PauseCard } from "@/components/quiz/PauseCard";
 import { ProgressBar } from "@/components/quiz/ProgressBar";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { StoryPlaceholders } from "@/components/quiz/StoryPlaceholders";
-import { TeaserResult } from "@/components/quiz/TeaserResult";
 import { Button } from "@/components/ui/Button";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { SiteFooter } from "@/components/ui/SiteFooter";
@@ -34,16 +32,16 @@ import {
 
 const patternCards = [
   {
-    title: "The habit that rebuilds overnight",
-    body: "Dry mouth, coffee, alcohol, mouth breathing, and a routine that slips. The smell can fade after you brush, then return before the next conversation.",
+    title: "The cycle that starts to shift",
+    body: "Shorter months, longer gaps, or a rhythm that used to be predictable. The first change is easy to explain away, and hard to ignore once you notice it.",
   },
   {
-    title: "The signs you keep rinsing past",
-    body: "Bleeding, plaque, tongue coating, and missed cleanings. If the mint wears off and the worry stays, this is the pattern the check looks for.",
+    title: "The changes that arrive beside it",
+    body: "Sleep, heat, mood, focus, or a body that feels different. These can show up before anyone has named a stage.",
   },
   {
-    title: "The symptoms that should not wait",
-    body: "Pain, swelling, loose teeth, or bleeding that does not stop should be checked by a dentist. Another rinse is not the next step.",
+    title: "The visit that runs out of time",
+    body: "A short appointment, a normal lab note, and the feeling that the real question never got asked. The reading ends with a note you can take in.",
   },
 ];
 
@@ -55,12 +53,11 @@ export function QuizShell() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [firstName, setFirstName] = useState("");
-  const [devMessage, setDevMessage] = useState<string | null>(null);
   const advanceTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const storedResult = readResult();
-    if (storedResult?.unlocked) {
+    if (storedResult?.answers) {
       router.replace(`/result?pattern=${storedResult.pattern}&score=${storedResult.score}`);
       return;
     }
@@ -108,14 +105,6 @@ export function QuizShell() {
     };
   }, []);
 
-  const scored = useMemo(() => {
-    try {
-      return scoreQuiz(answers);
-    } catch {
-      return null;
-    }
-  }, [answers]);
-
   const beginIntro = () => {
     track("QuizStart");
     setPhase("intro");
@@ -128,8 +117,21 @@ export function QuizShell() {
   };
 
   const finishAnalyzing = useCallback(() => {
-    setPhase("teaser");
-  }, []);
+    try {
+      const result = scoreQuiz(answers);
+      writeResult({
+        ...result,
+        answers,
+        firstName,
+        completedAt: new Date().toISOString(),
+      });
+      clearProgress();
+      router.push(`/result?pattern=${result.pattern}&score=${result.score}`);
+    } catch {
+      setPhase("quiz");
+      setCurrentIndex(QUESTION_COUNT - 1);
+    }
+  }, [answers, firstName, router]);
 
   const selectAnswer = (optionId: string) => {
     const question = questions[currentIndex];
@@ -144,15 +146,14 @@ export function QuizShell() {
         writeResult({
           ...result,
           answers: nextAnswers,
-          unlocked: false,
           firstName,
           completedAt: new Date().toISOString(),
         });
         setPhase("analyzing");
         return;
       }
-      if (currentIndex === 2 || currentIndex === 5) {
-        setPause(currentIndex === 2 ? "deeper" : "recap");
+      if (currentIndex === 1 || currentIndex === 3) {
+        setPause(currentIndex === 1 ? "deeper" : "recap");
         setPhase("pause");
         return;
       }
@@ -162,16 +163,12 @@ export function QuizShell() {
 
   const continueFromPause = () => {
     setPhase("quiz");
-    setCurrentIndex(pause === "deeper" ? 3 : 6);
+    setCurrentIndex(pause === "deeper" ? 2 : 4);
   };
 
   const goBack = () => {
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
-    if (phase === "gate") {
-      setPhase("teaser");
-      return;
-    }
-    if (phase === "teaser" || phase === "analyzing") {
+    if (phase === "analyzing") {
       setPhase("quiz");
       setCurrentIndex(QUESTION_COUNT - 1);
       return;
@@ -184,8 +181,8 @@ export function QuizShell() {
       setPhase("intro");
       return;
     }
-    if (phase === "quiz" && (currentIndex === 3 || currentIndex === 6)) {
-      setPause(currentIndex === 3 ? "deeper" : "recap");
+    if (phase === "quiz" && (currentIndex === 2 || currentIndex === 4)) {
+      setPause(currentIndex === 2 ? "deeper" : "recap");
       setPhase("pause");
       return;
     }
@@ -194,23 +191,6 @@ export function QuizShell() {
       return;
     }
     setCurrentIndex((index) => index - 1);
-  };
-
-  const unlockResult = (name: string, developmentMessage?: string) => {
-    if (!scored) return;
-    track("Lead", { pattern: scored.pattern, score: scored.score });
-    writeResult({
-      ...scored,
-      answers,
-      unlocked: true,
-      firstName: name,
-      completedAt: new Date().toISOString(),
-    });
-    clearProgress();
-    if (developmentMessage && process.env.NODE_ENV === "development") {
-      setDevMessage(developmentMessage);
-    }
-    router.push(`/result?pattern=${scored.pattern}&score=${scored.score}`);
   };
 
   const motionProps = reduceMotion
@@ -225,7 +205,7 @@ export function QuizShell() {
   const question = questions[currentIndex];
   const answeredCount = questions.filter((item) => answers[item.id]).length;
   const progressValue =
-    phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 3 : 6) : QUESTION_COUNT;
+    phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 2 : 4) : QUESTION_COUNT;
 
   return (
     <div className={`min-h-screen bg-paper ${phase === "landing" ? "pb-24 md:pb-0" : ""}`}>
@@ -268,20 +248,20 @@ export function QuizShell() {
               <section className="grid items-center gap-8 md:grid-cols-[1.05fr_0.95fr]">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
-                    Free 60-second oral health check
+                    Free 60-second stage check
                   </p>
                   <h1 className="mt-3 font-serif text-[40px] leading-[0.98] text-ink md:text-[64px]">
-                    What is your breath <span className="text-coral">trying to tell you?</span>
+                    Which stage pattern <span className="text-coral">are your answers pointing to?</span>
                   </h1>
                   <p className="mt-4 text-[17px] leading-relaxed text-ink md:text-[19px]">
-                    You check it before you speak. You turn slightly away. You rinse, and the worry comes back before the meeting is over.
+                    The cycle changes. Sleep gets thinner. A short visit ends before the real question. This check sorts what you are noticing into a stage pattern you can read.
                   </p>
                   <p className="mt-3 hidden text-[17px] leading-relaxed text-muted md:block md:text-[19px]">
-                    A short, personal check. Questions, then a pause, then the next clue. The full reading stays locked until you ask for it.
+                    Six questions. A short pause. Then a free reading: the pattern, what to track, and a note for the appointment.
                   </p>
                   <div className="mt-6 hidden md:block">
                     <Button type="button" onClick={beginIntro}>
-                      See What My Breath Is Telling Me
+                      See my stage reading
                     </Button>
                     <p className="mt-3 text-base text-muted">
                       About 60 seconds. Private. No diagnosis. Just the pattern and a clear next step.
@@ -290,7 +270,7 @@ export function QuizShell() {
                 </div>
                 <SafeImage
                   src="/images/quiz-hero-placeholder.jpg"
-                  alt="Placeholder illustration for the oral health check"
+                  alt="Placeholder illustration for the stage check"
                   width={1600}
                   height={1200}
                   priority
@@ -327,10 +307,10 @@ export function QuizShell() {
 
               <section className="mt-14">
                 <h2 className="font-serif text-[34px] leading-tight text-ink md:text-[44px]">
-                  Covering the smell does not answer why it keeps coming back.
+                  A symptom list does not tell you where you are.
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                  If you have already tried brushing harder, mints, or mouthwash, you already know the short relief. The unfinished part is the same worry tomorrow morning. This check sorts what you are noticing so the next step matches the pattern, including when that next step is a dentist.
+                  Most pages count symptoms. This check looks at the cycle first, then the change that has been hardest to ignore, then what you want clearer before the next visit. The reading is free. It is educational, not a diagnosis.
                 </p>
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (
@@ -346,7 +326,7 @@ export function QuizShell() {
 
               <div className="mt-8 hidden md:block">
                 <Button type="button" onClick={beginIntro}>
-                  See What My Breath Is Telling Me
+                  See my stage reading
                 </Button>
               </div>
             </motion.div>
@@ -382,38 +362,13 @@ export function QuizShell() {
             </motion.div>
           ) : null}
 
-          {phase === "teaser" && scored ? (
-            <motion.div key="teaser" {...motionProps}>
-              <TeaserResult
-                pattern={scored.pattern}
-                score={scored.score}
-                firstName={firstName}
-                onUnlock={() => setPhase("gate")}
-              />
-            </motion.div>
-          ) : null}
-
-          {phase === "gate" && scored ? (
-            <motion.div key="gate" {...motionProps}>
-              <EmailGate
-                answers={answers}
-                pattern={scored.pattern}
-                score={scored.score}
-                initialName={firstName}
-                onSuccess={unlockResult}
-              />
-              {devMessage ? (
-                <p className="mt-4 rounded-2xl bg-panel px-4 py-3 text-base text-muted shadow-soft">{devMessage}</p>
-              ) : null}
-            </motion.div>
-          ) : null}
         </AnimatePresence>
       </main>
 
       {phase === "landing" ? (
         <div className="fixed inset-x-0 bottom-0 overflow-visible border-t border-coral/15 bg-night/95 p-3 md:hidden">
           <Button type="button" className="cta-breathe w-full" onClick={beginIntro}>
-            See What My Breath Is Telling Me
+            See my stage reading
           </Button>
         </div>
       ) : null}

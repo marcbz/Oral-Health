@@ -21,7 +21,7 @@ function answerLabel(questionId: string, answers: QuizAnswers): string {
 
 export function PauseCard({ pause, firstName, answers, onContinue }: PauseCardProps) {
   const name = firstName.trim() || "there";
-  const recapIds = pause === "deeper" ? ["q1", "q2", "q3"] : ["q4", "q5", "q6"];
+  const recapIds = pause === "deeper" ? ["q1", "q2"] : ["q3", "q4"];
 
   return (
     <section>
@@ -33,8 +33,8 @@ export function PauseCard({ pause, firstName, answers, onContinue }: PauseCardPr
       </h1>
       <p className="mt-4 text-base text-muted md:text-lg">
         {pause === "deeper"
-          ? "The next questions look past the first signs. Your answers so far are only the opening of the reading."
-          : "You are past the halfway point. The last questions decide whether this stays a habit pattern or points to something a dentist should check."}
+          ? "The cycle answer is the main clue. The next questions are about what has been hardest to ignore, and how care has felt."
+          : "You are past the halfway point. The last questions are about the appointment, and what you want made clearer first."}
       </p>
 
       <div className="mt-6 flex items-center gap-3 rounded-card bg-panel p-4">
@@ -47,12 +47,12 @@ export function PauseCard({ pause, firstName, answers, onContinue }: PauseCardPr
         />
         <p className="text-base text-ink">
           {pause === "deeper"
-            ? "I have the first clues. Stay with me — the useful part is what comes next."
-            : "Almost there. One more stretch, then your reading is built from these answers."}
+            ? "I have the first clues. The useful part is what comes next."
+            : "Almost there. One more stretch, then the reading is built from these answers."}
         </p>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {recapIds.map((id) => {
           const question = questions.find((item) => item.id === id);
           return (
@@ -65,7 +65,7 @@ export function PauseCard({ pause, firstName, answers, onContinue }: PauseCardPr
       </div>
 
       <div className="mt-6 rounded-card bg-blush p-4 text-base text-ink">
-        Your answers stay private. Nothing here is a diagnosis. The full reading names the pattern, the likely contributors, and the next step.
+        Your answers stay private. Nothing here is a diagnosis. The reading names the pattern, what to track, and a note for the appointment.
       </div>
 
       <PauseStories />

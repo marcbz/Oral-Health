@@ -9,7 +9,7 @@ const faq = {
       name: "Is this quiz a diagnosis?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. This quiz is for educational purposes only. It does not diagnose or treat gum disease, bad breath, or any other condition.",
+        text: "No. This quiz is for educational purposes only. It sorts answers into a stage pattern. It does not diagnose or treat perimenopause or any other condition.",
       },
     },
     {
@@ -17,15 +17,15 @@ const faq = {
       name: "How long does the quiz take?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The quiz takes about 60 seconds. It has 8 quick questions plus one question about symptoms a dentist should check.",
+        text: "The quiz takes about 60 seconds. It has 6 short questions, then a free reading with the pattern, what to track, and a note for an appointment.",
       },
     },
     {
       "@type": "Question",
-      name: "What happens after I enter my email?",
+      name: "Do I have to enter an email to read the result?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You unlock your full educational result and can receive your 7-day action plan and oral health tips. You can unsubscribe anytime. We do not sell your email.",
+        text: "No. The reading is free on the result page. You can leave an email if you want a copy and later stage notes. You can unsubscribe anytime. We do not sell your email.",
       },
     },
   ],

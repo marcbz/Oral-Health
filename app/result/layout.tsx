@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Your oral health pattern | Free Oral Health Quiz",
+  title: "Your stage reading | Free perimenopause quiz",
   robots: { index: false, follow: false },
   alternates: { canonical: "/result" },
 };

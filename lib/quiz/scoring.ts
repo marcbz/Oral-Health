@@ -1,34 +1,33 @@
 import { getOption, questions } from "./questions";
 import type { PatternId } from "./patterns";
 
-export const MAX_RAW_SCORE = 44;
-export const MIN_DISPLAY_SCORE = 47;
+export const MAX_RAW_SCORE = 17;
 
 export type QuizAnswers = Record<string, string>;
 
+export type LoadLabel = "Light" | "Noticeable" | "Heavy";
+
 export type QuizScore = {
   rawScore: number;
-  gumTagScore: number;
-  normalizedScore: number;
   score: number;
   pattern: PatternId;
-  redFlag: boolean;
+  load: LoadLabel;
 };
 
-export function toDisplayScore(rawScore: number): number {
-  const scaled = MIN_DISPLAY_SCORE + Math.round((rawScore / MAX_RAW_SCORE) * (100 - MIN_DISPLAY_SCORE));
-  return Math.min(100, Math.max(MIN_DISPLAY_SCORE, scaled));
-}
+const stageByCycle: Record<string, PatternId> = {
+  "q2-a": "unsure",
+  "q2-b": "early",
+  "q2-c": "early",
+  "q2-d": "late",
+  "q2-e": "post",
+  "q2-f": "surgical",
+  "q2-g": "mixed",
+};
 
-export const SCORE_RATINGS = ["Raised", "Bad", "Worse", "Worst"] as const;
-
-export type ScoreRatingLabel = (typeof SCORE_RATINGS)[number];
-
-export function scoreRating(score: number): ScoreRatingLabel {
-  if (score >= 90) return "Worst";
-  if (score >= 75) return "Worse";
-  if (score >= 60) return "Bad";
-  return "Raised";
+export function loadLabel(rawScore: number): LoadLabel {
+  if (rawScore >= 13) return "Heavy";
+  if (rawScore >= 8) return "Noticeable";
+  return "Light";
 }
 
 export function answersAreComplete(answers: QuizAnswers): boolean {
@@ -41,32 +40,19 @@ export function scoreQuiz(answers: QuizAnswers): QuizScore {
   }
 
   let rawScore = 0;
-  let gumTagScore = 0;
-  let redFlag = false;
-
   for (const question of questions) {
     const option = getOption(question.id, answers[question.id]);
     if (!option) {
       throw new Error("Quiz answers are incomplete.");
     }
     rawScore += option.score;
-    if (option.tag === "gum") {
-      gumTagScore += option.score;
-    }
-    if (option.redFlag) {
-      redFlag = true;
-    }
   }
 
-  const normalizedScore = Math.round((rawScore / MAX_RAW_SCORE) * 100);
-  const score = toDisplayScore(rawScore);
-
-  let pattern: PatternId = "A";
-  if (redFlag) {
-    pattern = "C";
-  } else if (gumTagScore >= 8 || normalizedScore >= 18) {
-    pattern = "B";
+  const pattern = stageByCycle[answers.q2];
+  if (!pattern) {
+    throw new Error("The cycle answer is not valid.");
   }
 
-  return { rawScore, gumTagScore, normalizedScore, score, pattern, redFlag };
+  const score = Math.min(100, Math.round((rawScore / MAX_RAW_SCORE) * 100));
+  return { rawScore, score, pattern, load: loadLabel(rawScore) };
 }

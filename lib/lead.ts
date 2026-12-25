@@ -52,16 +52,16 @@ export function validateLead(body: unknown): { data?: LeadInput; errors: LeadErr
   const answers = readAnswers(input.answers);
   const pattern = input.pattern;
   const score = input.score;
-  const source = cleanText(input.source, 60) || "bad_breath_quiz";
+  const source = cleanText(input.source, 60) || "stage_quiz";
   const createdAtRaw = cleanText(input.createdAt, 40);
   const createdAtDate = createdAtRaw ? new Date(createdAtRaw) : new Date();
 
   if (name.length < 2) errors.name = "Enter your first name, at least 2 characters.";
   if (!EMAIL_PATTERN.test(email)) errors.email = "Enter a valid email address.";
-  if (!consent) errors.consent = "Please agree to receive your quiz result and oral health tips.";
+  if (!consent) errors.consent = "Please agree to receive your quiz result and stage notes.";
   if (!answers) errors.form = "Quiz answers are incomplete.";
   if (!isPatternId(pattern)) errors.form = "The quiz pattern is not valid.";
-  if (typeof score !== "number" || !Number.isFinite(score) || score < 47 || score > 100) {
+  if (typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 100) {
     errors.form = "The quiz score is not valid.";
   }
   if (Number.isNaN(createdAtDate.getTime())) {

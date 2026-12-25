@@ -2,15 +2,12 @@ import { getOption, type Question } from "@/lib/quiz/questions";
 import type { QuizAnswers } from "@/lib/quiz/scoring";
 
 const prompts: Record<string, string> = {
-  q1: "when does your breath feel worst?",
-  q2: "do your gums bleed when you brush or floss?",
-  q3: "do you notice a coating on your tongue?",
-  q4: "does your mouth feel dry?",
-  q5: "do sinus issues or allergies show up for you?",
-  q6: "when was your last dental cleaning?",
-  q7: "which routine are you using right now?",
-  q8: "how much is this affecting your confidence?",
-  q9: "are any of these symptoms happening right now?",
+  q1: "where are you right now?",
+  q2: "in the last 6 months, how has your period changed?",
+  q3: "which change has been hardest to ignore lately?",
+  q4: "what has care felt like so far?",
+  q5: "if you had a short appointment tomorrow, what would happen?",
+  q6: "what do you want clearer first?",
 };
 
 export function personalizedPrompt(question: Question, firstName: string): string {
@@ -23,30 +20,21 @@ export function personalizedPrompt(question: Question, firstName: string): strin
 export function guideLine(firstName: string, currentIndex: number, answers: QuizAnswers): string {
   const name = firstName.trim() || "there";
   if (currentIndex === 0) {
-    return `Hi ${name}. I’ll stay with you through each question. Your result gets clearer as you answer.`;
+    return `Hi ${name}. We’ll take this one question at a time. Your reading is built only from what you choose.`;
   }
 
   const previous = getOption(`q${currentIndex}`, answers[`q${currentIndex}`] ?? "");
   if (currentIndex === 1 && previous) {
-    return `You said it is worst: ${previous.label.replace(/\.$/, "").toLowerCase()}. The next clue is what your gums do when you brush.`;
+    return `Noted. The next question is the main clue: what your cycle has been doing.`;
   }
   if (currentIndex === 2 && previous) {
-    return `Noted. Bleeding: ${previous.label.replace(/\.$/, "").toLowerCase()}. A lot of people skip the tongue, so this next one matters.`;
+    return `Thank you. Cycle: ${previous.label.replace(/\.$/, "").toLowerCase()}. The next answer is about the change that has been hardest to ignore.`;
   }
   if (currentIndex === 3) {
-    return `${name}, dryness can change the whole pattern. Keep going — your result is starting to take shape.`;
+    return `${name}, the pattern is starting to have a shape. This next question is about how care has felt.`;
   }
   if (currentIndex === 4) {
-    return "Breath is not always only about the mouth. This answer can shift which pattern shows up.";
+    return "A short visit can go badly in a very specific way. This question is about that.";
   }
-  if (currentIndex === 5) {
-    return "The gap since your last cleaning often explains why the same worry keeps returning.";
-  }
-  if (currentIndex === 6) {
-    return "What you already tried is part of the picture. The next answer is about that routine.";
-  }
-  if (currentIndex === 7) {
-    return `${name}, the pattern is close. This question is about how much it is costing you day to day.`;
-  }
-  return "Last question. It looks for symptoms a dentist should check, so the result does not skip something important.";
+  return "Last question. It tells the reading what you want made clearer first.";
 }

@@ -1,11 +1,7 @@
-export type AnswerTag = "habit" | "gum";
-
 export type AnswerOption = {
   id: string;
   label: string;
   score: number;
-  tag?: AnswerTag;
-  redFlag?: boolean;
 };
 
 export type Question = {
@@ -18,93 +14,73 @@ export type Question = {
 export const questions: Question[] = [
   {
     id: "q1",
-    prompt: "When is your breath usually worst?",
+    prompt: "Where are you right now?",
+    helper: "Age is only context. The stage pattern comes from the next answers.",
     options: [
-      { id: "q1-a", label: "Morning only.", score: 0, tag: "habit" },
-      { id: "q1-b", label: "All day.", score: 2, tag: "gum" },
-      { id: "q1-c", label: "After eating or drinking.", score: 1, tag: "habit" },
-      { id: "q1-d", label: "It changes randomly.", score: 2, tag: "gum" },
+      { id: "q1-a", label: "In my 30s, and something feels different.", score: 1 },
+      { id: "q1-b", label: "40 to 44.", score: 2 },
+      { id: "q1-c", label: "45 to 49.", score: 2 },
+      { id: "q1-d", label: "50 or older.", score: 1 },
     ],
   },
   {
     id: "q2",
-    prompt: "Do your gums bleed when you brush or floss?",
+    prompt: "In the last 6 months, how has your period changed?",
+    helper: "Choose the closest answer. This is the main clue for the stage pattern.",
     options: [
-      { id: "q2-a", label: "Never.", score: 0, tag: "habit" },
-      { id: "q2-b", label: "Sometimes.", score: 2, tag: "gum" },
-      { id: "q2-c", label: "Often.", score: 4, tag: "gum" },
-      { id: "q2-d", label: "Almost every time.", score: 5, tag: "gum" },
+      { id: "q2-a", label: "It is still regular, like clockwork.", score: 0 },
+      { id: "q2-b", label: "Cycles are shorter, or closer together than they used to be.", score: 2 },
+      { id: "q2-c", label: "Cycles are longer, or further apart, and I am still getting them.", score: 3 },
+      { id: "q2-d", label: "I have skipped one or more periods, but not 12 months in a row.", score: 4 },
+      { id: "q2-e", label: "It has been 12 months or more since my last period.", score: 3 },
+      { id: "q2-f", label: "My periods stopped because of surgery, treatment, or a hormonal IUD.", score: 2 },
+      { id: "q2-g", label: "I cannot tell. It has been all over the place.", score: 4 },
     ],
   },
   {
     id: "q3",
-    prompt: "Do you notice a white or yellow coating on your tongue?",
+    prompt: "Which change has been hardest to ignore lately?",
     options: [
-      { id: "q3-a", label: "No.", score: 0, tag: "habit" },
-      { id: "q3-b", label: "Sometimes.", score: 2, tag: "gum" },
-      { id: "q3-c", label: "Yes, most days.", score: 4, tag: "gum" },
-      { id: "q3-d", label: "I have not checked.", score: 1, tag: "habit" },
+      { id: "q3-a", label: "Sleep. I wake at night, or I cannot stay asleep.", score: 3 },
+      { id: "q3-b", label: "Heat, chills, or night sweats.", score: 3 },
+      { id: "q3-c", label: "Mood, anxiety, or a shorter fuse than usual.", score: 3 },
+      { id: "q3-d", label: "Focus. Words go missing, or my train of thought drops.", score: 3 },
+      { id: "q3-e", label: "Body pain. Joints, shoulders, or hands feel different.", score: 3 },
+      { id: "q3-f", label: "Nothing has stood out yet.", score: 0 },
     ],
   },
   {
     id: "q4",
-    prompt: "Does your mouth feel dry during the day or at night?",
+    prompt: "What has care felt like so far?",
     options: [
-      { id: "q4-a", label: "Rarely.", score: 0, tag: "habit" },
-      { id: "q4-b", label: "Sometimes.", score: 2, tag: "habit" },
-      { id: "q4-c", label: "Often.", score: 4, tag: "habit" },
-      { id: "q4-d", label: "I wake up with a dry mouth.", score: 5, tag: "habit" },
+      { id: "q4-a", label: "I was told my labs are normal, so nothing is wrong.", score: 3 },
+      { id: "q4-b", label: "I was offered the pill, and the visit moved on.", score: 3 },
+      { id: "q4-c", label: "I was told I am too young for this.", score: 3 },
+      { id: "q4-d", label: "I have not brought it up with anyone yet.", score: 2 },
+      { id: "q4-e", label: "I am working with someone who actually listens.", score: 1 },
     ],
   },
   {
     id: "q5",
-    prompt: "Do you have sinus issues, allergies, or post-nasal drip?",
+    prompt: "If you had a short appointment tomorrow, what would happen?",
     options: [
-      { id: "q5-a", label: "No.", score: 0, tag: "habit" },
-      { id: "q5-b", label: "Occasionally.", score: 1, tag: "habit" },
-      { id: "q5-c", label: "Often.", score: 3, tag: "gum" },
-      { id: "q5-d", label: "Yes, most days.", score: 4, tag: "gum" },
+      { id: "q5-a", label: "I would freeze and forget half of what I meant to say.", score: 2 },
+      { id: "q5-b", label: "I would get through two symptoms and run out of time.", score: 2 },
+      { id: "q5-c", label: "I would leave feeling dismissed again.", score: 3 },
+      { id: "q5-d", label: "I would get a plan without a real explanation.", score: 2 },
+      { id: "q5-e", label: "I would not bother booking it.", score: 2 },
     ],
   },
   {
     id: "q6",
-    prompt: "When was your last dental cleaning?",
+    prompt: "What do you want clearer first?",
     options: [
-      { id: "q6-a", label: "Within 6 months.", score: 0, tag: "habit" },
-      { id: "q6-b", label: "6–12 months ago.", score: 1, tag: "habit" },
-      { id: "q6-c", label: "1–3 years ago.", score: 3, tag: "gum" },
-      { id: "q6-d", label: "More than 3 years ago.", score: 5, tag: "gum" },
-    ],
-  },
-  {
-    id: "q7",
-    prompt: "Which best describes your current routine?",
-    options: [
-      { id: "q7-a", label: "Brush only.", score: 2, tag: "habit" },
-      { id: "q7-b", label: "Brush and floss.", score: 1, tag: "habit" },
-      { id: "q7-c", label: "Brush, floss, and mouthwash.", score: 0, tag: "habit" },
-      { id: "q7-d", label: "I use several products but still have the problem.", score: 4, tag: "gum" },
-    ],
-  },
-  {
-    id: "q8",
-    prompt: "How much does this affect your confidence?",
-    options: [
-      { id: "q8-a", label: "Not much.", score: 0, tag: "habit" },
-      { id: "q8-b", label: "A little.", score: 1, tag: "habit" },
-      { id: "q8-c", label: "A lot.", score: 3, tag: "gum" },
-      { id: "q8-d", label: "I avoid close conversations because of it.", score: 4, tag: "gum" },
-    ],
-  },
-  {
-    id: "q9",
-    prompt: "Are you currently experiencing any of these?",
-    helper: "This last question looks for symptoms that should be checked by a dentist. It does not diagnose a condition.",
-    options: [
-      { id: "q9-a", label: "No.", score: 0 },
-      { id: "q9-b", label: "Mild sensitivity only.", score: 1 },
-      { id: "q9-c", label: "Pain or swelling in the gums.", score: 8, redFlag: true },
-      { id: "q9-d", label: "A loose tooth or bleeding that will not stop.", score: 10, redFlag: true },
+      { id: "q6-a", label: "Sleep.", score: 1 },
+      { id: "q6-b", label: "Energy.", score: 1 },
+      { id: "q6-c", label: "Mood.", score: 1 },
+      { id: "q6-d", label: "Focus.", score: 1 },
+      { id: "q6-e", label: "Bleeding and cycle changes.", score: 2 },
+      { id: "q6-f", label: "I just want to know what this pattern is.", score: 1 },
     ],
   },
 ];

@@ -1,8 +1,10 @@
-# What Is Your Breath Trying to Tell You?
+# Which Stage Pattern Are Your Answers Pointing To?
 
-Mobile-first quiz funnel for an oral health brand. The free quiz is educational. It does not diagnose, cure, or treat gum disease, bad breath, or any medical condition.
+Mobile-first quiz funnel for a perimenopause education brand. The free quiz is educational. It does not diagnose, cure, or treat perimenopause or any other condition.
 
-The paid follow-up product is **The 30-Day Gum Health Reset**, shown at $27 with a compare-at price of $49. The code STAY10 is revealed only after a visitor tries to leave checkout.
+The reading is free on the result page. An email is optional, and it is only used to send a copy and later notes.
+
+The paid follow-up product currently uses the working title **The Stage Guide**, shown at $27 with a compare-at price of $47. The name can change later. The code STAY10 is revealed only after a visitor tries to leave checkout.
 
 ## Local setup
 
@@ -64,37 +66,28 @@ Create a group for quiz leads and set its ID as `SENDER_GROUP_ID`.
 
 Start the automation with **Subscriber joins a group**, using that same group. Suggested sequence:
 
-1. Send “Your quiz result is ready”. For Pattern C, this first email must prioritize seeing a dentist and must not lead with the product.
-2. Wait 1 day, then “The mouthwash trap”.
-3. Wait 1 day, then “It was not the mouthwash”.
-4. Wait 1 day, then “The unexpected win from tracking your gums”.
-5. Wait 1 day, then “The probiotic I hesitate to recommend”.
-6. Wait 2 days, then “Your $10 discount expires tonight”. Send STAY10 only in the exit-offer email, not in the first result email.
+1. Send “Your stage reading is ready”. Lead with the free reading, not the product.
+2. Wait 1 day, then a short note on what to track for that pattern.
+3. Wait 1 day, then the appointment note.
+4. Wait 2 days, then offer the working-title guide.
+5. Send STAY10 only in the exit-offer email, not in the first result email.
 
-Use conditional content or separate groups if Pattern A, Pattern B, and Pattern C need different sequences.
+Use conditional content if the stage patterns need different sequences.
 
 If Sender is unavailable, the API logs the failure and the visitor still reaches `/result`.
 
 ## Scoring
 
-Raw score is the sum of the nine answers. The maximum raw score is 44. Pattern assignment uses the normalized score `Math.round((raw / 44) * 100)`.
+The stage pattern comes from the cycle question:
 
-The number shown to the visitor is a concern score. It starts at 47 and rises with the raw score up to 100:
+- Still regular: still-regular pattern
+- Shorter or longer cycles: early-stage pattern
+- Skipped periods, not 12 months: later-stage pattern
+- 12 months or more since the last period: after-periods pattern
+- Stopped by surgery, treatment, or a hormonal IUD: changed-cycle pattern
+- All over the place: hard-to-read pattern
 
-`47 + Math.round((raw / 44) * 53)`
-
-The result and the locked reading show that number as a word rating. Because the displayed score starts at 47, the lowest rating is Raised:
-
-- 47–59: Raised
-- 60–74: Bad
-- 75–89: Worse
-- 90–100: Worst
-
-- Pattern C is forced when question 9 is pain or swelling, or a loose tooth or bleeding that will not stop.
-- Otherwise Pattern B is assigned when the gum-tag score is 8 or higher, or the normalized score is 18 or higher.
-- Otherwise the result is Pattern A.
-
-The gum-tag score is the sum of scores from answers tagged `gum`.
+The other answers add a symptom load: Light, Noticeable, or Heavy. The number stored with the lead is that load scaled from 0 to 100. The result page shows the pattern and the load. It does not show a concern rating.
 
 ## Checks
 
