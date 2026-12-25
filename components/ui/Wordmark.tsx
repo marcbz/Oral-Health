@@ -4,7 +4,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   return (
     <Link
       href="/"
-      aria-label="Named, home"
+      aria-label="MenoWise, home"
       className={`inline-flex min-h-11 items-center gap-2 font-serif text-[25px] leading-none tracking-[-0.03em] ${
         light ? "text-white" : "text-plum"
       }`}
@@ -18,7 +18,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
         />
         <circle cx="14" cy="14" r="4" fill={light ? "#F5B9A5" : "#E8765A"} />
       </svg>
-      Named
+      MenoWise
     </Link>
   );
 }

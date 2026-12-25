@@ -63,7 +63,7 @@ export function SiteHeader({ onStart, action }: SiteHeaderProps) {
               </nav>
               <div className="hidden lg:block">
                 {onStart ? (
-                  <Button type="button" onClick={onStart} size="sm">
+                  <Button type="button" onClick={onStart} size="sm" className="cta-breathe">
                     Take the free check
                   </Button>
                 ) : (

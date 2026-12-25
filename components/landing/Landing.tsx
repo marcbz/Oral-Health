@@ -24,9 +24,10 @@ export function Landing({ onStart }: { onStart: () => void }) {
       <main id="main" className="overflow-x-clip">
         <section className="bg-gradient-to-b from-petal to-paper pb-6 pt-6 md:pb-10 md:pt-9">
           <div className="mx-auto max-w-[980px] px-5 text-center">
-            <h1 className="display rise-in text-[26px] !leading-[1.16] md:text-[37px]">
-              Over 85% of Women Aged 35–59 in Perimenopause Didn’t Recognize{" "}
-              <span className="text-coral">These 7 Hidden Signs</span> at First
+            <h1 className="display rise-in text-[17px] !leading-[1.25] min-[360px]:text-[20px] md:text-[36px]">
+              <span className="keyword">Over 85%</span> of Women Aged 35–59 in{" "}
+              <span className="keyword">Perimenopause</span> Didn’t Recognize{" "}
+              <span className="keyword keyword-late text-coral">These 7 Hidden Signs</span> at First
             </h1>
             <p
               className="rise-in mx-auto mt-3 max-w-[620px] text-[14px] leading-relaxed text-muted md:mt-4 md:text-[15px]"
@@ -35,7 +36,7 @@ export function Landing({ onStart }: { onStart: () => void }) {
               Nearly 1 in 4 women experience symptoms severe enough to disrupt daily life. Discover what your symptoms could reveal about your hormonal stage in just 2 minutes.
             </p>
             <div className="rise-in mt-5 hidden md:block" style={{ animationDelay: "160ms" }}>
-              <Button type="button" arrow onClick={onStart}>
+              <Button type="button" arrow className="cta-breathe min-h-[58px] px-8 text-[18px]" onClick={onStart}>
                 Name what changed
               </Button>
             </div>
@@ -78,7 +79,7 @@ export function Landing({ onStart }: { onStart: () => void }) {
             You marked {marked.length} of {signs.length} signs
           </p>
         ) : null}
-        <Button type="button" arrow className="cta-breathe w-full" onClick={onStart}>
+        <Button type="button" arrow className="cta-breathe min-h-[58px] w-full text-[18px]" onClick={onStart}>
           Name what changed
         </Button>
       </div>
