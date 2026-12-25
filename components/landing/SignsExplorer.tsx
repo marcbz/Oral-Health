@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,27 +14,77 @@ type SignsExplorerProps = {
   onStart: () => void;
 };
 
+const CARD_MS = 3400;
+
 export function SignsExplorer({ marked, onToggle, onStart }: SignsExplorerProps) {
+  const reduceMotion = useReducedMotion();
   const count = marked.length;
+  const rail = useRef<HTMLUListElement>(null);
+  const card = useRef(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = rail.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const node = rail.current;
+    // Desktop shows every card, so there is nothing to scroll.
+    if (!node || reduceMotion || paused || !visible || window.innerWidth >= 768) return;
+
+    const timer = window.setInterval(() => {
+      const cards = node.children.length;
+      card.current = (card.current + 1) % cards;
+      const target = node.children[card.current] as HTMLElement;
+      const left = target.offsetLeft - (node.clientWidth - target.offsetWidth) / 2;
+      node.scrollTo({ left, behavior: "smooth" });
+    }, CARD_MS);
+
+    return () => window.clearInterval(timer);
+  }, [paused, reduceMotion, visible]);
+
+  const hold = () => setPaused(true);
 
   return (
     <section id="signs" className="py-16 md:py-24">
       <Reveal className="shell">
         <h2 className="h-section max-w-2xl">The 7 signs, and what they get mistaken for</h2>
-        <p className="mt-4 max-w-xl text-muted">Tap the ones that feel familiar. The check asks about each of them.</p>
+        <p className="mt-4 max-w-xl text-muted">
+          Tap the ones that feel familiar. The check asks about each of them.
+          <span className="md:hidden"> The cards move on their own, and stop when you touch them.</span>
+        </p>
       </Reveal>
 
       <Reveal className="mt-8 md:mt-10" delay={80}>
-        <ul className="rail flex gap-4 overflow-x-auto px-5 pb-4 md:mx-auto md:grid md:max-w-sales md:grid-cols-4 md:gap-5 md:overflow-visible md:px-8 md:pb-0">
-          {signs.map((sign) => {
+        <ul
+          ref={rail}
+          className="rail flex gap-4 overflow-x-auto px-5 pb-4 md:mx-auto md:grid md:max-w-sales md:grid-cols-4 md:gap-5 md:overflow-visible md:px-8 md:pb-0"
+          onPointerDown={hold}
+          onTouchStart={hold}
+          onWheel={hold}
+          onFocus={hold}
+        >
+          {signs.map((sign, index) => {
             const id = sign.character.id;
             const active = marked.includes(id);
             return (
-              <li key={id} className="w-[74vw] max-w-[290px] shrink-0 snap-center md:w-auto md:max-w-none">
+              <li
+                key={id}
+                className="sign-in w-[74vw] max-w-[290px] shrink-0 snap-center md:w-auto md:max-w-none"
+                style={{ animationDelay: `${index * 70}ms` }}
+              >
                 <button
                   type="button"
                   aria-pressed={active}
-                  onClick={() => onToggle(id)}
+                  onClick={() => {
+                    hold();
+                    onToggle(id);
+                  }}
                   className={`group flex h-full w-full flex-col overflow-hidden rounded-card border bg-white text-left transition duration-300 active:scale-[0.985] md:hover:-translate-y-1 md:hover:shadow-card ${
                     active ? "border-plum shadow-card ring-1 ring-plum" : "border-line shadow-soft"
                   }`}
@@ -43,7 +95,7 @@ export function SignsExplorer({ marked, onToggle, onStart }: SignsExplorerProps)
                       alt={sign.character.alt}
                       fill
                       sizes="(max-width: 768px) 290px, 270px"
-                      className="object-cover object-[50%_42%] transition duration-700 md:group-hover:scale-[1.04]"
+                      className="sign-photo object-cover object-[50%_42%]"
                     />
                     <span
                       className={`absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full transition duration-300 ${
