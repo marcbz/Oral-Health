@@ -10,7 +10,7 @@ export const CHECKOUT_CLICKED_KEY = "stage-quiz-checkout-clicked";
 export const COUPON_KEY = "stage-quiz-coupon";
 export const EMAIL_SAVED_KEY = "stage-quiz-email-saved";
 
-export type QuizPhase = "landing" | "intro" | "quiz" | "pause" | "analyzing";
+export type QuizPhase = "landing" | "intro" | "quiz" | "pause" | "analyzing" | "teaser";
 
 export type QuizPause = "deeper" | "recap";
 
@@ -29,6 +29,7 @@ export type StoredResult = {
   pattern: PatternId;
   load: LoadLabel;
   firstName?: string;
+  unlocked: boolean;
   completedAt: string;
 };
 

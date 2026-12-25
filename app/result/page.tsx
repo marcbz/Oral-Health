@@ -2,7 +2,6 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { EmailGate } from "@/components/quiz/EmailGate";
 import { ExitIntentPopup } from "@/components/result/ExitIntentPopup";
 import { ProductBridge } from "@/components/result/ProductBridge";
 import { ResultSummary } from "@/components/result/ResultSummary";
@@ -16,12 +15,9 @@ import { isPatternId, patterns, type PatternId } from "@/lib/quiz/patterns";
 import { answersAreComplete, noticedChanges, priorityLabel, scoreQuiz } from "@/lib/quiz/scoring";
 import {
   CHECKOUT_CLICKED_KEY,
-  EMAIL_SAVED_KEY,
   clearProgress,
   clearResult,
-  readLocalFlag,
   readResult,
-  writeLocalFlag,
   writeResult,
   writeSessionFlag,
   type StoredResult,
@@ -32,7 +28,6 @@ function ResultClient() {
   const searchParams = useSearchParams();
   const [result, setResult] = useState<StoredResult | null>(null);
   const [ready, setReady] = useState(false);
-  const [emailSaved, setEmailSaved] = useState(false);
   const [showSticky, setShowSticky] = useState(false);
   const reachedNextStep = useRef(false);
 
@@ -41,7 +36,7 @@ function ResultClient() {
     const queryPattern = searchParams.get("pattern");
     const queryScore = searchParams.get("score");
 
-    if (!stored || !answersAreComplete(stored.answers)) {
+    if (!stored || !stored.unlocked || !answersAreComplete(stored.answers)) {
       router.replace("/");
       return;
     }
@@ -50,6 +45,7 @@ function ResultClient() {
     const next: StoredResult = {
       ...stored,
       ...computed,
+      unlocked: true,
     };
     writeResult(next);
 
@@ -61,7 +57,6 @@ function ResultClient() {
     }
 
     setResult(next);
-    setEmailSaved(readLocalFlag(EMAIL_SAVED_KEY));
     setReady(true);
     track("ViewContent", { pattern: next.pattern, score: next.score });
   }, [router, searchParams]);
@@ -150,27 +145,6 @@ function ResultClient() {
           <h2 className="font-serif text-[32px] text-ink">A note for the appointment</h2>
           <p className="mt-3 text-[17px] text-ink md:text-lg">{details.appointment}</p>
         </section>
-
-        <div className="mt-6">
-          {emailSaved ? (
-            <p className="rounded-card bg-panel px-5 py-4 text-base text-ink shadow-card">
-              Your reading is saved to the email you entered. The notes above stay free either way.
-            </p>
-          ) : (
-            <EmailGate
-              answers={result.answers}
-              pattern={result.pattern}
-              score={result.score}
-              initialName={result.firstName}
-              onSuccess={(name) => {
-                writeResult({ ...result, firstName: name });
-                writeLocalFlag(EMAIL_SAVED_KEY);
-                setResult({ ...result, firstName: name });
-                setEmailSaved(true);
-              }}
-            />
-          )}
-        </div>
 
         <div className="mt-6">
           <ProductBridge

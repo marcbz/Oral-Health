@@ -10,24 +10,22 @@ type AnalyzingReadingProps = {
 
 const steps = [
   "Reading the answers you gave",
-  "Sorting the cycle clue from the other changes",
-  "Writing the free reading from those answers",
+  "Matching the cycle pattern",
+  "Preparing your stage and the helpful notes",
 ];
+
+const ANALYZE_MS = 3600;
 
 export function AnalyzingReading({ firstName, onDone }: AnalyzingReadingProps) {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (reduceMotion) {
-      const timer = window.setTimeout(onDone, 400);
-      return () => window.clearTimeout(timer);
-    }
-
+    const stepMs = ANALYZE_MS / steps.length;
     const timers = steps.map((_, index) =>
-      window.setTimeout(() => setActive(index), index * 700),
+      window.setTimeout(() => setActive(index), reduceMotion ? 0 : index * stepMs),
     );
-    const done = window.setTimeout(onDone, steps.length * 700 + 500);
+    const done = window.setTimeout(onDone, ANALYZE_MS);
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
       window.clearTimeout(done);
@@ -36,12 +34,12 @@ export function AnalyzingReading({ firstName, onDone }: AnalyzingReadingProps) {
 
   return (
     <section className="py-6 text-center">
-      <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">Your reading</p>
+      <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">Analyzing your answers</p>
       <h1 className="mt-3 font-serif text-[36px] leading-[1.05] text-ink md:text-[48px]">
-        {firstName ? `${firstName}, your answers are being read.` : "Your answers are being read."}
+        {firstName ? `${firstName}, your stage is being prepared.` : "Your stage is being prepared."}
       </h1>
       <p className="mx-auto mt-4 max-w-xl text-base text-muted md:text-lg">
-        This takes a moment. Your reading comes next, and it stays free to read.
+        This takes a few seconds. We are reading your answers to reveal your stage and the helpful notes that go with it.
       </p>
       <div className="mx-auto mt-10 max-w-md space-y-5 text-left">
         {steps.map((step, index) => {

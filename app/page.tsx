@@ -17,7 +17,7 @@ const faq = {
       name: "How long does the quiz take?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The quiz takes about 2 minutes. It has 13 short questions, then a free reading with the pattern, what showed up, and a note for an appointment.",
+        text: "The quiz takes about 2 minutes. It has 13 short questions. After a short analysis, you enter your name and email to see the pattern, what showed up, and a note for an appointment.",
       },
     },
     {
@@ -25,7 +25,7 @@ const faq = {
       name: "Do I have to enter an email to read the result?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. The reading is free on the result page. You can leave an email if you want a copy and later stage notes. You can unsubscribe anytime. We do not sell your email.",
+        text: "Yes. After the analysis, the result stays blurred until you enter your name and email. The reading itself is free. You can unsubscribe anytime. We do not sell your email.",
       },
     },
   ],

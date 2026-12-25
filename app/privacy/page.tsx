@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy">
       <p>
-        This quiz stores your answers and result on your device so you can finish the check and reopen your reading. The reading is shown without an email. If you choose to enter your first name and email, those details are sent to our email provider, Sender.net, so we can send your reading and later stage notes.
+        This quiz stores your answers and result on your device so you can finish the check and reopen your reading. The full reading opens after you enter your first name and email. Those details are sent to our email provider, Sender.net, so we can send your reading and later stage notes.
       </p>
       <p>
         We do not sell your email. You can unsubscribe from emails at any time. Quiz answers are used to prepare your educational result and to personalize follow-up messages.

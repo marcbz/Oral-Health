@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AnalyzingReading } from "@/components/quiz/AnalyzingReading";
+import { BlurredResult } from "@/components/quiz/BlurredResult";
+import { EmailGate } from "@/components/quiz/EmailGate";
 import { NameStep } from "@/components/quiz/NameStep";
 import { PauseCard } from "@/components/quiz/PauseCard";
 import { ProgressBar } from "@/components/quiz/ProgressBar";
@@ -11,6 +13,7 @@ import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { ThoughtAvatar } from "@/components/quiz/ThoughtAvatar";
 import { ThoughtCarousel } from "@/components/quiz/ThoughtCarousel";
 import { Button } from "@/components/ui/Button";
+import { Modal } from "@/components/ui/Modal";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { TrustStrip } from "@/components/ui/TrustStrip";
@@ -52,12 +55,19 @@ export function QuizShell() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [firstName, setFirstName] = useState("");
+  const [formOpen, setFormOpen] = useState(false);
   const advanceTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const storedResult = readResult();
-    if (storedResult?.answers) {
+    if (storedResult?.unlocked && storedResult.answers) {
       router.replace(`/result?pattern=${storedResult.pattern}&score=${storedResult.score}`);
+      return;
+    }
+    if (storedResult?.answers && !storedResult.unlocked) {
+      setPhase("teaser");
+      setAnswers(storedResult.answers);
+      setFirstName(storedResult.firstName ?? "");
       return;
     }
 
@@ -123,15 +133,30 @@ export function QuizShell() {
         ...result,
         answers,
         firstName,
+        unlocked: false,
         completedAt: new Date().toISOString(),
       });
-      clearProgress();
-      router.push(`/result?pattern=${result.pattern}&score=${result.score}`);
+      setPhase("teaser");
     } catch {
       setPhase("quiz");
       setCurrentIndex(QUESTION_COUNT - 1);
     }
-  }, [answers, firstName, router]);
+  }, [answers, firstName]);
+
+  const unlockResult = (name: string) => {
+    const result = scoreQuiz(answers);
+    track("Lead", { pattern: result.pattern, score: result.score });
+    writeResult({
+      ...result,
+      answers,
+      firstName: name,
+      unlocked: true,
+      completedAt: new Date().toISOString(),
+    });
+    clearProgress();
+    setFormOpen(false);
+    router.push(`/result?pattern=${result.pattern}&score=${result.score}`);
+  };
 
   const selectAnswer = (optionId: string) => {
     const question = questions[currentIndex];
@@ -147,6 +172,7 @@ export function QuizShell() {
           ...result,
           answers: nextAnswers,
           firstName,
+          unlocked: false,
           completedAt: new Date().toISOString(),
         });
         setPhase("analyzing");
@@ -168,6 +194,10 @@ export function QuizShell() {
 
   const goBack = () => {
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+    if (phase === "teaser") {
+      setPhase("analyzing");
+      return;
+    }
     if (phase === "analyzing") {
       setPhase("quiz");
       setCurrentIndex(QUESTION_COUNT - 1);
@@ -203,6 +233,14 @@ export function QuizShell() {
       };
 
   const question = questions[currentIndex];
+  const scored = useMemo(() => {
+    try {
+      return scoreQuiz(answers);
+    } catch {
+      return null;
+    }
+  }, [answers]);
+
   const answeredCount = questions.filter((item) => answers[item.id]).length;
   const progressValue =
     phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 6 : 11) : QUESTION_COUNT;
@@ -214,7 +252,7 @@ export function QuizShell() {
       </a>
       <SiteHeader />
       <main id="main" className="mx-auto w-full max-w-quiz px-4 pb-36 pt-6 md:px-6 md:pb-16">
-        {phase !== "landing" && phase !== "analyzing" ? (
+        {phase !== "landing" && phase !== "analyzing" && phase !== "teaser" ? (
           <div className="mb-6">
             <div className="mb-3 flex items-center justify-between gap-3">
               <button
@@ -279,7 +317,7 @@ export function QuizShell() {
                   One clear answer at a time.
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                  Each question is a short yes, no, or sometimes. The reading is free. It is educational, not a diagnosis.
+                  Each question is a short yes, no, or sometimes. The check is free. The reading opens after your name and email. It is educational, not a diagnosis.
                 </p>
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (
@@ -330,6 +368,12 @@ export function QuizShell() {
             </motion.div>
           ) : null}
 
+          {phase === "teaser" ? (
+            <motion.div key="teaser" {...motionProps}>
+              <BlurredResult firstName={firstName} onUnlock={() => setFormOpen(true)} />
+            </motion.div>
+          ) : null}
+
         </AnimatePresence>
       </main>
 
@@ -342,6 +386,17 @@ export function QuizShell() {
       ) : null}
 
       <SiteFooter />
+      <Modal open={formOpen && Boolean(scored)} title="See your results" onClose={() => setFormOpen(false)}>
+        {scored ? (
+          <EmailGate
+            answers={answers}
+            pattern={scored.pattern}
+            score={scored.score}
+            initialName={firstName}
+            onSuccess={unlockResult}
+          />
+        ) : null}
+      </Modal>
     </div>
   );
 }

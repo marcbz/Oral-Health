@@ -2,7 +2,7 @@
 
 Mobile-first quiz funnel for a perimenopause education brand. The free quiz is educational. It does not diagnose, cure, or treat perimenopause or any other condition.
 
-The reading is free on the result page. An email is optional, and it is only used to send a copy and later notes.
+After the quiz, the answers are analyzed for a few seconds. The result stays blurred until the visitor enters a name and email. The reading itself is free.
 
 The paid follow-up product currently uses the working title **The Stage Guide**, shown at $27 with a compare-at price of $47. The name can change later. The code STAY10 is revealed only after a visitor tries to leave checkout.
 
