@@ -7,7 +7,7 @@ import { GuideSample, GuideThumb, guideSamples, type GuideSampleId } from "@/com
 import { Icon } from "@/components/ui/Icon";
 import { PRODUCT_IMAGE, PRODUCT_IMAGE_ALT } from "@/lib/product";
 
-function Preview({ id, fill = false }: { id: GuideSampleId; fill?: boolean }) {
+function Preview({ id }: { id: GuideSampleId }) {
   if (id === "cover") {
     return (
       <Image
@@ -20,28 +20,14 @@ function Preview({ id, fill = false }: { id: GuideSampleId; fill?: boolean }) {
       />
     );
   }
-  return <GuideSample id={id} fill={fill} />;
+  return <GuideSample id={id} />;
 }
 
 function Thumb({ id }: { id: GuideSampleId }) {
   if (id === "cover") {
-    return (
-      <Image
-        src={PRODUCT_IMAGE}
-        alt=""
-        fill
-        sizes="88px"
-        className="object-cover"
-      />
-    );
+    return <Image src={PRODUCT_IMAGE} alt="" fill sizes="88px" className="object-cover" />;
   }
-  return (
-    <span className="flex h-full flex-col bg-[#f6efe8] p-1 pb-4">
-      <span className="min-h-0 flex-1 bg-white shadow-sm">
-        <GuideThumb id={id} />
-      </span>
-    </span>
-  );
+  return <GuideThumb id={id} />;
 }
 
 export function OfferGallery() {
@@ -83,9 +69,9 @@ export function OfferGallery() {
         return;
       }
       if (event.key !== "Tab" || !dialogRef.current) return;
-      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")).filter(
-        (element) => !element.hasAttribute("disabled"),
-      );
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"),
+      ).filter((element) => !element.hasAttribute("disabled"));
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -110,16 +96,10 @@ export function OfferGallery() {
       <div
         ref={frameRef}
         className={`relative scroll-mt-36 overflow-hidden border border-line bg-petal md:scroll-mt-24 ${
-          id === "cover" ? "aspect-[4/5] sm:aspect-square" : "sm:aspect-square"
+          id === "cover" ? "aspect-[4/5] sm:aspect-square" : ""
         }`}
       >
-        {id === "cover" ? (
-          <Preview id={id} />
-        ) : (
-          <div className="sm:absolute sm:inset-0 sm:overflow-auto">
-            <Preview id={id} fill />
-          </div>
-        )}
+        {id === "cover" ? <Preview id={id} /> : <Preview id={id} />}
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-3">
@@ -152,7 +132,7 @@ export function OfferGallery() {
         </button>
       </div>
 
-      <div className="mt-3 grid grid-cols-6 gap-2" aria-label="Guide previews">
+      <div className="mt-3 grid grid-cols-6 gap-2" role="list" aria-label="Guide previews">
         {guideSamples.map((sample) => (
           <button
             key={sample.id}
@@ -160,17 +140,20 @@ export function OfferGallery() {
             aria-pressed={sample.id === id}
             aria-label={sample.label}
             onClick={() => showPreview(sample.id)}
-            className={`relative aspect-[3/4] overflow-hidden border ${
+            className={`relative aspect-[3/4] overflow-hidden border bg-white ${
               sample.id === id ? "border-plum" : "border-line"
             }`}
           >
             <Thumb id={sample.id} />
-            <span className="absolute inset-x-0 bottom-0 bg-white/90 px-0.5 py-0.5 text-center text-[8px] font-medium leading-tight text-plum sm:text-[10px]">
+            <span className="absolute inset-x-0 bottom-0 bg-white/95 px-0.5 py-0.5 text-center text-[9px] font-medium leading-tight text-plum sm:text-[10px]">
               {sample.label}
             </span>
           </button>
         ))}
       </div>
+      <p className="mt-3 text-[13px] leading-relaxed text-muted">
+        Sample layouts, so you can see the kind of pages in the guide. The delivered PDF may look different.
+      </p>
 
       {open
         ? createPortal(
@@ -203,8 +186,8 @@ export function OfferGallery() {
                     <Icon name="close" />
                   </button>
                 </div>
-                <div className={`relative min-h-0 overflow-auto bg-petal ${id === "cover" ? "aspect-square" : "h-[min(74dvh,680px)]"}`}>
-                  {id === "cover" ? <Preview id={id} /> : <Preview id={id} fill />}
+                <div className={`relative min-h-0 overflow-auto bg-petal ${id === "cover" ? "aspect-square" : "max-h-[74dvh]"}`}>
+                  {id === "cover" ? <Preview id={id} /> : <Preview id={id} />}
                 </div>
               </div>
             </div>,

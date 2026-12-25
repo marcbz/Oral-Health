@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { OfferView } from "@/components/offer/OfferView";
 
@@ -36,13 +35,15 @@ const productJsonLd = {
   },
 };
 
-export default function OfferPage() {
+export default function OfferPage({
+  searchParams,
+}: {
+  searchParams: { pattern?: string | string[]; score?: string | string[]; coupon?: string | string[] };
+}) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
-      <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-        <OfferView />
-      </Suspense>
+      <OfferView searchParams={searchParams} />
     </>
   );
 }
