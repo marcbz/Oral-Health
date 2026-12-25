@@ -21,13 +21,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "The 7 Hidden Perimenopause Signs | Named",
   description:
-    "A 2-minute perimenopause check for cycle timing, a skipped period, sleep, heat, mood, focus, and new aches. See which stage pattern your answers point to.",
+    "Nearly 1 in 4 women experience symptoms severe enough to disrupt daily life. Discover what your symptoms could reveal about your hormonal stage in just 2 minutes.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   openGraph: {
     title: "The 7 Hidden Perimenopause Signs | Named",
     description:
-      "A 2-minute perimenopause check for cycle timing, a skipped period, sleep, heat, mood, focus, and new aches. See which stage pattern your answers point to.",
+      "Nearly 1 in 4 women experience symptoms severe enough to disrupt daily life. Discover what your symptoms could reveal about your hormonal stage in just 2 minutes.",
     url: "/",
     type: "website",
     images: [
