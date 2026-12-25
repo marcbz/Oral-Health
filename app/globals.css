@@ -4,7 +4,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding: 88px 0 120px;
   -webkit-text-size-adjust: 100%;
 }
 
