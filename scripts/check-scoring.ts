@@ -1,4 +1,4 @@
-import { scoreQuiz } from "../lib/quiz/scoring";
+import { noticedChanges, scoreQuiz } from "../lib/quiz/scoring";
 
 function assert(condition: boolean, message: string) {
   if (!condition) {
@@ -6,50 +6,54 @@ function assert(condition: boolean, message: string) {
   }
 }
 
-const base = {
-  q1: "q1-b",
-  q3: "q3-a",
-  q4: "q4-d",
-  q5: "q5-b",
-  q6: "q6-a",
+const quiet = {
+  q1: "q1-no",
+  q2: "q2-no",
+  q3: "q3-no",
+  q4: "q4-no",
+  q5: "q5-no",
+  q6: "q6-no",
+  q7: "q7-no",
+  q8: "q8-no",
+  q9: "q9-no",
+  q10: "q10-no",
+  q11: "q11-no",
+  q12: "q12-no",
+  q13: "q13-pattern",
 };
 
-const early = scoreQuiz({ ...base, q2: "q2-b" });
+const unsure = scoreQuiz(quiet);
+assert(unsure.pattern === "unsure", `expected unsure, got ${unsure.pattern}`);
+assert(unsure.load === "Light", `expected light, got ${unsure.load}`);
+
+const early = scoreQuiz({ ...quiet, q1: "q1-yes", q2: "q2-yes", q7: "q7-yes" });
 assert(early.pattern === "early", `expected early, got ${early.pattern}`);
-assert(early.load === "Noticeable" || early.load === "Heavy" || early.load === "Light", "load label missing");
 
-const late = scoreQuiz({ ...base, q2: "q2-d" });
+const late = scoreQuiz({ ...quiet, q1: "q1-yes", q4: "q4-yes", q8: "q8-sometimes" });
 assert(late.pattern === "late", `expected late, got ${late.pattern}`);
+assert(noticedChanges({ ...quiet, q8: "q8-sometimes" }).includes("Heat or night sweats, sometimes"), "expected heat note");
 
-const post = scoreQuiz({ ...base, q2: "q2-e" });
+const post = scoreQuiz({ ...quiet, q5: "q5-yes" });
 assert(post.pattern === "post", `expected post, got ${post.pattern}`);
 
-const surgical = scoreQuiz({ ...base, q2: "q2-f" });
-assert(surgical.pattern === "surgical", `expected surgical, got ${surgical.pattern}`);
+const surgical = scoreQuiz({ ...quiet, q5: "q5-yes", q6: "q6-yes" });
+assert(surgical.pattern === "surgical", `expected surgical to win, got ${surgical.pattern}`);
 
-const mixed = scoreQuiz({ ...base, q2: "q2-g" });
+const mixed = scoreQuiz({ ...quiet, q1: "q1-unsure" });
 assert(mixed.pattern === "mixed", `expected mixed, got ${mixed.pattern}`);
 
-const unsure = scoreQuiz({
-  q1: "q1-a",
-  q2: "q2-a",
-  q3: "q3-f",
-  q4: "q4-e",
-  q5: "q5-a",
-  q6: "q6-f",
-});
-assert(unsure.pattern === "unsure", `expected unsure, got ${unsure.pattern}`);
-assert(unsure.load === "Light", `expected light load, got ${unsure.load}`);
-assert(unsure.score >= 0 && unsure.score <= 100, "score must stay within 0 to 100");
-
 const heavy = scoreQuiz({
-  q1: "q1-b",
-  q2: "q2-g",
-  q3: "q3-a",
-  q4: "q4-a",
-  q5: "q5-c",
-  q6: "q6-e",
+  ...quiet,
+  q1: "q1-yes",
+  q4: "q4-yes",
+  q7: "q7-yes",
+  q8: "q8-yes",
+  q9: "q9-yes",
+  q10: "q10-yes",
+  q11: "q11-yes",
+  q12: "q12-yes",
 });
-assert(heavy.load === "Heavy", `expected heavy load, got ${heavy.load}`);
+assert(heavy.load === "Heavy", `expected heavy, got ${heavy.load}`);
+assert(heavy.score >= 0 && heavy.score <= 100, "score must stay within 0 to 100");
 
 console.log("Scoring checks passed.");

@@ -20,15 +20,15 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:30
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Which Stage Pattern Are Your Answers Pointing To? | Free Perimenopause Quiz",
+  title: "You Are Not Imagining This | Free Perimenopause Quiz",
   description:
-    "Take a free 60-second quiz to see which stage pattern your answers point to, what to track next, and a note you can take to an appointment.",
+    "Take a free short quiz to see which stage pattern your answers point to, what showed up, and a note you can take to an appointment.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Which Stage Pattern Are Your Answers Pointing To? | Free Perimenopause Quiz",
+    title: "You Are Not Imagining This | Free Perimenopause Quiz",
     description:
-      "Take a free 60-second quiz to see which stage pattern your answers point to, what to track next, and a note you can take to an appointment.",
+      "Take a free short quiz to see which stage pattern your answers point to, what showed up, and a note you can take to an appointment.",
     url: "/",
     type: "website",
     images: [

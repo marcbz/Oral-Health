@@ -7,80 +7,113 @@ export type AnswerOption = {
 export type Question = {
   id: string;
   prompt: string;
+  thought: string;
   helper?: string;
   options: AnswerOption[];
 };
 
+const yesNo = (id: string, yesScore: number): AnswerOption[] => [
+  { id: `${id}-yes`, label: "Yes", score: yesScore },
+  { id: `${id}-no`, label: "No", score: 0 },
+];
+
+const often = (id: string): AnswerOption[] => [
+  { id: `${id}-yes`, label: "Yes", score: 2 },
+  { id: `${id}-sometimes`, label: "Sometimes", score: 1 },
+  { id: `${id}-no`, label: "No", score: 0 },
+];
+
 export const questions: Question[] = [
   {
     id: "q1",
-    prompt: "Where are you right now?",
-    helper: "Age is only context. The stage pattern comes from the next answers.",
+    prompt: "Has your period changed lately?",
+    thought: "It used to arrive like clockwork.",
+    helper: "Think about the last 6 months.",
     options: [
-      { id: "q1-a", label: "In my 30s, and something feels different.", score: 1 },
-      { id: "q1-b", label: "40 to 44.", score: 2 },
-      { id: "q1-c", label: "45 to 49.", score: 2 },
-      { id: "q1-d", label: "50 or older.", score: 1 },
+      { id: "q1-yes", label: "Yes", score: 1 },
+      { id: "q1-no", label: "No", score: 0 },
+      { id: "q1-unsure", label: "Hard to tell", score: 1 },
     ],
   },
   {
     id: "q2",
-    prompt: "In the last 6 months, how has your period changed?",
-    helper: "Choose the closest answer. This is the main clue for the stage pattern.",
-    options: [
-      { id: "q2-a", label: "It is still regular, like clockwork.", score: 0 },
-      { id: "q2-b", label: "Cycles are shorter, or closer together than they used to be.", score: 2 },
-      { id: "q2-c", label: "Cycles are longer, or further apart, and I am still getting them.", score: 3 },
-      { id: "q2-d", label: "I have skipped one or more periods, but not 12 months in a row.", score: 4 },
-      { id: "q2-e", label: "It has been 12 months or more since my last period.", score: 3 },
-      { id: "q2-f", label: "My periods stopped because of surgery, treatment, or a hormonal IUD.", score: 2 },
-      { id: "q2-g", label: "I cannot tell. It has been all over the place.", score: 4 },
-    ],
+    prompt: "Are your cycles getting shorter?",
+    thought: "The next one came sooner than I expected.",
+    options: yesNo("q2", 1),
   },
   {
     id: "q3",
-    prompt: "Which change has been hardest to ignore lately?",
-    options: [
-      { id: "q3-a", label: "Sleep. I wake at night, or I cannot stay asleep.", score: 3 },
-      { id: "q3-b", label: "Heat, chills, or night sweats.", score: 3 },
-      { id: "q3-c", label: "Mood, anxiety, or a shorter fuse than usual.", score: 3 },
-      { id: "q3-d", label: "Focus. Words go missing, or my train of thought drops.", score: 3 },
-      { id: "q3-e", label: "Body pain. Joints, shoulders, or hands feel different.", score: 3 },
-      { id: "q3-f", label: "Nothing has stood out yet.", score: 0 },
-    ],
+    prompt: "Are your cycles getting longer?",
+    thought: "I keep waiting for a period that is late.",
+    options: yesNo("q3", 1),
   },
   {
     id: "q4",
-    prompt: "What has care felt like so far?",
-    options: [
-      { id: "q4-a", label: "I was told my labs are normal, so nothing is wrong.", score: 3 },
-      { id: "q4-b", label: "I was offered the pill, and the visit moved on.", score: 3 },
-      { id: "q4-c", label: "I was told I am too young for this.", score: 3 },
-      { id: "q4-d", label: "I have not brought it up with anyone yet.", score: 2 },
-      { id: "q4-e", label: "I am working with someone who actually listens.", score: 1 },
-    ],
+    prompt: "Have you skipped a period?",
+    thought: "A month went by, and nothing came.",
+    options: yesNo("q4", 2),
   },
   {
     id: "q5",
-    prompt: "If you had a short appointment tomorrow, what would happen?",
-    options: [
-      { id: "q5-a", label: "I would freeze and forget half of what I meant to say.", score: 2 },
-      { id: "q5-b", label: "I would get through two symptoms and run out of time.", score: 2 },
-      { id: "q5-c", label: "I would leave feeling dismissed again.", score: 3 },
-      { id: "q5-d", label: "I would get a plan without a real explanation.", score: 2 },
-      { id: "q5-e", label: "I would not bother booking it.", score: 2 },
-    ],
+    prompt: "Has it been 12 months since your last period?",
+    thought: "I cannot remember the last date anymore.",
+    options: yesNo("q5", 1),
   },
   {
     id: "q6",
-    prompt: "What do you want clearer first?",
+    prompt: "Did surgery, treatment, or an IUD change your periods?",
+    thought: "The usual timeline does not fit what happened to me.",
+    options: yesNo("q6", 1),
+  },
+  {
+    id: "q7",
+    prompt: "Is sleep harder than it used to be?",
+    thought: "I wake at 3am, and my mind will not switch off.",
+    options: often("q7"),
+  },
+  {
+    id: "q8",
+    prompt: "Do you get sudden heat or night sweats?",
+    thought: "I am fine, then suddenly I am not.",
+    options: often("q8"),
+  },
+  {
+    id: "q9",
+    prompt: "Is your mood swinging faster?",
+    thought: "Small things hit harder than they should.",
+    options: often("q9"),
+  },
+  {
+    id: "q10",
+    prompt: "Are words or focus dropping?",
+    thought: "I walk into a room and forget why.",
+    options: often("q10"),
+  },
+  {
+    id: "q11",
+    prompt: "Do your joints or hands ache more?",
+    thought: "My body feels older than it did last year.",
+    options: often("q11"),
+  },
+  {
+    id: "q12",
+    prompt: "Were you told your labs are normal?",
+    thought: "The numbers looked fine. I still do not feel fine.",
     options: [
-      { id: "q6-a", label: "Sleep.", score: 1 },
-      { id: "q6-b", label: "Energy.", score: 1 },
-      { id: "q6-c", label: "Mood.", score: 1 },
-      { id: "q6-d", label: "Focus.", score: 1 },
-      { id: "q6-e", label: "Bleeding and cycle changes.", score: 2 },
-      { id: "q6-f", label: "I just want to know what this pattern is.", score: 1 },
+      { id: "q12-yes", label: "Yes", score: 2 },
+      { id: "q12-no", label: "No", score: 0 },
+      { id: "q12-unchecked", label: "Not checked", score: 1 },
+    ],
+  },
+  {
+    id: "q13",
+    prompt: "What should this reading make clearer first?",
+    thought: "I just want one clear place to start.",
+    options: [
+      { id: "q13-sleep", label: "Sleep", score: 1 },
+      { id: "q13-mood", label: "Mood", score: 1 },
+      { id: "q13-cycle", label: "My cycle", score: 1 },
+      { id: "q13-pattern", label: "The pattern", score: 1 },
     ],
   },
 ];

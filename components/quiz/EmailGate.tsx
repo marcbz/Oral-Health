@@ -73,12 +73,9 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-card bg-panel p-5 shadow-card md:p-8">
-      <h2 className="font-serif text-[34px] leading-tight text-ink">
-        {initialName ? `${initialName}, save this reading.` : "Save this reading."}
-      </h2>
-      <p className="mt-3 text-base text-muted md:text-lg">
-        The reading above is already yours. Leave the email you actually check if you want a copy and the later notes. We will not sell it.
+    <form onSubmit={onSubmit} noValidate>
+      <p className="text-base text-muted md:text-lg">
+        Enter your name and the email you actually check. That opens your stage reading. We will not sell your email.
       </p>
 
       <div className="mt-6">
@@ -136,7 +133,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
             className="mt-1 h-5 w-5 accent-teal"
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? "consent-error" : undefined}
-            {...register("consent", { required: "Please agree before we send the reading." })}
+            {...register("consent", { required: "Please agree before we show your result." })}
           />
           <span>I agree to receive my quiz result and stage notes. I can unsubscribe anytime.</span>
         </label>
@@ -155,7 +152,7 @@ export function EmailGate({ answers, pattern, score, initialName = "", onSuccess
 
       <div className="mt-6">
         <Button type="submit" className="w-full" disabled={submitting}>
-          {submitting ? "Saving your reading…" : "Send me this reading"}
+          {submitting ? "Opening your results…" : "Show my results"}
         </Button>
       </div>
       <p className="mt-3 text-base text-muted">Use an inbox you check. We will not sell your email. Unsubscribe anytime.</p>
