@@ -17,10 +17,32 @@ export const metadata: Metadata = {
   },
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "The Stage Guide",
+  description:
+    "A $27 digital PDF for tracking symptoms, organizing cycle changes, and preparing questions for a healthcare appointment. Educational only.",
+  image: `${siteUrl}/images/stage-guide-product.webp`,
+  brand: { "@type": "Brand", name: "MenoWise" },
+  offers: {
+    "@type": "Offer",
+    price: "27.00",
+    priceCurrency: "USD",
+    availability: "https://schema.org/OnlineOnly",
+    url: `${siteUrl}/offer`,
+  },
+};
+
 export default function OfferPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-      <OfferView />
-    </Suspense>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
+      <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+        <OfferView />
+      </Suspense>
+    </>
   );
 }
