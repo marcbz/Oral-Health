@@ -298,8 +298,8 @@ export function QuizShell() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.08 }}
                 >
-                  The 7 Hidden Perimenopause Signs{" "}
-                  <span className="text-coral">86% of Women in Perimenopause, Ages 35 to 59, Did Not Recognize Right Away</span>
+                  Over 85% of Women Aged 35–59 in Perimenopause Didn’t Recognize{" "}
+                  <span className="text-coral">These 7 Hidden Signs</span> at First
                 </motion.h1>
                 <motion.p
                   className="mx-auto mt-4 max-w-2xl text-center text-[18px] leading-relaxed text-ink md:text-[20px]"
@@ -310,7 +310,7 @@ export function QuizShell() {
                   Nearly 1 in 4 women experience symptoms severe enough to disrupt daily life. Discover what your symptoms could reveal about your hormonal stage in just 2 minutes.
                 </motion.p>
                 <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted">
-                  The 86% figure comes from a ThisIsMenopause survey of 1,000 U.S. women ages 35 to 59 in perimenopause: 14% recognized the signs right away. The 1 in 4 figure is from the Australian Government Department of Health.
+                  The over 85% figure comes from a ThisIsMenopause survey of 1,000 U.S. women ages 35 to 59 in perimenopause: 14% recognized the signs right away. The 1 in 4 figure is from the Australian Government Department of Health.
                 </p>
                 <ThoughtCarousel />
                 <p className="mt-4 text-base text-muted md:hidden">

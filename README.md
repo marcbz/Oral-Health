@@ -1,4 +1,4 @@
-# The 7 Hidden Perimenopause Signs 86% of Women in Perimenopause, Ages 35 to 59, Did Not Recognize Right Away
+# Over 85% of Women Aged 35–59 in Perimenopause Didn’t Recognize These 7 Hidden Signs at First
 
 Mobile-first quiz funnel for Named, a perimenopause education brand. The free quiz is educational. It does not diagnose, cure, or treat perimenopause or any other condition.
 
