@@ -34,16 +34,16 @@ import {
 
 const patternCards = [
   {
-    title: "Name the stage pattern.",
-    body: "Short cycle questions, one at a time. No long list to decode.",
+    title: "The dates stopped being a clue.",
+    body: "Sooner, later, skipped, or impossible to predict. The change was real, and it still had no name.",
   },
   {
-    title: "See what else showed up.",
-    body: "Sleep, heat, mood, focus, and aches each get their own yes, sometimes, or no.",
+    title: "The labs looked fine. The nights did not.",
+    body: "Sleep, heat, mood, focus, and aches can still be the loudest part when the numbers look ordinary.",
   },
   {
-    title: "Leave with a next step.",
-    body: "The free reading says what to track, and gives you a note for the appointment.",
+    title: "The visit moved on. The questions stayed.",
+    body: "The reading names the stage pattern, what showed up, and a note you can take back in.",
   },
 ];
 
@@ -246,7 +246,7 @@ export function QuizShell() {
     phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 6 : 11) : QUESTION_COUNT;
 
   return (
-    <div className={`min-h-screen bg-paper ${phase === "landing" ? "pb-24 md:pb-0" : ""}`}>
+    <div className={`min-h-screen bg-paper ${phase === "landing" ? "pb-28 md:pb-0" : ""}`}>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -283,20 +283,23 @@ export function QuizShell() {
         <AnimatePresence mode="wait">
           {phase === "landing" ? (
             <motion.div key="landing" {...motionProps}>
-              <section>
+              <section className="flex min-h-[calc(100dvh-9.5rem)] flex-col justify-center pb-4 md:min-h-0 md:justify-start md:pb-0">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
-                  Free stage check
+                  Named
                 </p>
                 <h1 className="mt-3 font-serif text-[44px] leading-[0.95] text-ink md:text-[68px]">
-                  You are not <span className="text-coral">imagining this.</span>
+                  Nobody named <span className="text-coral">what changed.</span>
                 </h1>
                 <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-ink md:text-[20px]">
-                  Short questions. A clear stage pattern. A free reading you can actually use.
+                  The cycle slipped. Sleep broke. The labs came back normal. This check names the stage pattern behind those changes.
                 </p>
                 <ThoughtCarousel />
+                <p className="mt-4 text-base text-muted md:hidden">
+                  About 2 minutes. Private. No diagnosis.
+                </p>
                 <div className="mt-6 hidden md:block">
                   <Button type="button" onClick={beginIntro}>
-                    Start the short check
+                    Name what changed
                   </Button>
                   <p className="mt-3 text-base text-muted">
                     About 2 minutes. Private. No diagnosis.
@@ -304,20 +307,16 @@ export function QuizShell() {
                 </div>
               </section>
 
-              <p className="mt-4 text-base text-muted md:hidden">
-                About 2 minutes. Private. No diagnosis.
-              </p>
-
               <div className="mt-5 md:mt-8">
                 <TrustStrip />
               </div>
 
               <section className="mt-14">
                 <h2 className="font-serif text-[34px] leading-tight text-ink md:text-[44px]">
-                  One clear answer at a time.
+                  It got called stress, age, or a normal lab.
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                  Each question is a short yes, no, or sometimes. The check is free. The reading opens after your name and email. It is educational, not a diagnosis.
+                  The cycle slipped. Sleep broke. Heat arrived without warning. The visit ended before anyone named the pattern. Each choice on this check describes what actually happened. The reading opens after your name and email. It is educational, not a diagnosis.
                 </p>
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (
@@ -331,7 +330,7 @@ export function QuizShell() {
 
               <div className="mt-8 hidden md:block">
                 <Button type="button" onClick={beginIntro}>
-                  Start the short check
+                  Name what changed
                 </Button>
               </div>
             </motion.div>
@@ -380,7 +379,7 @@ export function QuizShell() {
       {phase === "landing" ? (
         <div className="fixed inset-x-0 bottom-0 overflow-visible border-t border-coral/15 bg-night/95 p-3 md:hidden">
           <Button type="button" className="cta-breathe w-full" onClick={beginIntro}>
-            Start the short check
+            Name what changed
           </Button>
         </div>
       ) : null}

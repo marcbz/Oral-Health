@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 import { MEDICAL_DISCLAIMER } from "@/components/ui/Disclaimer";
 
 export const metadata: Metadata = {
-  title: "Medical disclaimer | Stage Check",
+  title: "Medical disclaimer | Named",
   alternates: { canonical: "/disclaimer" },
 };
 

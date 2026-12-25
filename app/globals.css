@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #120c09;
-  --foreground: #f7f0e8;
+  --background: #140f18;
+  --foreground: #f8f1ea;
 }
 
 html {
@@ -12,8 +12,11 @@ html {
 }
 
 body {
-  color: #f7f0e8;
-  background: #120c09;
+  color: #f8f1ea;
+  background:
+    radial-gradient(circle at 12% -10%, rgba(232, 137, 106, 0.18), transparent 32%),
+    radial-gradient(circle at 90% 8%, rgba(122, 86, 148, 0.2), transparent 28%),
+    #140f18;
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.6;
@@ -26,7 +29,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid #e0a45a;
+  outline: 3px solid #e8896a;
   outline-offset: 3px;
 }
 
@@ -70,7 +73,7 @@ body {
 
   50% {
     transform: scale(1.018);
-    box-shadow: 0 0 18px rgba(224, 164, 90, 0.34);
+    box-shadow: 0 0 18px rgba(232, 137, 106, 0.38);
   }
 }
 

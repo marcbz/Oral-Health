@@ -17,7 +17,7 @@ const faq = {
       name: "How long does the quiz take?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The quiz takes about 2 minutes. It has 13 short questions. After a short analysis, you enter your name and email to see the pattern, what showed up, and a note for an appointment.",
+        text: "The quiz takes about 2 minutes. It has 13 questions, and each choice describes what happened. After a short analysis, you enter your name and email to see the pattern, what showed up, and a note for an appointment.",
       },
     },
     {

@@ -1,6 +1,6 @@
-# Which Stage Pattern Are Your Answers Pointing To?
+# Nobody Named What Changed
 
-Mobile-first quiz funnel for a perimenopause education brand. The free quiz is educational. It does not diagnose, cure, or treat perimenopause or any other condition.
+Mobile-first quiz funnel for Named, a perimenopause education brand. The free quiz is educational. It does not diagnose, cure, or treat perimenopause or any other condition.
 
 After the quiz, the answers are analyzed for a few seconds. The result stays blurred until the visitor enters a name and email. The reading itself is free.
 
