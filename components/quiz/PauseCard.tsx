@@ -25,7 +25,7 @@ const scenes: Record<QuizPause, { image: string; alt: string; thought: string; r
     image: "/images/scene-waiting-room.webp",
     alt: "Woman with a notebook on her lap, deciding what to ask",
     thought: "I want the reading to start with what is costing me most.",
-    recapIds: ["q7", "q8", "q12"],
+    recapIds: ["q7", "q8", "q9"],
   },
 };
 
