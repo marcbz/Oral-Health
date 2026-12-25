@@ -19,7 +19,13 @@ function LegalLinks({ className }: { className: string }) {
   );
 }
 
-export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
+export function SiteFooter({
+  minimal = false,
+  reserveMobileCta = false,
+}: {
+  minimal?: boolean;
+  reserveMobileCta?: boolean;
+}) {
   if (minimal) {
     return (
       <footer className="no-print border-t border-line">
@@ -29,7 +35,11 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
   }
 
   return (
-    <footer className="no-print bg-plum-deep text-white">
+    <footer
+      className={`no-print bg-plum-deep text-white ${
+        reserveMobileCta ? "pb-[max(7.5rem,calc(6.75rem+env(safe-area-inset-bottom)))] md:pb-0" : ""
+      }`}
+    >
       <div className="shell py-12 md:py-16">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div>
