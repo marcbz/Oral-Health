@@ -69,6 +69,9 @@ export type Moment = {
   time: string;
   title: string;
   body: string;
+  complaint: string;
+  highlight: string;
+  pain: string;
   asks: string;
   image: string;
   alt: string;
@@ -80,6 +83,9 @@ export const moments: Moment[] = [
     time: "3:07 am",
     title: "Awake again, with nothing to blame.",
     body: "The house is quiet. Your mind has already started on tomorrow, and the alarm is hours away.",
+    complaint: "I fall asleep, then I am awake at 3 a.m. and cannot get back down.",
+    highlight: "cannot get back down",
+    pain: "The broken night is one of the hardest parts to carry into the next day.",
     asks: "What has sleep been like?",
     image: "/images/scene-3am.webp",
     alt: "Woman sitting awake in bed at night beside a small lamp",
@@ -89,6 +95,9 @@ export const moments: Moment[] = [
     time: "10:40 am",
     title: "The word was right there.",
     body: "You know exactly what you mean. The room waits while you go looking for it.",
+    complaint: "The word was right there, and I still could not say it.",
+    highlight: "could not say it",
+    pain: "Losing the thread in front of other people is the part that stays with you.",
     asks: "What happens when you need to focus?",
     image: "/images/scene-meeting.webp",
     alt: "Woman in a plum blazer pausing mid-sentence in a meeting",
@@ -98,6 +107,9 @@ export const moments: Moment[] = [
     time: "2:15 pm",
     title: "“Everything looks normal.”",
     body: "You came with a list in your head and a short slot to say it. You leave with the same questions.",
+    complaint: "Everything looks normal, and I still do not feel like myself.",
+    highlight: "do not feel like myself",
+    pain: "A normal result can end the visit while the hard part is still there.",
     asks: "What happened the last time someone checked?",
     image: "/images/scene-waiting-room.webp",
     alt: "Woman in a clinic waiting area with a notebook, thinking about what to ask",
@@ -107,6 +119,9 @@ export const moments: Moment[] = [
     time: "6:30 pm",
     title: "Suddenly the kitchen is too hot.",
     body: "The window is open and the cardigan is off. Nobody else has noticed a thing.",
+    complaint: "The heat arrives suddenly, and nobody else in the room feels it.",
+    highlight: "nobody else in the room feels it",
+    pain: "Sudden heat or a night sweat is hard to ignore and easy for others to miss.",
     asks: "What happens with heat?",
     image: "/images/scene-heat.webp",
     alt: "Woman cooling down at an open kitchen window with a glass of water",

@@ -103,11 +103,11 @@ body {
 }
 
 .moment-zoom {
-  animation: moment-zoom 2.5s ease-out forwards;
+  animation: moment-zoom 3s ease-out forwards;
 }
 
 .moment-progress {
-  animation: moment-progress 2.5s linear forwards;
+  animation: moment-progress 3s linear forwards;
 }
 
 .moment-zoom-paused {

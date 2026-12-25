@@ -4,24 +4,42 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
-import { moments } from "@/lib/landing";
+import { moments, type Moment } from "@/lib/landing";
 
-const MOMENT_MS = 2500;
+const MOMENT_MS = 3000;
+const slides: Moment[] = [...moments, moments[0]];
+
+function HighlightedComplaint({ moment, active }: { moment: Moment; active: boolean }) {
+  const start = moment.complaint.indexOf(moment.highlight);
+  if (start < 0) return <>{moment.complaint}</>;
+  return (
+    <>
+      {moment.complaint.slice(0, start)}
+      <span className={active ? "question-mark" : undefined}>{moment.highlight}</span>
+      {moment.complaint.slice(start + moment.highlight.length)}
+    </>
+  );
+}
 
 export function MomentsTimeline() {
   const reduceMotion = useReducedMotion();
-  const [index, setIndex] = useState(0);
+  const [track, setTrack] = useState(0);
+  const [animate, setAnimate] = useState(true);
   const [held, setHeld] = useState(false);
   const [visible, setVisible] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const section = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
+  const index = track % moments.length;
   const current = moments[index];
   const playing = !reduceMotion && !held && visible;
 
   useEffect(() => {
-    const node = section.current;
+    const node = panel.current;
     if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 });
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.45), {
+      threshold: [0, 0.45, 0.7],
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -29,19 +47,35 @@ export function MomentsTimeline() {
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => {
-      setIndex((value) => (value + 1) % moments.length);
+      setAnimate(true);
+      setTrack((value) => (value >= moments.length ? 1 : value + 1));
     }, MOMENT_MS);
     return () => window.clearTimeout(timer);
-  }, [playing, index]);
+  }, [playing, track]);
+
+  useEffect(() => {
+    if (animate || track !== 0) return;
+    const frame = window.requestAnimationFrame(() => setAnimate(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [animate, track]);
 
   const choose = (next: number) => {
     setHeld(true);
-    setIndex(next);
+    setAnimate(true);
+    setTrack(next);
   };
 
-  const holdSlide = (event: PointerEvent<HTMLElement>) => {
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
-    setHeld(true);
+    pointerStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLElement>) => {
+    const start = pointerStart.current;
+    pointerStart.current = null;
+    if (!start) return;
+    const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
+    if (moved < 12) setHeld(true);
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -53,13 +87,21 @@ export function MomentsTimeline() {
     tabs.current[next]?.focus();
   };
 
+  const finishLoop = () => {
+    if (track !== moments.length) return;
+    setAnimate(false);
+    setTrack(0);
+  };
+
   return (
-    <section ref={section} className="bg-petal py-16 md:py-24">
+    <section className="bg-petal py-16 md:py-24">
       <div className="shell">
         <Reveal>
-          <h2 className="h-section max-w-2xl">One ordinary day, four easy things to explain away</h2>
+          <h2 className="h-section max-w-2xl">
+            One ordinary day, four <span className="mark-sweep">hard complaints</span> that get explained away
+          </h2>
           <p className="mt-4 max-w-xl text-muted">
-            The day moves on its own, then pauses on the moment you touch. These are illustrated scenes, not customer stories.
+            Sleep, focus, a normal result, and sudden heat. These are illustrated scenes of common complaints, not customer stories.
           </p>
         </Reveal>
 
@@ -69,7 +111,6 @@ export function MomentsTimeline() {
             aria-label="Moments in a day"
             className="relative grid grid-cols-4"
             onKeyDown={onKeyDown}
-            onPointerDown={() => setHeld(true)}
           >
             <span aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-[11px] h-px bg-plum/15" />
             <motion.span
@@ -121,67 +162,78 @@ export function MomentsTimeline() {
           </div>
 
           <div
+            ref={panel}
             id="moment-panel"
             role="tabpanel"
             aria-labelledby={`moment-tab-${current.id}`}
             aria-live={playing ? "off" : "polite"}
-            onPointerDown={holdSlide}
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={() => {
+              pointerStart.current = null;
+            }}
             className="mt-7 overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-[0_24px_60px_rgba(47,24,48,0.12)]"
           >
             <div className="overflow-hidden">
               <div
-                className="flex items-stretch transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+                className="flex items-stretch"
+                onTransitionEnd={(event) => {
+                  if (event.target === event.currentTarget) finishLoop();
+                }}
                 style={{
-                  transform: `translateX(-${index * 100}%)`,
-                  transitionDuration: reduceMotion ? "0ms" : "500ms",
+                  transform: `translateX(-${track * 100}%)`,
+                  transition: animate && !reduceMotion ? "transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1)" : "none",
                 }}
               >
-                {moments.map((moment, momentIndex) => {
-                  const active = momentIndex === index;
+                {slides.map((moment, slideIndex) => {
+                  const logicalActive =
+                    track < moments.length ? slideIndex === track : slideIndex === moments.length;
                   return (
                     <article
-                      key={moment.id}
-                      className="flex h-full w-full shrink-0 flex-col md:grid md:grid-cols-[1.25fr_1fr]"
-                      aria-hidden={!active}
+                      key={`${moment.id}-${slideIndex}`}
+                      className="flex h-full w-full shrink-0 flex-col md:grid md:grid-cols-[1.15fr_1fr]"
+                      aria-hidden={!logicalActive}
                     >
-                      <div className="relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[460px]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[520px]">
                         <Image
                           src={moment.image}
-                          alt={active ? moment.alt : ""}
+                          alt={logicalActive ? moment.alt : ""}
                           fill
                           sizes="(max-width: 768px) 100vw, 620px"
                           className={`object-cover ${
-                            active && !reduceMotion ? `moment-zoom${held ? " moment-zoom-paused" : ""}` : ""
+                            logicalActive && !reduceMotion ? `moment-zoom${held ? " moment-zoom-paused" : ""}` : ""
                           }`}
                         />
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-plum-deep/35 to-transparent md:hidden"
-                        />
-                        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold tracking-[0.08em] text-plum shadow-soft backdrop-blur-sm">
+                        <span className="absolute left-4 top-4 rounded-full bg-white/92 px-3 py-1 text-[12px] font-semibold tracking-[0.08em] text-plum shadow-soft backdrop-blur-sm">
                           {moment.time}
                         </span>
                       </div>
-                      <div className="flex min-h-[250px] flex-1 flex-col justify-center p-6 md:p-10">
+                      <div className="flex min-h-[320px] flex-1 flex-col justify-center p-6 md:min-h-[520px] md:p-9">
                         <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-coral">
-                          {String(momentIndex + 1).padStart(2, "0")} / 04
+                          {String((slideIndex % moments.length) + 1).padStart(2, "0")} / 04
                         </p>
-                        <h3 className="display mt-3 text-[27px] md:text-[34px]">{moment.title}</h3>
-                        <p className="mt-3 text-[15px] leading-relaxed text-muted md:text-base">{moment.body}</p>
-                        <p className="mt-6 border-t border-line pt-4 text-[14px] text-muted">
+                        <h3 className="display mt-3 text-[26px] md:text-[32px]">{moment.title}</h3>
+                        <p className="mt-4 rounded-2xl bg-butter/80 px-4 py-3 text-[15px] leading-relaxed text-ink">
+                          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-coral">
+                            The complaint
+                          </span>
+                          <HighlightedComplaint moment={moment} active={logicalActive} />
+                        </p>
+                        <p className="mt-3 text-[15px] leading-relaxed text-muted">{moment.pain}</p>
+                        <p className="mt-5 border-t border-line pt-4 text-[14px] text-muted">
                           The check asks
                           <span className="mt-1 block font-serif text-xl text-plum">{moment.asks}</span>
                         </p>
                         <span aria-hidden="true" className="mt-5 block h-[3px] overflow-hidden rounded-full bg-plum/10">
                           <span
-                            key={`${moment.id}-${active}-${playing}`}
+                            key={`${moment.id}-${slideIndex}-${logicalActive}-${playing}`}
                             className={`block h-full origin-left rounded-full bg-coral-bright ${
-                              active && playing ? "moment-progress" : ""
+                              logicalActive && playing ? "moment-progress" : ""
                             }`}
                             style={
-                              active && !playing
+                              logicalActive && !playing
                                 ? { transform: "scaleX(1)" }
-                                : active
+                                : logicalActive
                                   ? undefined
                                   : { transform: "scaleX(0)" }
                             }
@@ -194,6 +246,9 @@ export function MomentsTimeline() {
               </div>
             </div>
           </div>
+          <p className="mt-3 text-center text-[13px] text-muted">
+            {held ? "Paused on this moment." : "Moves on its own. Tap a moment to pause it."}
+          </p>
         </Reveal>
       </div>
     </section>
