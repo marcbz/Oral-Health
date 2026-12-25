@@ -223,7 +223,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .question-mark {
     background-size: 0% 0.72em;
-    animation: question-mark-draw 0.7s ease-out 0.2s forwards;
+    animation: question-mark-draw 0.7s ease-out forwards;
   }
 }
 
