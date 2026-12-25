@@ -32,8 +32,8 @@ export function PauseCard({ pause, firstName, answers, onContinue }: PauseCardPr
       </h1>
       <p className="mt-4 text-base text-muted md:text-lg">
         {pause === "deeper"
-          ? "Next come the short questions about sleep, heat, mood, focus, and aches. Those answers decide what the reading asks you to track."
-          : "Two short questions left. Then the free reading: the pattern, what showed up, and a note for the appointment."}
+          ? "Next come the questions about sleep, heat, mood, focus, and aches. Those answers decide what the reading asks you to track."
+          : "Two questions left. Then the free reading: the pattern, what showed up, and a note for the appointment."}
       </p>
 
       <div className="mt-6">
@@ -43,13 +43,13 @@ export function PauseCard({ pause, firstName, answers, onContinue }: PauseCardPr
         />
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      <div className="mt-5 grid gap-3">
         {recapIds.map((id) => {
           const question = questions.find((item) => item.id === id);
           return (
             <article key={id} className="rounded-[22px] bg-panel p-4">
               <p className="text-sm text-muted">{question?.prompt}</p>
-              <p className="mt-2 font-serif text-2xl leading-tight text-coral">{answerLabel(id, answers)}</p>
+              <p className="mt-2 text-base leading-snug text-coral md:text-lg">{answerLabel(id, answers)}</p>
             </article>
           );
         })}

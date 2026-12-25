@@ -1,3 +1,4 @@
+import { questions } from "../lib/quiz/questions";
 import { noticedChanges, scoreQuiz } from "../lib/quiz/scoring";
 
 function assert(condition: boolean, message: string) {
@@ -58,5 +59,12 @@ const heavy = scoreQuiz({
 });
 assert(heavy.load === "Heavy", `expected heavy, got ${heavy.load}`);
 assert(heavy.score >= 0 && heavy.score <= 100, "score must stay within 0 to 100");
+
+const bareAnswer = /^(yes|no|sometimes)\b/i;
+for (const question of questions) {
+  for (const option of question.options) {
+    assert(!bareAnswer.test(option.label), `${question.id} still uses a bare answer: ${option.label}`);
+  }
+}
 
 console.log("Scoring checks passed.");

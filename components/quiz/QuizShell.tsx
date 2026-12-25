@@ -34,16 +34,16 @@ import {
 
 const patternCards = [
   {
-    title: "The cycle stopped making sense.",
-    body: "Sooner, later, skipped, or impossible to predict. Each answer describes the change in plain words.",
+    title: "The dates stopped being a clue.",
+    body: "Sooner, later, skipped, or impossible to predict. The change was real, and it still had no name.",
   },
   {
-    title: "The labs came back normal.",
-    body: "Sleep, heat, mood, focus, and aches can still be real when the numbers look fine.",
+    title: "The labs looked fine. The nights did not.",
+    body: "Sleep, heat, mood, focus, and aches can still be the loudest part when the numbers look ordinary.",
   },
   {
-    title: "The visit ended too soon.",
-    body: "The reading names the pattern, what showed up, and a note you can take in.",
+    title: "The visit moved on. The questions stayed.",
+    body: "The reading names the stage pattern, what showed up, and a note you can take back in.",
   },
 ];
 
@@ -246,7 +246,7 @@ export function QuizShell() {
     phase === "quiz" ? currentIndex + 1 : phase === "intro" ? 0 : phase === "pause" ? (pause === "deeper" ? 6 : 11) : QUESTION_COUNT;
 
   return (
-    <div className={`min-h-screen bg-paper ${phase === "landing" ? "pb-24 md:pb-0" : ""}`}>
+    <div className={`min-h-screen bg-paper ${phase === "landing" ? "pb-28 md:pb-0" : ""}`}>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -283,7 +283,7 @@ export function QuizShell() {
         <AnimatePresence mode="wait">
           {phase === "landing" ? (
             <motion.div key="landing" {...motionProps}>
-              <section>
+              <section className="flex min-h-[calc(100dvh-9.5rem)] flex-col justify-center pb-4 md:min-h-0 md:justify-start md:pb-0">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral">
                   Named
                 </p>
@@ -294,6 +294,9 @@ export function QuizShell() {
                   The cycle slipped. Sleep broke. The labs came back normal. This check names the stage pattern behind those changes.
                 </p>
                 <ThoughtCarousel />
+                <p className="mt-4 text-base text-muted md:hidden">
+                  About 2 minutes. Private. No diagnosis.
+                </p>
                 <div className="mt-6 hidden md:block">
                   <Button type="button" onClick={beginIntro}>
                     Name what changed
@@ -304,20 +307,16 @@ export function QuizShell() {
                 </div>
               </section>
 
-              <p className="mt-4 text-base text-muted md:hidden">
-                About 2 minutes. Private. No diagnosis.
-              </p>
-
               <div className="mt-5 md:mt-8">
                 <TrustStrip />
               </div>
 
               <section className="mt-14">
                 <h2 className="font-serif text-[34px] leading-tight text-ink md:text-[44px]">
-                  The pain is specific. The answers should be too.
+                  It got called stress, age, or a normal lab.
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted md:text-[19px]">
-                  Each choice describes what actually happened, not a bare yes or no. The check is free. The reading opens after your name and email. It is educational, not a diagnosis.
+                  The cycle slipped. Sleep broke. Heat arrived without warning. The visit ended before anyone named the pattern. Each choice on this check describes what actually happened. The reading opens after your name and email. It is educational, not a diagnosis.
                 </p>
                 <div className="mt-6 grid gap-4">
                   {patternCards.map((card) => (

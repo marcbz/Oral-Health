@@ -120,7 +120,7 @@ function ResultClient() {
             </p>
           )}
           <p className="mt-4 text-base text-muted">
-            You asked for this to be clearer first: {priorityLabel(result.answers)}.
+            You asked the reading to start here: {priorityLabel(result.answers)}.
             {result.answers.q12 === "q12-yes" ? " You also said the labs were called normal." : ""}
           </p>
         </section>

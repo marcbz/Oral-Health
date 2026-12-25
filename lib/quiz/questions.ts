@@ -26,29 +26,29 @@ export const questions: Question[] = [
   },
   {
     id: "q2",
-    prompt: "Has the gap between periods gotten shorter?",
+    prompt: "What has the wait between periods been doing?",
     thought: "The next one came sooner than I expected.",
     options: [
-      { id: "q2-yes", label: "Yes. The next period has been arriving sooner than my usual cycle.", score: 1 },
-      { id: "q2-no", label: "No. The gap has stayed the same, or it has not gotten shorter.", score: 0 },
+      { id: "q2-yes", label: "The next period has been arriving sooner than the cycle I know.", score: 1 },
+      { id: "q2-no", label: "The wait has stayed about the same. It has not gotten shorter.", score: 0 },
     ],
   },
   {
     id: "q3",
-    prompt: "Has the gap between periods gotten longer?",
+    prompt: "And the longer waits?",
     thought: "I keep waiting for a period that is late.",
     options: [
-      { id: "q3-yes", label: "Yes. I am waiting more days than I used to between periods.", score: 1 },
-      { id: "q3-no", label: "No. I am not seeing a longer wait between periods.", score: 0 },
+      { id: "q3-yes", label: "I have been counting more days than I used to before the next period.", score: 1 },
+      { id: "q3-no", label: "I have not been seeing a longer wait between periods.", score: 0 },
     ],
   },
   {
     id: "q4",
-    prompt: "Has a period failed to arrive at all?",
+    prompt: "What happened when a period was due?",
     thought: "A month went by, and nothing came.",
     options: [
-      { id: "q4-yes", label: "Yes. At least one period never came, then the cycle started again.", score: 2 },
-      { id: "q4-no", label: "No. Even if the timing moved, a period still arrived.", score: 0 },
+      { id: "q4-yes", label: "At least one period never came, and then the cycle started again.", score: 2 },
+      { id: "q4-no", label: "The dates moved, and a period still arrived.", score: 0 },
     ],
   },
   {
@@ -62,11 +62,11 @@ export const questions: Question[] = [
   },
   {
     id: "q6",
-    prompt: "Did something other than time change your periods?",
+    prompt: "What changed your periods, besides time?",
     thought: "The usual timeline does not fit what happened to me.",
     options: [
-      { id: "q6-yes", label: "Yes. Surgery, treatment, or a hormonal IUD changed or stopped them.", score: 1 },
-      { id: "q6-no", label: "No. Nothing like that changed my periods.", score: 0 },
+      { id: "q6-yes", label: "Surgery, treatment, or a hormonal IUD changed or stopped them.", score: 1 },
+      { id: "q6-no", label: "The cycle changed on its own. Nothing like that happened.", score: 0 },
     ],
   },
   {
@@ -125,8 +125,8 @@ export const questions: Question[] = [
     thought: "The numbers looked fine. I still do not feel fine.",
     options: [
       { id: "q12-yes", label: "I was told the labs are normal, and the visit moved on.", score: 2 },
-      { id: "q12-no", label: "The check did not end with “everything is normal.”", score: 0 },
-      { id: "q12-unchecked", label: "I have not had this checked.", score: 1 },
+      { id: "q12-no", label: "The visit did not end with a clean “everything is normal.”", score: 0 },
+      { id: "q12-unchecked", label: "Nobody has checked this yet.", score: 1 },
     ],
   },
   {
