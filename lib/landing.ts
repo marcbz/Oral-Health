@@ -113,23 +113,28 @@ export const faqs = [
       "The quiz takes about 2 minutes. It has 13 questions, and each choice describes what happened. After a short analysis, you enter your name and email to see the pattern, what showed up, and a note for an appointment.",
   },
   {
-    question: "Do I have to enter an email to read the result?",
-    answer:
-      "Yes. After the analysis, the result stays blurred until you enter your name and email. The reading itself is free. You can unsubscribe anytime. We do not sell your email.",
-  },
-  {
     question: "What happens to my answers?",
     answer:
       "They are saved on your device so you can finish the check and reopen your reading. When you ask for your reading, your answers are sent with your name and email so we can prepare it.",
   },
   {
-    question: "Do I have to buy anything?",
+    question: "My periods are still coming. Can this still be perimenopause?",
     answer:
-      "No. The reading is free and yours to keep. The Stage Guide is a separate, optional PDF for anyone who wants a longer tracker and appointment workbook.",
+      "It can. Sleep, heat, mood, focus and aches can change while the dates still look familiar, which is why it is so often brushed off as stress. The check asks about the cycle and about those other changes. It cannot tell you whether you are in perimenopause.",
   },
   {
-    question: "Who are the women in the pictures?",
+    question: "The labs came back normal. Why do I still feel unlike myself?",
     answer:
-      "They are fictional characters, created with AI for this site. They are not customers, and their thoughts are examples written to match the questions in the check.",
+      "A result called normal can end the visit while the nights, the heat, or the mood are still the hard part. That gap is the pain. This check cannot read a lab result. It only helps you name what changed, so the next conversation has something specific to start from.",
+  },
+  {
+    question: "Why is this so easy to miss?",
+    answer:
+      "Each sign has an ordinary explanation: a busy month, a warm room, a bad week, getting older. Seen one at a time, none of them looks like a pattern. The check puts the cycle, sleep, heat, mood, focus and aches next to each other.",
+  },
+  {
+    question: "When should I talk to a clinician?",
+    answer:
+      "If a change is disrupting sleep, work, or daily life, or if you want the pattern explained, a clinician is the person to ask. Heavy bleeding, fainting, chest pain, or pain that feels severe should be checked promptly. This quiz does not replace that conversation.",
   },
 ];

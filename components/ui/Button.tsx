@@ -5,7 +5,8 @@ import { Icon } from "@/components/ui/Icon";
 type Variant = "primary" | "secondary" | "ghost" | "light";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-plum text-white shadow-soft hover:bg-plum-deep hover:shadow-card",
+  primary:
+    "cta-catch bg-gradient-to-r from-[#C2412D] to-[#8E2A4A] text-white shadow-[0_10px_24px_rgba(142,42,74,0.38)] hover:from-[#D4523C] hover:to-[#A33358] hover:shadow-[0_14px_30px_rgba(142,42,74,0.48)]",
   secondary: "border border-plum/25 bg-white text-plum hover:border-plum hover:bg-petal",
   ghost: "text-plum hover:bg-petal",
   light: "bg-white text-plum shadow-soft hover:bg-petal",

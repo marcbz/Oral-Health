@@ -1,6 +1,6 @@
 # Over 85% of Women Aged 35–59 in Perimenopause Didn’t Recognize These 7 Hidden Signs at First
 
-Mobile-first quiz funnel for Named, a perimenopause education brand. The free quiz is educational. It does not diagnose, cure, or treat perimenopause or any other condition.
+Mobile-first quiz funnel for MenoWise, a perimenopause education brand. The free quiz is educational. It does not diagnose, cure, or treat perimenopause or any other condition.
 
 After the quiz, the answers are analyzed for a few seconds. The result stays blurred until the visitor enters a name and email. The reading itself is free.
 
