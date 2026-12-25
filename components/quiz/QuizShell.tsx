@@ -293,7 +293,7 @@ export function QuizShell() {
                   Perimenopause check · 2 minutes
                 </motion.p>
                 <motion.h1
-                  className="mt-3 text-center font-serif text-[30px] leading-[1.08] text-ink md:text-[46px]"
+                  className="mt-3 text-center font-serif text-[22px] leading-[1.15] text-ink md:text-[26px]"
                   initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.08 }}
@@ -302,16 +302,13 @@ export function QuizShell() {
                   <span className="text-coral">These 7 Hidden Signs</span> at First
                 </motion.h1>
                 <motion.p
-                  className="mx-auto mt-4 max-w-2xl text-center text-[18px] leading-relaxed text-ink md:text-[20px]"
+                  className="mx-auto mt-3 max-w-xl text-center text-[13px] leading-relaxed text-muted md:text-sm"
                   initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.16 }}
                 >
                   Nearly 1 in 4 women experience symptoms severe enough to disrupt daily life. Discover what your symptoms could reveal about your hormonal stage in just 2 minutes.
                 </motion.p>
-                <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted">
-                  The over 85% figure comes from a ThisIsMenopause survey of 1,000 U.S. women ages 35 to 59 in perimenopause: 14% recognized the signs right away. The 1 in 4 figure is from the Australian Government Department of Health.
-                </p>
                 <ThoughtCarousel />
                 <p className="mt-4 text-base text-muted md:hidden">
                   About 2 minutes. Private. No diagnosis.
