@@ -26,7 +26,7 @@ export function Landing({ onStart }: { onStart: () => void }) {
           <div className="mx-auto max-w-[980px] px-5 text-center">
             <h1 className="display rise-in text-[17px] !leading-[1.25] min-[360px]:text-[20px] md:text-[36px]">
               Over 85% of Women Aged 35–59 in{" "}
-              <span className="mark-sweep">Perimenopause</span> Didn’t Recognize{" "}
+              <span className="mark-sweep">Perimenopause Didn’t Recognize</span>{" "}
               <span className="keyword text-coral">These 7 Hidden Signs</span> at First
             </h1>
             <p
