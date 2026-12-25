@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { SafeImage } from "@/components/ui/SafeImage";
+import { ThoughtAvatar } from "@/components/quiz/ThoughtAvatar";
 
 type NameStepProps = {
   initialName?: string;
@@ -29,18 +29,10 @@ export function NameStep({ initialName = "", onContinue }: NameStepProps) {
 
   return (
     <form onSubmit={submit} className="rounded-card bg-panel p-5 shadow-card md:p-8">
-      <div className="flex items-center gap-3">
-        <SafeImage
-          src="/images/avatar-guide-placeholder.png"
-          alt="Placeholder guide for the quiz"
-          width={512}
-          height={512}
-          className="h-16 w-16 rounded-full object-cover"
-        />
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-coral">A personal check</p>
-          <h1 className="font-serif text-[32px] leading-tight text-ink">What should I call you?</h1>
-        </div>
+      <ThoughtAvatar thought="I want this to feel like it is about me." />
+      <div className="mt-5">
+        <p className="text-sm font-semibold uppercase tracking-wide text-coral">A personal check</p>
+        <h1 className="font-serif text-[32px] leading-tight text-ink">What should I call you?</h1>
       </div>
       <p className="mt-4 text-base text-muted md:text-lg">
         Your first name keeps the next questions feeling like a conversation. It stays on this device until you choose to share your result.

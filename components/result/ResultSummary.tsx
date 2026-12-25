@@ -1,4 +1,3 @@
-import { SafeImage } from "@/components/ui/SafeImage";
 import { patterns, type PatternId } from "@/lib/quiz/patterns";
 import type { LoadLabel } from "@/lib/quiz/scoring";
 
@@ -36,14 +35,6 @@ export function ResultSummary({ pattern, load, firstName }: ResultSummaryProps) 
       <p className="mt-3 text-sm text-muted">
         This reading is a pattern from your answers. It is not a diagnosis, and it does not replace a conversation with a clinician.
       </p>
-      <SafeImage
-        src="/images/result-pattern-placeholder.jpg"
-        alt="Placeholder illustration for the stage reading"
-        width={1400}
-        height={900}
-        className="mt-6 h-auto w-full rounded-[24px] object-cover"
-        sizes="(max-width: 1080px) 100vw, 1080px"
-      />
     </section>
   );
 }

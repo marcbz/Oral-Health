@@ -13,7 +13,7 @@ import { track } from "@/lib/analytics";
 import { buildCheckoutUrl } from "@/lib/checkout";
 import { SALE_PRICE, LIST_PRICE } from "@/lib/pricing";
 import { isPatternId, patterns, type PatternId } from "@/lib/quiz/patterns";
-import { answersAreComplete, scoreQuiz } from "@/lib/quiz/scoring";
+import { answersAreComplete, noticedChanges, priorityLabel, scoreQuiz } from "@/lib/quiz/scoring";
 import {
   CHECKOUT_CLICKED_KEY,
   EMAIL_SAVED_KEY,
@@ -108,6 +108,27 @@ function ResultClient() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-sales px-4 pb-28 pt-8 md:px-6 md:pb-16">
         <ResultSummary pattern={result.pattern} load={result.load} firstName={result.firstName} />
+
+        <section className="mt-6 rounded-card bg-panel p-5 shadow-card md:p-8">
+          <h2 className="font-serif text-[32px] text-ink">What showed up in your answers</h2>
+          {noticedChanges(result.answers).length > 0 ? (
+            <ul className="mt-4 space-y-3">
+              {noticedChanges(result.answers).map((item) => (
+                <li key={item} className="rounded-2xl bg-paper px-4 py-3 text-base text-ink md:text-lg">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-[17px] text-ink md:text-lg">
+              Sleep, heat, mood, focus, and aches did not stand out in these answers. The cycle pattern is still worth tracking.
+            </p>
+          )}
+          <p className="mt-4 text-base text-muted">
+            You asked for this to be clearer first: {priorityLabel(result.answers)}.
+            {result.answers.q12 === "q12-yes" ? " You also said the labs were called normal." : ""}
+          </p>
+        </section>
 
         <section className="mt-6 rounded-card bg-panel p-5 shadow-card md:p-8">
           <h2 className="font-serif text-[32px] text-ink">What this pattern is pointing at</h2>

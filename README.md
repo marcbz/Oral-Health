@@ -78,16 +78,16 @@ If Sender is unavailable, the API logs the failure and the visitor still reaches
 
 ## Scoring
 
-The stage pattern comes from the cycle question:
+The stage pattern comes from the short cycle questions, in this order:
 
-- Still regular: still-regular pattern
+- Surgery, treatment, or a hormonal IUD: changed-cycle pattern
+- 12 months since the last period: after-periods pattern
+- A skipped period: later-stage pattern
+- Hard to tell, or a change with no clear shorter or longer cycle: hard-to-read pattern
 - Shorter or longer cycles: early-stage pattern
-- Skipped periods, not 12 months: later-stage pattern
-- 12 months or more since the last period: after-periods pattern
-- Stopped by surgery, treatment, or a hormonal IUD: changed-cycle pattern
-- All over the place: hard-to-read pattern
+- No change: still-regular pattern
 
-The other answers add a symptom load: Light, Noticeable, or Heavy. The number stored with the lead is that load scaled from 0 to 100. The result page shows the pattern and the load. It does not show a concern rating.
+Sleep, heat, mood, focus, joints, and the lab answer add a symptom load: Light, Noticeable, or Heavy. The number stored with the lead is that load scaled from 0 to 100. The result page shows the pattern, the load, and the changes that showed up. It does not show a concern rating.
 
 ## Checks
 
