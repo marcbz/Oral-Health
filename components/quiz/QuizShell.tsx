@@ -221,13 +221,13 @@ export function QuizShell() {
 
   if (phase === "landing") {
     return (
-      <div className="min-h-screen pb-20 md:pb-0">
+      <div className="min-h-screen">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <SiteHeader onStart={beginIntro} />
         <Landing onStart={beginIntro} />
-        <SiteFooter />
+        <SiteFooter reserveMobileCta />
       </div>
     );
   }
