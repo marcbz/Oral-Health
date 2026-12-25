@@ -1,7 +1,7 @@
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const items: { label: string; icon: IconName }[] = [
-  { label: "Private on this device", icon: "lock" },
+  { label: "Private", icon: "lock" },
   { label: "About 2 minutes", icon: "clock" },
   { label: "Not a diagnosis", icon: "shield" },
   { label: "Free reading", icon: "page" },

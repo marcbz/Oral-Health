@@ -42,7 +42,7 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
         </div>
         <div className="mt-10 max-w-3xl space-y-2 border-t border-white/15 pt-6 text-sm leading-relaxed text-white/70">
           <p>
-            Named is educational. It does not diagnose or treat any condition, and it does not replace a conversation with a clinician.
+            MenoWise is educational. It does not diagnose or treat any condition, and it does not replace a conversation with a clinician.
           </p>
           <p>The women pictured are fictional characters created with AI. They are not customers.</p>
         </div>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { OfferView } from "@/components/offer/OfferView";
 
 export const metadata: Metadata = {
-  title: "The Stage Guide | Named",
+  title: "The Stage Guide | MenoWise",
   description:
     "A digital workbook for the stage map, symptom notes, and appointment questions. Educational only. Not a diagnosis or treatment.",
   alternates: { canonical: "/offer" },

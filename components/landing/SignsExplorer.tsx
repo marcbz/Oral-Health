@@ -141,7 +141,7 @@ export function SignsExplorer({ marked, onToggle, onStart }: SignsExplorerProps)
                       : `${count} feel familiar. See what they look like as one pattern.`}
                 </p>
               </div>
-              <Button type="button" variant="light" arrow className="mt-6 w-full" onClick={onStart}>
+              <Button type="button" variant="light" arrow className="cta-breathe mt-6 w-full" onClick={onStart}>
                 Take the check
               </Button>
             </div>

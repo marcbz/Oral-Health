@@ -170,10 +170,37 @@ body {
 @keyframes cta-breathe {
   0%,
   100% {
-    box-shadow: 0 8px 20px rgba(74, 30, 72, 0.18);
+    transform: scale(1);
+    box-shadow: 0 8px 20px rgba(142, 42, 74, 0.32);
   }
   50% {
-    box-shadow: 0 10px 30px rgba(74, 30, 72, 0.38);
+    transform: scale(1.035);
+    box-shadow: 0 14px 34px rgba(194, 65, 45, 0.48);
+  }
+}
+
+@keyframes keyword-glow {
+  0%,
+  100% {
+    color: #b93f28;
+  }
+  50% {
+    color: #8e2a4a;
+  }
+}
+
+.keyword {
+  color: #b93f28;
+  font-weight: 560;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .keyword {
+    animation: keyword-glow 2.8s ease-in-out infinite;
+  }
+
+  .keyword-late {
+    animation-delay: 0.7s;
   }
 }
 

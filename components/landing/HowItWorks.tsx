@@ -122,7 +122,7 @@ export function HowItWorks({ onStart }: { onStart: () => void }) {
               ))}
             </ul>
           </div>
-          <Button type="button" arrow onClick={onStart} className="mt-6 w-full shrink-0 md:mt-0 md:w-auto">
+          <Button type="button" arrow onClick={onStart} className="cta-breathe mt-6 w-full shrink-0 md:mt-0 md:w-auto">
             Start the check
           </Button>
         </Reveal>
