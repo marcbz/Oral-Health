@@ -53,7 +53,7 @@ export function OfferCheckoutProvider({
   return (
     <CheckoutContext.Provider value={value}>
       {revealedCoupon ? (
-        <p className="mx-auto mt-6 max-w-[1160px] bg-butter px-5 py-3 text-[15px]">
+        <p className="bg-butter px-4 py-2 text-center text-[14px] text-ink">
           Your exit offer is ready. Use code <strong>STAY10</strong> at checkout for $10 off.
         </p>
       ) : null}
@@ -69,6 +69,7 @@ export function OfferBuyButton({
   arrow = false,
   id,
   markBuy = false,
+  appearance = "default",
 }: {
   children: ReactNode;
   className?: string;
@@ -76,8 +77,22 @@ export function OfferBuyButton({
   arrow?: boolean;
   id?: string;
   markBuy?: boolean;
+  appearance?: "default" | "store";
 }) {
   const { href, onCheckout } = useCheckout();
+  if (appearance === "store") {
+    return (
+      <a
+        href={href}
+        id={id}
+        data-guide-buy={markBuy ? "" : undefined}
+        onClick={onCheckout}
+        className={`inline-flex min-h-[52px] items-center justify-center bg-plum px-5 text-center text-[15px] font-semibold tracking-[0.04em] text-white ${className}`}
+      >
+        {children}
+      </a>
+    );
+  }
   return (
     <Button
       href={href}

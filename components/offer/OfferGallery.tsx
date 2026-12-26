@@ -25,7 +25,7 @@ function Preview({ id }: { id: GuideSampleId }) {
 
 function Thumb({ id }: { id: GuideSampleId }) {
   if (id === "cover") {
-    return <Image src={PRODUCT_IMAGE} alt="" fill sizes="88px" className="object-cover" />;
+    return <Image src={PRODUCT_IMAGE} alt="" fill sizes="72px" className="object-cover" />;
   }
   return <GuideThumb id={id} />;
 }
@@ -37,23 +37,11 @@ export function OfferGallery() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const enlargeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const showPreview = (next: GuideSampleId) => {
-    setId(next);
-    requestAnimationFrame(() => {
-      const frame = frameRef.current;
-      if (!frame) return;
-      const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-      if (frame.getBoundingClientRect().top < headerBottom + 8) {
-        frame.scrollIntoView({ block: "start" });
-      }
-    });
-  };
   const current = guideSamples.find((sample) => sample.id === id) ?? guideSamples[0];
   const index = guideSamples.findIndex((sample) => sample.id === id);
   const move = (step: number) => {
     const next = (index + step + guideSamples.length) % guideSamples.length;
-    showPreview(guideSamples[next].id);
+    setId(guideSamples[next].id);
   };
 
   useEffect(() => {
@@ -93,66 +81,59 @@ export function OfferGallery() {
 
   return (
     <div>
-      <div
-        ref={frameRef}
-        className={`relative scroll-mt-36 overflow-hidden border border-line bg-petal md:scroll-mt-24 ${
-          id === "cover" ? "aspect-[4/5] sm:aspect-square" : ""
-        }`}
-      >
+      <div className={`relative overflow-hidden bg-[#f7f3ef] ${id === "cover" ? "aspect-square" : "max-h-[78vh] overflow-y-auto"}`}>
         {id === "cover" ? <Preview id={id} /> : <Preview id={id} />}
       </div>
-
-      <div className="mt-3 flex items-center justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-3 px-4 md:px-0">
         <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Previous preview"
             onClick={() => move(-1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-plum"
+            className="flex h-10 w-10 items-center justify-center border border-[#e6ddd6] bg-white text-plum"
           >
-            <Icon name="back" />
+            <Icon name="back" className="h-4 w-4" />
           </button>
           <button
             type="button"
             aria-label="Next preview"
             onClick={() => move(1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-plum"
+            className="flex h-10 w-10 items-center justify-center border border-[#e6ddd6] bg-white text-plum"
           >
-            <Icon name="arrow" />
+            <Icon name="arrow" className="h-4 w-4" />
           </button>
-          <p className="text-[13px] text-muted">{current.label}</p>
         </div>
         <button
           ref={enlargeRef}
           type="button"
           onClick={() => setOpen(true)}
-          className="min-h-11 rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-plum"
+          className="min-h-10 border border-[#e6ddd6] bg-white px-3 text-[13px] font-semibold text-plum"
         >
           Enlarge
         </button>
       </div>
 
-      <div className="mt-3 grid grid-cols-6 gap-2" role="list" aria-label="Guide previews">
+      <div className="mt-3 grid grid-cols-7 gap-1.5 px-4 md:px-0" role="list" aria-label="Guide previews">
         {guideSamples.map((sample) => (
           <button
             key={sample.id}
             type="button"
             aria-pressed={sample.id === id}
             aria-label={sample.label}
-            onClick={() => showPreview(sample.id)}
-            className={`relative aspect-[3/4] overflow-hidden border bg-white ${
-              sample.id === id ? "border-plum" : "border-line"
+            onClick={() => setId(sample.id)}
+            className={`relative aspect-square overflow-hidden border bg-white ${
+              sample.id === id ? "border-plum" : "border-[#e6ddd6]"
             }`}
           >
             <Thumb id={sample.id} />
-            <span className="absolute inset-x-0 bottom-0 bg-white/95 px-0.5 py-0.5 text-center text-[9px] font-medium leading-tight text-plum sm:text-[10px]">
+            <span className="absolute inset-x-0 bottom-0 bg-white/95 px-0.5 py-0.5 text-center text-[9px] font-medium leading-tight text-plum">
               {sample.label}
             </span>
           </button>
         ))}
       </div>
-      <p className="mt-3 text-[13px] leading-relaxed text-muted">
-        Sample layouts, so you can see the kind of pages in the guide. The delivered PDF may look different.
+      <p className="mt-2 px-4 text-[12px] leading-relaxed text-muted md:px-0">
+        {current.label}. Sample layouts show the kind of pages in the guide. The delivered PDF may look different.
       </p>
 
       {open
@@ -170,23 +151,23 @@ export function OfferGallery() {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
-                className="relative z-10 flex max-h-[92dvh] w-full max-w-[760px] flex-col overflow-hidden bg-paper shadow-lift md:rounded-sm"
+                className="relative z-10 flex max-h-[92dvh] w-full max-w-[760px] flex-col overflow-hidden bg-white shadow-lift"
               >
                 <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
-                  <h2 id={titleId} className="font-serif text-[26px] text-ink">
+                  <h2 id={titleId} className="font-serif text-[24px] text-ink">
                     {current.label}
                   </h2>
                   <button
                     ref={closeRef}
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-petal text-plum"
+                    className="inline-flex h-11 w-11 items-center justify-center bg-petal text-plum"
                     aria-label="Close"
                   >
                     <Icon name="close" />
                   </button>
                 </div>
-                <div className={`relative min-h-0 overflow-auto bg-petal ${id === "cover" ? "aspect-square" : "max-h-[74dvh]"}`}>
+                <div className={`relative min-h-0 overflow-auto bg-[#f7f3ef] ${id === "cover" ? "aspect-square" : "max-h-[74dvh]"}`}>
                   {id === "cover" ? <Preview id={id} /> : <Preview id={id} />}
                 </div>
               </div>
