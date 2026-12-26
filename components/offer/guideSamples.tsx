@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 export const guideSamples = [
   { id: "cover", label: "Cover" },
   { id: "map", label: "Stage map" },
+  { id: "checklist", label: "Checklist" },
   { id: "tracker", label: "Tracker" },
-  { id: "script", label: "Script" },
+  { id: "script", label: "Cheat sheet" },
   { id: "questions", label: "Questions" },
   { id: "weeks", label: "Tracking" },
 ] as const;
@@ -21,12 +22,12 @@ function Sheet({
   children: ReactNode;
 }) {
   return (
-    <div className="bg-[#f3ebe3] p-3 sm:p-5">
-      <article className="border border-[#e4d5cc] bg-[#fffdfb] px-4 py-4 shadow-[0_16px_36px_rgba(47,24,48,0.10)] sm:px-6 sm:py-5">
+    <div className="bg-[#f6f1ec] p-3 sm:p-5">
+      <article className="border border-[#e6ddd6] bg-white px-4 py-4 shadow-[0_10px_28px_rgba(47,24,48,0.08)] sm:px-6 sm:py-5">
         <div className="flex items-start justify-between gap-3 border-b border-[#eadfd8] pb-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-coral">The Stage Guide</p>
-            <h3 className="mt-1 font-serif text-[26px] leading-tight text-ink sm:text-[30px]">{title}</h3>
+            <h3 className="mt-1 font-serif text-[24px] leading-tight text-ink sm:text-[28px]">{title}</h3>
           </div>
           <p className="shrink-0 pt-1 text-right text-[11px] uppercase tracking-[0.12em] text-muted">{kicker}</p>
         </div>
@@ -51,7 +52,7 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
 
   if (id === "map") {
     return (
-      <Sheet title="Your stage map" kicker="Page 1">
+      <Sheet title="Your stage map" kicker="E-book">
         <div className="grid gap-3 sm:grid-cols-2">
           <Line label="Date started" value="Example: 3 March" />
           <Line label="Usual cycle length" value="Example: about 28 days" />
@@ -63,7 +64,7 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
             ["April", "Came late"],
             ["May", "Skipped"],
           ].map(([month, note]) => (
-            <div key={month} className="border border-[#eadfd8] bg-[#fbf6f2] px-2 py-3">
+            <div key={month} className="border border-[#eadfd8] bg-[#fbf8f5] px-2 py-3">
               <p className="font-semibold text-ink">{month}</p>
               <p className="mt-1 text-muted">{note}</p>
             </div>
@@ -73,6 +74,42 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
           <Line label="Changes I have noticed" value="Example: waking at 3 a.m., shorter patience, warmer afternoons." />
           <Line label="What I want explained" value="Example: why the usual dates no longer hold." />
         </div>
+      </Sheet>
+    );
+  }
+
+  if (id === "checklist") {
+    const items = [
+      ["Sleep changed", "Waking earlier, or not getting back to sleep."],
+      ["Cycle timing changed", "Earlier, later, heavier, lighter, or skipped."],
+      ["Heat or flushing", "Afternoons, nights, or both."],
+      ["Mood feels different", "Shorter patience, worry, or a flat day."],
+      ["Focus is harder", "Losing the thread at home or at work."],
+      ["Aches showed up", "Joints, headaches, or a body that feels unlike before."],
+    ];
+    return (
+      <Sheet title="Symptom checklist" kicker="Checklist">
+        <p className="text-[15px] leading-relaxed text-ink">
+          Tick what you have noticed. This is a memory aid, not a score or a diagnosis.
+        </p>
+        <ul className="mt-3 space-y-2">
+          {items.map(([title, note], index) => (
+            <li key={title} className="flex gap-3 border border-[#eadfd8] px-3 py-2.5">
+              <span
+                aria-hidden="true"
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border ${
+                  index < 3 ? "border-plum bg-plum text-[11px] text-white" : "border-[#d9cdc6] bg-white"
+                }`}
+              >
+                {index < 3 ? "✓" : ""}
+              </span>
+              <span>
+                <span className="block text-[15px] font-semibold text-ink">{title}</span>
+                <span className="mt-0.5 block text-[13px] leading-snug text-muted">{note}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </Sheet>
     );
   }
@@ -87,26 +124,24 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
     ];
     const tone = ["border border-plum/30 bg-white", "bg-coral-soft", "bg-coral"];
     return (
-      <Sheet title="Symptom tracker" kicker="Page 2">
-        <div className="overflow-x-auto">
-          <div className="grid grid-cols-[minmax(0,1fr)_repeat(4,2.1rem)] items-center gap-y-1 text-[14px] sm:grid-cols-[minmax(0,1fr)_repeat(4,3rem)]">
-            <span className="pb-2 text-[12px] uppercase tracking-[0.08em] text-muted">Symptom</span>
-            {["W1", "W2", "W3", "W4"].map((week) => (
-              <span key={week} className="pb-2 text-center text-[12px] uppercase tracking-[0.08em] text-muted">
-                {week}
-              </span>
-            ))}
-            {rows.map((row) => (
-              <div key={row.label} className="contents">
-                <span className="border-t border-[#eadfd8] py-2.5 text-ink">{row.label}</span>
-                {row.marks.map((mark, index) => (
-                  <span key={index} className="flex items-center justify-center border-t border-[#eadfd8] py-2.5">
-                    <span className={`h-4 w-4 rounded-full ${tone[mark]}`} />
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
+      <Sheet title="Symptom tracker" kicker="Tracker">
+        <div className="grid grid-cols-[minmax(0,1fr)_repeat(4,2.1rem)] items-center gap-y-1 text-[14px] sm:grid-cols-[minmax(0,1fr)_repeat(4,3rem)]">
+          <span className="pb-2 text-[12px] uppercase tracking-[0.08em] text-muted">Symptom</span>
+          {["W1", "W2", "W3", "W4"].map((week) => (
+            <span key={week} className="pb-2 text-center text-[12px] uppercase tracking-[0.08em] text-muted">
+              {week}
+            </span>
+          ))}
+          {rows.map((row) => (
+            <div key={row.label} className="contents">
+              <span className="border-t border-[#eadfd8] py-2.5 text-ink">{row.label}</span>
+              {row.marks.map((mark, index) => (
+                <span key={index} className="flex items-center justify-center border-t border-[#eadfd8] py-2.5">
+                  <span className={`h-4 w-4 rounded-full ${tone[mark]}`} />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
         <p className="mt-3 text-[13px] leading-snug text-muted">
           Empty means nothing stood out. A pale mark means mild. A deeper mark means it was hard to ignore.
@@ -118,7 +153,7 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
 
   if (id === "script") {
     return (
-      <Sheet title="Appointment script" kicker="Page 3">
+      <Sheet title="Appointment cheat sheet" kicker="Cheat sheet">
         <p className="text-[15px] leading-relaxed text-ink">
           A short note you can read from, so the appointment starts with what changed.
         </p>
@@ -139,7 +174,7 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
       ["How should surgery or an IUD change the way we read my cycle?", "Example: what still applies in my case."],
     ];
     return (
-      <Sheet title="Questions worth asking" kicker="Page 4">
+      <Sheet title="Questions worth asking" kicker="Questions">
         <ol className="space-y-3">
           {questions.map(([question, note], index) => (
             <li key={question} className="border border-[#eadfd8] px-3 py-3">
@@ -156,7 +191,7 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
   }
 
   return (
-    <Sheet title="Next-weeks tracking" kicker="Page 5">
+    <Sheet title="Next-weeks tracking" kicker="Tracking">
       <div className="space-y-2">
         {[
           ["Monday", "Sleep broken", "Mild heat", "Woke at 3 a.m."],
@@ -179,7 +214,7 @@ export function GuideSample({ id }: { id: GuideSampleId; fill?: boolean }) {
 
 export function GuideThumb({ id }: { id: Exclude<GuideSampleId, "cover"> }) {
   return (
-    <span className="relative block h-full w-full overflow-hidden bg-[#f3ebe3]" aria-hidden="true">
+    <span className="relative block h-full w-full overflow-hidden bg-[#f6f1ec]" aria-hidden="true">
       <span className="pointer-events-none absolute left-0 top-0 block w-[520%] origin-top-left scale-[0.192]">
         <GuideSample id={id} />
       </span>
