@@ -81,7 +81,7 @@ export function OfferGallery() {
 
   return (
     <div>
-      <div className={`relative overflow-hidden bg-[#f7f3ef] ${id === "cover" ? "aspect-square" : "max-h-[78vh] overflow-y-auto"}`}>
+      <div className={`relative overflow-hidden rounded-[28px] bg-petal shadow-card ${id === "cover" ? "aspect-square" : "max-h-[78vh] overflow-y-auto"}`}>
         {id === "cover" ? <Preview id={id} /> : <Preview id={id} />}
       </div>
       <div className="mt-3 flex items-center justify-between gap-3 px-4 md:px-0">
@@ -90,7 +90,7 @@ export function OfferGallery() {
             type="button"
             aria-label="Previous preview"
             onClick={() => move(-1)}
-            className="flex h-10 w-10 items-center justify-center border border-[#e6ddd6] bg-white text-plum"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-plum"
           >
             <Icon name="back" className="h-4 w-4" />
           </button>
@@ -98,7 +98,7 @@ export function OfferGallery() {
             type="button"
             aria-label="Next preview"
             onClick={() => move(1)}
-            className="flex h-10 w-10 items-center justify-center border border-[#e6ddd6] bg-white text-plum"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-plum"
           >
             <Icon name="arrow" className="h-4 w-4" />
           </button>
@@ -107,7 +107,7 @@ export function OfferGallery() {
           ref={enlargeRef}
           type="button"
           onClick={() => setOpen(true)}
-          className="min-h-10 border border-[#e6ddd6] bg-white px-3 text-[13px] font-semibold text-plum"
+          className="min-h-10 rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-plum"
         >
           Enlarge
         </button>
@@ -121,8 +121,8 @@ export function OfferGallery() {
             aria-pressed={sample.id === id}
             aria-label={sample.label}
             onClick={() => setId(sample.id)}
-            className={`relative aspect-square overflow-hidden border bg-white ${
-              sample.id === id ? "border-plum" : "border-[#e6ddd6]"
+            className={`relative aspect-square overflow-hidden rounded-xl border bg-white ${
+              sample.id === id ? "border-plum ring-2 ring-coral-soft" : "border-line"
             }`}
           >
             <Thumb id={sample.id} />

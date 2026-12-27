@@ -4,11 +4,13 @@ import { OfferBuyButton, OfferCheckoutProvider } from "@/components/offer/OfferC
 import { OfferGallery } from "@/components/offer/OfferGallery";
 import { OfferStickyBuy } from "@/components/offer/OfferStickyBuy";
 import { GuideSample } from "@/components/offer/guideSamples";
+import { ExitIntentPopup } from "@/components/result/ExitIntentPopup";
 import { Accordion } from "@/components/ui/Accordion";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { Reveal } from "@/components/ui/Reveal";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { SALE_PRICE } from "@/lib/pricing";
-import { PRODUCT_IMAGE, PRODUCT_IMAGE_ALT, PRODUCT_NAME } from "@/lib/product";
+import { LIST_PRICE, SALE_PRICE, SAVE_AMOUNT } from "@/lib/pricing";
+import { PRODUCT_NAME } from "@/lib/product";
 import type { PatternId } from "@/lib/quiz/patterns";
 
 const bundle = [
@@ -21,53 +23,39 @@ const bundle = [
   "Next-weeks tracking sheets",
 ];
 
-const highlights: { icon: IconName; title: string; body: string }[] = [
-  { icon: "page", title: "Track", body: "Write down symptoms and dates while they are still clear." },
-  { icon: "check", title: "Organize", body: "Keep the checklist, map, and notes in one PDF." },
-  { icon: "calendar", title: "Prepare", body: "Take a cheat sheet and questions to the appointment." },
-  { icon: "shield", title: "Guarantee", body: "A 30-day money-back guarantee, as described at checkout." },
+const benefits = [
+  "Keep the dates, symptoms, and questions in one PDF.",
+  "Walk into the visit with a short script, not a fading memory.",
+  "Print the pages you want to write on, or fill them on a screen.",
 ];
 
-const uses = [
-  {
-    title: "At home, the week something changes",
-    body: "Open the checklist and mark what you noticed, instead of hoping you will remember it later.",
-    image: "/images/scene-calendar.webp",
-    alt: "Illustrated scene of a woman writing notes at a table. She is not a customer.",
-    sample: null,
-  },
-  {
-    title: "When the details start to blur",
-    body: "Use the tracker to see whether sleep, heat, mood, focus, or aches keep showing up.",
-    image: null,
-    alt: "",
-    sample: "tracker" as const,
-  },
-  {
-    title: "The night before the appointment",
-    body: "Fill in the cheat sheet: what changed, what bothers you most, and the questions you want answered.",
-    image: "/images/scene-waiting-room.webp",
-    alt: "Illustrated scene of a woman with a notebook. She is not a customer.",
-    sample: "script" as const,
-  },
-  {
-    title: "In the conversation itself",
-    body: "Bring the pages with you and read from your notes if the details leave your head in the room.",
-    image: "/images/scene-meeting.webp",
-    alt: "Illustrated scene of a woman speaking with two other people. She is not a customer or a clinician endorsement.",
-    sample: null,
-  },
+const trust: { icon: IconName; title: string }[] = [
+  { icon: "download", title: "Digital PDF" },
+  { icon: "print", title: "Printable pages" },
+  { icon: "shield", title: "30-day guarantee" },
+  { icon: "check", title: "One-time payment" },
+  { icon: "page", title: "Phone or computer" },
+  { icon: "lock", title: "Educational only" },
+];
+
+const inside = [
+  { id: "checklist" as const, title: "Symptom checklist", body: "Mark sleep, cycle, heat, mood, focus, and aches while the detail is still clear." },
+  { id: "map" as const, title: "Cycle and stage map", body: "Keep the dates and the changes you want explained in one place." },
+  { id: "tracker" as const, title: "Symptom tracker", body: "See whether the same changes keep showing up across the weeks." },
+  { id: "script" as const, title: "Appointment cheat sheet", body: "A short note for what changed, what concerns you, and what you want to ask." },
+  { id: "questions" as const, title: "Questions worth asking", body: "Prepare the questions, including after a result described as normal." },
+  { id: "weeks" as const, title: "Next-weeks tracking", body: "A simple record of what happens once you start writing it down." },
 ];
 
 const details = [
   {
     title: "What you receive",
     content:
-      "One digital PDF after checkout. It includes the e-book, checklist, stage map, tracker, appointment cheat sheet, question list, and tracking sheets. Nothing is shipped, and these are parts of one guide, not separate purchases.",
+      "One digital PDF after checkout. It includes the e-book, checklist, stage map, tracker, appointment cheat sheet, question list, and tracking sheets. Nothing is shipped.",
   },
   {
     title: "How to use it",
-    content: "Read it on a phone, tablet, or computer, or print the pages you want to write on by hand.",
+    content: "Read it on a phone, tablet, or computer, or print the pages you want to fill in by hand.",
   },
   {
     title: "The 30-day guarantee",
@@ -90,7 +78,7 @@ const faqs = [
   { title: "What if I have had a hysterectomy or other surgery?", content: "The usual cycle timeline may not fit. The guide still gives you a place to record what changed and what you want explained." },
   { title: "What if I use a hormonal IUD?", content: "A hormonal IUD can change bleeding. The guide does not interpret that for you. It helps you write down what you notice and what you want to ask." },
   { title: "What if my blood tests were described as normal?", content: "A normal result does not have to end the conversation. The guide helps you organize the symptoms and questions you still want to discuss. It does not interpret laboratory results." },
-  { title: "Is this a recurring payment?", content: "No. The Stage Guide is a one-time purchase of $27. There is no subscription, and the included pages are not sold separately." },
+  { title: "Is this a recurring payment?", content: `No. The Stage Guide is a one-time purchase of $${SALE_PRICE}. There is no subscription.` },
   { title: "What if I'm not satisfied with my purchase?", content: "A 30-day money-back guarantee applies, as described at checkout." },
 ];
 
@@ -103,45 +91,36 @@ const nav = [
   { href: "#faq", label: "FAQs" },
 ];
 
+function PriceLine() {
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span className="font-serif text-[40px] leading-none text-ink">${SALE_PRICE}</span>
+      <span className="text-lg text-muted line-through">${LIST_PRICE}</span>
+      <span className="rounded-full bg-petal px-3 py-1 text-sm font-semibold text-coral">Save ${SAVE_AMOUNT}</span>
+    </p>
+  );
+}
+
 function BundleCard() {
   return (
-    <div className="border border-plum bg-white">
-      <div className="flex items-start justify-between gap-3 border-b border-[#eadfd8] px-4 py-3">
+    <div className="overflow-hidden rounded-[22px] border-2 border-plum bg-white shadow-soft">
+      <div className="flex items-center justify-between gap-3 bg-plum px-4 py-3 text-white">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-plum">One bundle</p>
-          <p className="mt-1 font-serif text-[22px] leading-tight text-ink">Everything included</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-coral-soft">One bundle</p>
+          <p className="font-serif text-[22px] leading-tight">Everything included</p>
         </div>
-        <p className="font-serif text-[28px] leading-none text-ink">${SALE_PRICE}</p>
+        <p className="font-serif text-[28px] leading-none">${SALE_PRICE}</p>
       </div>
-      <ul className="grid gap-x-4 px-4 py-2 sm:grid-cols-2">
+      <ul className="grid gap-x-4 px-4 py-3 sm:grid-cols-2">
         {bundle.map((item) => (
           <li key={item} className="flex items-center gap-2 py-1.5 text-[14px] font-medium text-ink">
-            <Icon name="check" className="h-4 w-4 text-plum" />
+            <Icon name="check" className="h-4 w-4 text-coral" />
             {item}
           </li>
         ))}
       </ul>
-      <p className="border-t border-[#eadfd8] px-4 py-3 text-[13px] leading-relaxed text-muted">
+      <p className="border-t border-line px-4 py-3 text-[13px] leading-relaxed text-muted">
         One payment. One PDF. These pieces are included together, not sold as separate books.
-      </p>
-    </div>
-  );
-}
-
-function PurchaseOffer() {
-  return (
-    <div>
-      <BundleCard />
-      <OfferBuyButton appearance="store" id="guide-buy" markBuy className="mt-4 w-full">
-        Get my Stage Guide — ${SALE_PRICE}
-      </OfferBuyButton>
-      <ul className="mt-3 grid grid-cols-3 gap-2 text-center text-[12px] font-medium text-ink">
-        <li className="border border-[#eadfd8] px-1 py-2">Digital PDF</li>
-        <li className="border border-[#eadfd8] px-1 py-2">One-time payment</li>
-        <li className="border border-[#eadfd8] px-1 py-2">30-day guarantee</li>
-      </ul>
-      <p className="mt-3 text-[13px] leading-relaxed text-muted">
-        Delivered as a digital PDF after checkout. Educational only. It does not diagnose or treat any condition.
       </p>
     </div>
   );
@@ -158,28 +137,29 @@ export function StageGuidePage({
 }) {
   return (
     <OfferCheckoutProvider pattern={pattern} score={score} coupon={coupon}>
-      <div className="bg-white pb-24 text-ink md:pb-0">
+      <div className="overflow-x-clip bg-paper pb-28 text-ink md:pb-0">
         <a href="#guide-main" className="skip-link">
           Skip to the guide
         </a>
-        <p className="bg-plum px-4 py-2 text-center text-[12px] font-medium tracking-[0.02em] text-white sm:text-[13px]">
-          One PDF. Checklist, tracker, and appointment cheat sheet included. ${SALE_PRICE}, one-time.
+        <p className="bg-plum px-4 py-2 text-center text-[13px] font-medium leading-5 text-white md:text-sm">
+          30-day money-back guarantee
+          <span className="hidden text-coral-soft sm:inline"> · ${SALE_PRICE} one-time · checklist, tracker, and cheat sheet included</span>
         </p>
-        <header className="sticky top-0 z-30 border-b border-[#eadfd8] bg-white">
-          <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-2.5 md:px-6">
+        <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-3 px-4 py-2.5 md:px-6">
             <Wordmark />
-            <nav className="hidden items-center gap-6 text-[14px] text-ink md:flex" aria-label="Product">
+            <nav className="hidden items-center gap-6 text-[15px] text-ink md:flex" aria-label="Product">
               {nav.map((item) => (
                 <a key={item.href} href={item.href}>
                   {item.label}
                 </a>
               ))}
             </nav>
-            <OfferBuyButton appearance="store" className="min-h-10 whitespace-nowrap px-3 text-[13px] md:px-4">
+            <OfferBuyButton size="sm" arrow={false} className="whitespace-nowrap px-4">
               Get the guide
             </OfferBuyButton>
           </div>
-          <nav className="flex gap-4 overflow-x-auto border-t border-[#eadfd8] px-4 py-2 text-[13px] text-ink md:hidden" aria-label="Product sections">
+          <nav className="flex gap-4 overflow-x-auto border-t border-line px-4 py-2 text-[13px] text-ink md:hidden" aria-label="Product sections">
             {nav.map((item) => (
               <a key={item.href} href={item.href} className="shrink-0">
                 {item.label}
@@ -189,100 +169,150 @@ export function StageGuidePage({
         </header>
 
         <main id="guide-main">
-          <section className="mx-auto grid max-w-[1180px] gap-6 py-0 md:grid-cols-2 md:items-start md:gap-12 md:px-6 md:py-10">
-            <OfferGallery />
-            <div className="px-4 md:px-0">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-coral">Digital guide bundle</p>
-              <h1 className="mt-2 font-serif text-[34px] leading-[1.05] text-ink md:text-[44px]">{PRODUCT_NAME}</h1>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted">
-                Your symptoms deserve more than a few notes on your phone. This guide helps you organize the changes you have noticed, track them, and prepare for your next healthcare appointment.
+          <section className="bg-gradient-to-b from-petal to-paper">
+            <div className="mx-auto max-w-[1160px] px-4 pb-2 pt-6 md:px-6 md:pt-10">
+              <p className="eyebrow rise-in">The Stage Guide · digital workbook</p>
+              <h1 className="display rise-in mt-2 max-w-3xl text-[32px] md:text-[48px]">
+                Walk into the appointment with the details{" "}
+                <span className="mark-sweep">already written down</span>.
+              </h1>
+              <p className="rise-in mt-3 max-w-2xl text-[16px] leading-relaxed text-muted md:text-[17px]" style={{ animationDelay: "80ms" }}>
+                The changes are easy to notice and hard to recall on the day. This guide keeps the dates, the symptoms, and the questions in one place.
               </p>
-              <p className="mt-4 flex items-baseline gap-3">
-                <span className="font-serif text-[36px] leading-none text-ink">${SALE_PRICE}</span>
-                <span className="text-[14px] text-muted">One-time purchase. No subscription.</span>
-              </p>
-              <div className="mt-5">
-                <PurchaseOffer />
+              <div className="rise-in mt-4 md:hidden" style={{ animationDelay: "140ms" }}>
+                <PriceLine />
+                <OfferBuyButton id="guide-buy-mobile" markBuy className="mt-3 w-full text-[17px]">Get my Stage Guide — ${SALE_PRICE}</OfferBuyButton>
               </div>
-              <div className="mt-6">
-                <Accordion items={details} compact />
+            </div>
+
+            <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-6 md:grid-cols-2 md:items-start md:gap-12 md:px-6 md:py-8">
+              <OfferGallery />
+              <div>
+                <h2 className="font-serif text-[28px] leading-tight text-ink md:text-[34px]">{PRODUCT_NAME}</h2>
+                <ul className="mt-4 space-y-2.5">
+                  {benefits.map((benefit) => (
+                    <li key={benefit} className="flex gap-3 text-[16px] text-ink">
+                      <Icon name="check" className="mt-1 h-4 w-4 text-coral" />
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 hidden md:block">
+                  <PriceLine />
+                  <p className="mt-1 text-[14px] text-muted">One-time purchase. No subscription.</p>
+                </div>
+                <OfferBuyButton id="guide-buy" markBuy className="mt-4 hidden w-full text-[17px] md:inline-flex">
+                  Get my Stage Guide — ${SALE_PRICE}
+                </OfferBuyButton>
+                <div className="mt-4">
+                  <BundleCard />
+                </div>
+                <p className="mt-3 text-center text-[13px] text-muted">Digital PDF after checkout. Nothing is shipped.</p>
+                <div className="mt-5">
+                  <Accordion items={details} compact />
+                </div>
               </div>
             </div>
           </section>
 
-          <section className="border-y border-[#eadfd8] bg-[#faf7f4]">
-            <ul className="mx-auto grid max-w-[1180px] grid-cols-2 gap-px bg-[#eadfd8] md:grid-cols-4">
-              {highlights.map((item) => (
-                <li key={item.title} className="bg-[#faf7f4] px-4 py-5 md:px-5">
-                  <Icon name={item.icon} className="h-5 w-5 text-plum" />
-                  <p className="mt-2 text-[15px] font-semibold text-ink">{item.title}</p>
-                  <p className="mt-1 text-[13px] leading-snug text-muted">{item.body}</p>
+          <section className="border-y border-line bg-white">
+            <ul className="mx-auto grid max-w-[1160px] grid-cols-2 gap-3 px-4 py-6 sm:grid-cols-3 md:grid-cols-6 md:px-6">
+              {trust.map((item) => (
+                <li key={item.title} className="flex flex-col items-center gap-2 rounded-2xl bg-petal/70 px-2 py-3 text-center">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-plum shadow-soft">
+                    <Icon name={item.icon} className="h-5 w-5" />
+                  </span>
+                  <span className="text-[13px] font-semibold leading-tight text-ink">{item.title}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="mx-auto grid max-w-[1180px] gap-8 px-4 py-14 md:grid-cols-2 md:items-center md:px-6 md:py-16">
-            <div>
-              <h2 className="font-serif text-[30px] leading-tight text-ink md:text-[40px]">When everything feels different, it is hard to keep track of it all.</h2>
-              <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-muted">
-                <p>One week, your sleep changes. Then your mood feels different. You start forgetting things, or your cycle no longer follows the usual dates.</p>
-                <p>When the appointment comes, it is easy to forget half of what you meant to say. The Stage Guide gives those details a place to live, so you are not relying on memory alone.</p>
-              </div>
+          <section className="mx-auto max-w-[1160px] px-4 py-14 md:px-6 md:py-20">
+            <Reveal>
+              <h2 className="h-section max-w-3xl">
+                When the visit is short, <span className="mark-sweep">memory is a poor notebook</span>.
+              </h2>
+              <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">
+                Sleep changes. Then the cycle. Then a word that will not come. By the time the appointment arrives, half of it has slipped. The guide gives those details a page, so the conversation can start with what actually happened.
+              </p>
+            </Reveal>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <Reveal>
+                <figure className="overflow-hidden rounded-[28px] border border-line bg-white shadow-soft">
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src="/images/scene-waiting-room.webp"
+                      alt="Illustrated scene of a woman waiting with a notebook. She is not a customer."
+                      fill
+                      sizes="(max-width: 768px) 100vw, 560px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="p-5">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Without the page</p>
+                    <p className="mt-1 font-serif text-2xl text-ink">Trying to hold it all in your head</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">The dates, the rough nights, and the question you meant to ask.</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+              <Reveal delay={80}>
+                <figure className="overflow-hidden rounded-[28px] border border-plum/20 bg-white shadow-card">
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src="/images/scene-with-notes.webp"
+                      alt="Illustrated scene of a woman holding a worksheet. She is not a customer, and this is not a health result."
+                      fill
+                      sizes="(max-width: 768px) 100vw, 560px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="p-5">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">With the guide</p>
+                    <p className="mt-1 font-serif text-2xl text-ink">Bringing the notes with you</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">A checklist, a tracker, and a short script you can read from.</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
             </div>
-            <ol className="border border-[#eadfd8]">
-              {[
-                ["Changes you notice", "Sleep, mood, focus, heat, or a cycle that has shifted."],
-                ["What the checklist captures", "A mark on the page, while the detail is still clear."],
-                ["What the cheat sheet prepares", "The concern and the questions you want to raise."],
-                ["What you bring", "Your notes, ready for the appointment."],
-              ].map(([title, body], index) => (
-                <li key={title} className="flex gap-4 border-b border-[#eadfd8] px-4 py-4 last:border-b-0">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-plum text-[13px] font-semibold text-white">{index + 1}</span>
-                  <span>
-                    <span className="block font-semibold text-ink">{title}</span>
-                    <span className="mt-1 block text-[14px] leading-snug text-muted">{body}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <p className="mt-3 text-[13px] text-muted">Illustrated scenes, not customers, and not a before-and-after health result.</p>
           </section>
 
-          <section id="inside" className="scroll-mt-32 bg-[#faf7f4] py-14 md:py-16">
-            <div className="mx-auto max-w-[1180px] px-4 md:px-6">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-coral">Included in the ${SALE_PRICE} bundle</p>
-              <h2 className="mt-2 font-serif text-[30px] leading-tight text-ink md:text-[40px]">What you get inside the PDF.</h2>
-              <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted">
-                These sample layouts show the pages the guide is built around. The delivered PDF may look different. You receive one file, with these parts together.
-              </p>
+          <section id="inside" className="scroll-mt-32 bg-petal/60 py-14 md:py-20">
+            <div className="mx-auto max-w-[1160px] px-4 md:px-6">
+              <Reveal>
+                <p className="eyebrow">Included in the ${SALE_PRICE} bundle</p>
+                <h2 className="h-section mt-2 max-w-2xl">What you actually get inside the PDF.</h2>
+                <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted">
+                  Sample layouts show the pages the guide is built around. The delivered PDF may look different. You receive one file, with these parts together.
+                </p>
+              </Reveal>
               <div className="mt-8 grid gap-5 md:grid-cols-2">
-                {[
-                  { id: "checklist" as const, title: "Symptom checklist", body: "Mark sleep, cycle, heat, mood, focus, and aches so the list is there when you need it." },
-                  { id: "map" as const, title: "Cycle and stage map", body: "Keep relevant dates, cycle history, and the changes you want explained in one place." },
-                  { id: "tracker" as const, title: "Symptom tracker", body: "Follow sleep, heat, mood, focus, and aches across the weeks." },
-                  { id: "script" as const, title: "Appointment cheat sheet", body: "Write a short explanation of what changed, what concerns you, and what you want to ask." },
-                  { id: "questions" as const, title: "Questions worth asking", body: "Prepare questions about symptoms, earlier tests, and what further evaluation may be appropriate." },
-                  { id: "weeks" as const, title: "Next-weeks tracking sheets", body: "Keep a simple record of what happens after you start paying attention." },
-                ].map((item) => (
-                  <article key={item.id} className="min-w-0 overflow-hidden border border-[#eadfd8] bg-white">
-                    <GuideSample id={item.id} />
-                    <div className="border-t border-[#eadfd8] px-4 py-4">
-                      <h3 className="font-serif text-[24px] text-ink">{item.title}</h3>
-                      <p className="mt-1 text-[15px] leading-relaxed text-muted">{item.body}</p>
-                    </div>
-                  </article>
+                {inside.map((item, index) => (
+                  <Reveal key={item.id} delay={index * 40}>
+                    <article className="h-full overflow-hidden rounded-[24px] border border-line bg-white shadow-soft">
+                      <GuideSample id={item.id} />
+                      <div className="border-t border-line px-5 py-4">
+                        <h3 className="font-serif text-[24px] text-ink">{item.title}</h3>
+                        <p className="mt-1 text-[15px] leading-relaxed text-muted">{item.body}</p>
+                      </div>
+                    </article>
+                  </Reveal>
                 ))}
+              </div>
+              <div className="mt-8 text-center">
+                <OfferBuyButton className="w-full md:w-auto">Get the guide for ${SALE_PRICE}</OfferBuyButton>
               </div>
             </div>
           </section>
 
           {reviews.length > 0 ? (
-            <section id="stories" className="mx-auto max-w-[1180px] scroll-mt-32 px-4 py-14 md:px-6">
-              <h2 className="font-serif text-[30px] text-ink md:text-[40px]">Customer stories</h2>
+            <section id="stories" className="mx-auto max-w-[1160px] scroll-mt-32 px-4 py-14 md:px-6">
+              <h2 className="h-section">Customer stories</h2>
               <ul className="mt-6 grid gap-4 md:grid-cols-3">
                 {reviews.map((review) => (
-                  <li key={review.name} className="border border-[#eadfd8] p-5">
-                    <p className="text-[16px] leading-relaxed">{review.quote}</p>
+                  <li key={review.name} className="rounded-[22px] border border-line bg-white p-5">
+                    <p>{review.quote}</p>
                     <p className="mt-3 text-sm font-semibold text-plum">{review.name}</p>
                   </li>
                 ))}
@@ -290,103 +320,96 @@ export function StageGuidePage({
             </section>
           ) : null}
 
-          <section id="uses" className="mx-auto max-w-[1180px] scroll-mt-32 px-4 py-14 md:px-6 md:py-16">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-coral">How the guide is used</p>
-            <h2 className="mt-2 max-w-2xl font-serif text-[30px] leading-tight text-ink md:text-[40px]">From the first note to the appointment.</h2>
-            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted">
-              The guide is a set of pages you fill in. These scenes are illustrations of the moments, not photographs of customers.
-            </p>
-            <ol className="mt-8 grid gap-5 md:grid-cols-2">
-              {uses.map((item, index) => (
-                <li key={item.title} className="overflow-hidden border border-[#eadfd8] bg-white">
-                  {item.image ? (
-                    <div className="relative aspect-[16/10]">
-                      <Image src={item.image} alt={item.alt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
-                    </div>
-                  ) : null}
-                  {item.sample ? <GuideSample id={item.sample} /> : null}
-                  <div className="px-4 py-4">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">Use {index + 1}</p>
-                    <h3 className="mt-1 font-serif text-[24px] text-ink">{item.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.body}</p>
-                  </div>
+          <section id="uses" className="mx-auto max-w-[1160px] scroll-mt-32 px-4 py-14 md:px-6 md:py-20">
+            <Reveal>
+              <p className="eyebrow">How the guide is used</p>
+              <h2 className="h-section mt-2 max-w-2xl">Three steps, from the first note to the visit.</h2>
+            </Reveal>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+              {[
+                ["Write it down", "Mark what changed on the checklist and the stage map."],
+                ["Keep track", "Use the tracker and the next-weeks sheets so the pattern is on paper."],
+                ["Take it with you", "Bring the cheat sheet and the questions to the appointment."],
+              ].map(([title, body], index) => (
+                <li key={title}>
+                  <Reveal delay={index * 70} className="h-full rounded-[24px] bg-white p-5 shadow-soft">
+                    <p className="font-serif text-4xl text-coral">{index + 1}</p>
+                    <h3 className="mt-2 font-serif text-2xl text-ink">{title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
+                  </Reveal>
                 </li>
               ))}
             </ol>
           </section>
 
-          <section className="bg-[#faf7f4] py-14 md:py-16">
-            <div className="mx-auto max-w-[1180px] px-4 md:px-6">
-              <h2 className="font-serif text-[30px] leading-tight text-ink md:text-[40px]">Stop trying to remember everything. Start keeping track.</h2>
+          <section className="bg-white py-14 md:py-16">
+            <div className="mx-auto max-w-[1160px] px-4 md:px-6">
+              <Reveal>
+                <h2 className="h-section max-w-2xl">Stop trying to remember everything.</h2>
+              </Reveal>
               <div className="mt-8 grid gap-4 md:grid-cols-2">
-                <div className="border border-[#eadfd8] bg-white p-5">
-                  <h3 className="font-serif text-[24px]">Without the guide</h3>
-                  <ul className="mt-4 space-y-3 text-[15px] text-muted">
-                    <li>Trying to remember when symptoms started.</li>
-                    <li>Forgetting details during the appointment.</li>
-                    <li>Notes scattered across a phone, a calendar, and memory.</li>
-                    <li>Finding it hard to explain what has changed.</li>
+                <div className="rounded-[24px] border border-line p-6">
+                  <h3 className="font-serif text-2xl">Without the guide</h3>
+                  <ul className="mt-4 space-y-3 text-[16px] text-muted">
+                    <li>Trying to remember when the symptoms started.</li>
+                    <li>Forgetting the detail once the appointment begins.</li>
+                    <li>Notes split across a phone, a calendar, and memory.</li>
                   </ul>
                 </div>
-                <div className="bg-plum p-5 text-white">
-                  <h3 className="font-serif text-[24px]">With the ${SALE_PRICE} bundle</h3>
-                  <ul className="mt-4 space-y-3 text-[15px] text-white/90">
+                <div className="rounded-[24px] bg-plum p-6 text-white">
+                  <h3 className="font-serif text-2xl">With the ${SALE_PRICE} bundle</h3>
+                  <ul className="mt-4 space-y-3 text-[16px] text-white/90">
                     <li className="flex gap-2"><Icon name="check" className="mt-1 h-4 w-4 text-coral-soft" />A checklist for what you have noticed.</li>
-                    <li className="flex gap-2"><Icon name="check" className="mt-1 h-4 w-4 text-coral-soft" />A tracker and dates kept in one PDF.</li>
-                    <li className="flex gap-2"><Icon name="check" className="mt-1 h-4 w-4 text-coral-soft" />A cheat sheet and questions prepared in advance.</li>
-                    <li className="flex gap-2"><Icon name="check" className="mt-1 h-4 w-4 text-coral-soft" />Notes you can bring to the appointment.</li>
+                    <li className="flex gap-2"><Icon name="check" className="mt-1 h-4 w-4 text-coral-soft" />Dates and symptoms kept in one PDF.</li>
+                    <li className="flex gap-2"><Icon name="check" className="mt-1 h-4 w-4 text-coral-soft" />A cheat sheet ready for the appointment.</li>
                   </ul>
                 </div>
               </div>
             </div>
           </section>
 
-          <section className="bg-plum px-4 py-14 text-white md:py-16">
-            <div className="mx-auto max-w-[720px] text-center">
-              <div className="mx-auto flex h-20 w-20 flex-col items-center justify-center border border-white/40">
-                <span className="font-serif text-[28px] leading-none">30</span>
-                <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em]">Days</span>
-              </div>
-              <h2 className="mt-4 font-serif text-[30px] leading-tight md:text-[40px]">Try The Stage Guide with confidence.</h2>
-              <p className="mt-3 font-serif text-[22px]">30-day money-back guarantee.</p>
-              <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-white/85">
-                Use the guide and see whether it helps you organize your symptoms, document changes, and prepare for your healthcare appointments. A 30-day money-back guarantee applies, as described at checkout.
-              </p>
-              <p className="mt-4 text-[15px]">
-                <Link href="/terms" className="underline underline-offset-4">
-                  Read the refund terms
-                </Link>
-              </p>
+          <section className="bg-plum px-4 py-14 text-center text-white md:py-16">
+            <div className="mx-auto flex h-20 w-20 flex-col items-center justify-center rounded-full border border-white/40">
+              <span className="font-serif text-[28px] leading-none">30</span>
+              <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em]">Days</span>
             </div>
+            <h2 className="mx-auto mt-4 max-w-xl font-serif text-[32px] leading-tight md:text-[42px]">Try it with confidence.</h2>
+            <p className="mt-3 font-serif text-[22px]">30-day money-back guarantee.</p>
+            <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-white/85">
+              Use the guide and see whether it helps you organize what you have noticed. A 30-day money-back guarantee applies, as described at checkout.
+            </p>
+            <p className="mt-4">
+              <Link href="/terms" className="underline underline-offset-4">
+                Read the refund terms
+              </Link>
+            </p>
           </section>
 
-          <section id="faq" className="mx-auto max-w-[760px] scroll-mt-32 px-4 py-14 md:py-16">
-            <h2 className="font-serif text-[30px] text-ink md:text-[40px]">Questions before you get started?</h2>
+          <section id="faq" className="mx-auto max-w-[760px] scroll-mt-32 px-4 py-14 md:py-20">
+            <h2 className="h-section">Questions before you get started?</h2>
             <div className="mt-6">
               <Accordion items={faqs} />
             </div>
           </section>
 
-          <section className="border-t border-[#eadfd8] bg-[#faf7f4] py-14">
-            <div className="mx-auto grid max-w-[980px] items-center gap-8 px-4 md:grid-cols-[0.85fr_1fr] md:px-6">
-              <div className="relative aspect-square overflow-hidden bg-[#f7f3ef]">
-                <Image src={PRODUCT_IMAGE} alt={PRODUCT_IMAGE_ALT} fill sizes="360px" className="object-cover" />
-              </div>
-              <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-coral">The complete bundle</p>
-                <h2 className="mt-2 font-serif text-[30px] leading-tight text-ink md:text-[36px]">E-book, checklist, tracker, and appointment cheat sheet. One price.</h2>
-                <p className="mt-4 font-serif text-[36px] leading-none">${SALE_PRICE}</p>
-                <p className="mt-2 text-[15px] text-muted">One-time payment. No subscription. 30-day money-back guarantee.</p>
-                <OfferBuyButton appearance="store" className="mt-5 w-full md:w-auto">
-                  Get my Stage Guide for ${SALE_PRICE}
-                </OfferBuyButton>
-              </div>
+          <section
+            className="overflow-hidden px-4 py-14 text-center md:py-16"
+            style={{ background: "linear-gradient(to right, #E8AEA6, #E5A89F 45%, #D29084 80%, #C8857A)" }}
+          >
+            <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-plum-deep">The complete bundle</p>
+            <h2 className="display mx-auto mt-2 max-w-2xl text-[32px] text-plum-deep md:text-[44px]">
+              E-book, checklist, tracker, and cheat sheet. <span className="mark-sweep">One price</span>.
+            </h2>
+            <div className="mt-5 flex justify-center">
+              <PriceLine />
             </div>
+            <p className="mt-2 text-[15px] font-medium text-plum-deep">One-time payment. No subscription. 30-day guarantee.</p>
+            <OfferBuyButton className="mt-6 w-full max-w-md text-[17px]">Get my Stage Guide for ${SALE_PRICE}</OfferBuyButton>
           </section>
         </main>
 
         <footer className="bg-plum-deep px-4 py-12 text-white md:px-6">
-          <div className="mx-auto flex max-w-[1180px] flex-col gap-8 md:flex-row md:justify-between">
+          <div className="mx-auto flex max-w-[1160px] flex-col gap-8 md:flex-row md:justify-between">
             <div>
               <Wordmark light />
               <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/75">
@@ -400,12 +423,13 @@ export function StageGuidePage({
               <Link href="/disclaimer">Medical disclaimer</Link>
             </nav>
           </div>
-          <div className="mx-auto mt-8 max-w-[1180px] space-y-2 border-t border-white/15 pt-6 text-[13px] leading-relaxed text-white/70">
+          <div className="mx-auto mt-8 max-w-[1160px] space-y-2 border-t border-white/15 pt-6 text-[13px] leading-relaxed text-white/70">
             <p>MenoWise is educational. It does not diagnose or treat any condition, and it does not replace a conversation with a clinician.</p>
             <p>The women pictured are fictional characters created with AI. They are not customers.</p>
           </div>
         </footer>
         <OfferStickyBuy />
+        <ExitIntentPopup pattern={pattern} score={score} reveal="checkout" />
       </div>
     </OfferCheckoutProvider>
   );

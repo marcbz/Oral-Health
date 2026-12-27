@@ -66,10 +66,9 @@ export function OfferBuyButton({
   children,
   className = "",
   size = "md",
-  arrow = false,
+  arrow = true,
   id,
   markBuy = false,
-  appearance = "default",
 }: {
   children: ReactNode;
   className?: string;
@@ -80,19 +79,6 @@ export function OfferBuyButton({
   appearance?: "default" | "store";
 }) {
   const { href, onCheckout } = useCheckout();
-  if (appearance === "store") {
-    return (
-      <a
-        href={href}
-        id={id}
-        data-guide-buy={markBuy ? "" : undefined}
-        onClick={onCheckout}
-        className={`inline-flex min-h-[52px] items-center justify-center bg-plum px-5 text-center text-[15px] font-semibold tracking-[0.04em] text-white ${className}`}
-      >
-        {children}
-      </a>
-    );
-  }
   return (
     <Button
       href={href}
@@ -101,7 +87,7 @@ export function OfferBuyButton({
       id={id}
       data-guide-buy={markBuy ? "" : undefined}
       onClick={onCheckout}
-      className={className}
+      className={`cta-breathe ${className}`}
     >
       {children}
     </Button>
