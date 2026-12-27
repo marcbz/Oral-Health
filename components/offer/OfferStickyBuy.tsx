@@ -10,7 +10,7 @@ export function OfferStickyBuy() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const targets = ["guide-buy", "guide-buy-mobile"]
+    const targets = ["guide-buy-mobile"]
       .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => Boolean(node));
     if (targets.length === 0) return;
