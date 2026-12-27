@@ -46,11 +46,11 @@ function Thumb({ id }: { id: GuideSampleId }) {
 
 function Mark({ icon, label }: { icon: IconName; label: string }) {
   return (
-    <div className="flex w-[72px] flex-col items-center text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e7eef8] text-plum">
+    <div className="flex w-[4.25rem] flex-col items-center text-center">
+      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e7eef8] text-plum">
         <Icon name={icon} className="h-5 w-5" />
       </span>
-      <span className="mt-1 text-[11px] font-medium leading-tight text-ink">{label}</span>
+      <span className="mt-1 h-7 text-[11px] font-medium leading-tight text-ink">{label}</span>
     </div>
   );
 }
@@ -124,27 +124,27 @@ export function OfferGallery() {
           <Icon name="arrow" className="h-4 w-4" />
         </button>
 
-        {id === "cover" ? (
-          <div className="flex items-center justify-between gap-1 px-7">
-            <div className="flex flex-col gap-4">
-              {leftMarks.map((mark) => (
-                <Mark key={mark.label} icon={mark.icon} label={mark.label} />
-              ))}
-            </div>
-            <div className="relative aspect-square w-full max-w-[240px] overflow-hidden">
+        <div className="grid grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] items-center gap-1 px-1">
+          <div className="flex flex-col items-center gap-3">
+            {leftMarks.map((mark) => (
+              <Mark key={mark.label} icon={mark.icon} label={mark.label} />
+            ))}
+          </div>
+          <div className="relative aspect-square w-full overflow-hidden bg-[#f7f3ef]">
+            {id === "cover" ? (
               <Preview id={id} />
-            </div>
-            <div className="flex flex-col gap-4">
-              {rightMarks.map((mark) => (
-                <Mark key={mark.label} icon={mark.icon} label={mark.label} />
-              ))}
-            </div>
+            ) : (
+              <div className="absolute inset-0 overflow-y-auto">
+                <Preview id={id} />
+              </div>
+            )}
           </div>
-        ) : (
-          <div className={`relative mx-8 overflow-hidden bg-[#f7f3ef] ${"max-h-[70vh] overflow-y-auto"}`}>
-            <Preview id={id} />
+          <div className="flex flex-col items-center gap-3">
+            {rightMarks.map((mark) => (
+              <Mark key={mark.label} icon={mark.icon} label={mark.label} />
+            ))}
           </div>
-        )}
+        </div>
       </div>
 
       <OfferBuyButton id="guide-buy-mobile" markBuy className="mt-4 w-full rounded-full text-[16px]">

@@ -173,21 +173,12 @@ export function StageGuidePage({
         <main id="guide-main">
           <section className="bg-white">
             <div className="mx-auto max-w-[720px] px-4 pb-8 pt-6 md:px-6 md:pt-10">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h1 className="text-[28px] font-bold leading-[1.05] tracking-tight text-[#1b2a4a] md:text-[40px]">
-                    The Stage Guide
-                  </h1>
-                  <p className="mt-1 text-[16px] leading-snug text-muted md:text-[18px]">
-                    One PDF. Dates, symptoms, and questions in one place.
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-start gap-2 pt-1">
-                  <Icon name="shield" className="mt-0.5 h-8 w-8 text-[#1b2a4a]" />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-[#1b2a4a]">30 day guarantee</p>
-                    <p className="mt-0.5 max-w-[9.5rem] text-[12px] leading-tight text-muted">Money back, as described at checkout.</p>
-                  </div>
+              <h1 className="sr-only">{PRODUCT_NAME}</h1>
+              <div className="flex items-start justify-end gap-2">
+                <Icon name="shield" className="mt-0.5 h-8 w-8 text-[#1b2a4a]" />
+                <div>
+                  <p className="text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-[#1b2a4a]">30 day guarantee</p>
+                  <p className="mt-0.5 max-w-[9.5rem] text-[12px] leading-tight text-muted">Money back, as described at checkout.</p>
                 </div>
               </div>
 
