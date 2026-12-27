@@ -3,9 +3,23 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { OfferBuyButton } from "@/components/offer/OfferCheckout";
 import { GuideSample, GuideThumb, guideSamples, type GuideSampleId } from "@/components/offer/guideSamples";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
+import { SALE_PRICE } from "@/lib/pricing";
 import { PRODUCT_IMAGE, PRODUCT_IMAGE_ALT } from "@/lib/product";
+
+const leftMarks: { icon: IconName; label: string }[] = [
+  { icon: "page", label: "Checklist" },
+  { icon: "calendar", label: "Stage map" },
+  { icon: "moon", label: "Tracker" },
+];
+
+const rightMarks: { icon: IconName; label: string }[] = [
+  { icon: "check", label: "Cheat sheet" },
+  { icon: "focus", label: "Questions" },
+  { icon: "print", label: "Printable" },
+];
 
 function Preview({ id }: { id: GuideSampleId }) {
   if (id === "cover") {
@@ -15,7 +29,7 @@ function Preview({ id }: { id: GuideSampleId }) {
         alt={PRODUCT_IMAGE_ALT}
         fill
         priority
-        sizes="(max-width: 768px) 100vw, 560px"
+        sizes="(max-width: 768px) 70vw, 420px"
         className="object-cover"
       />
     );
@@ -28,6 +42,17 @@ function Thumb({ id }: { id: GuideSampleId }) {
     return <Image src={PRODUCT_IMAGE} alt="" fill sizes="72px" className="object-cover" />;
   }
   return <GuideThumb id={id} />;
+}
+
+function Mark({ icon, label }: { icon: IconName; label: string }) {
+  return (
+    <div className="flex w-[72px] flex-col items-center text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e7eef8] text-plum">
+        <Icon name={icon} className="h-5 w-5" />
+      </span>
+      <span className="mt-1 text-[11px] font-medium leading-tight text-ink">{label}</span>
+    </div>
+  );
 }
 
 export function OfferGallery() {
@@ -81,39 +106,62 @@ export function OfferGallery() {
 
   return (
     <div>
-      <div className={`relative overflow-hidden rounded-[28px] bg-petal shadow-card ${id === "cover" ? "aspect-square" : "max-h-[78vh] overflow-y-auto"}`}>
-        {id === "cover" ? <Preview id={id} /> : <Preview id={id} />}
+      <div className="relative">
+        <button
+          type="button"
+          aria-label="Previous preview"
+          onClick={() => move(-1)}
+          className="absolute left-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#c5cdd6] text-white"
+        >
+          <Icon name="back" className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next preview"
+          onClick={() => move(1)}
+          className="absolute right-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#3d4654] text-white"
+        >
+          <Icon name="arrow" className="h-4 w-4" />
+        </button>
+
+        {id === "cover" ? (
+          <div className="flex items-center justify-between gap-1 px-7">
+            <div className="flex flex-col gap-4">
+              {leftMarks.map((mark) => (
+                <Mark key={mark.label} icon={mark.icon} label={mark.label} />
+              ))}
+            </div>
+            <div className="relative aspect-square w-full max-w-[240px] overflow-hidden">
+              <Preview id={id} />
+            </div>
+            <div className="flex flex-col gap-4">
+              {rightMarks.map((mark) => (
+                <Mark key={mark.label} icon={mark.icon} label={mark.label} />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className={`relative mx-8 overflow-hidden bg-[#f7f3ef] ${"max-h-[70vh] overflow-y-auto"}`}>
+            <Preview id={id} />
+          </div>
+        )}
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3 px-4 md:px-0">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Previous preview"
-            onClick={() => move(-1)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-plum"
-          >
-            <Icon name="back" className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next preview"
-            onClick={() => move(1)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-plum"
-          >
-            <Icon name="arrow" className="h-4 w-4" />
-          </button>
-        </div>
+
+      <OfferBuyButton id="guide-buy-mobile" markBuy className="mt-4 w-full rounded-full text-[16px]">
+        Get my Stage Guide — ${SALE_PRICE}
+      </OfferBuyButton>
+      <div className="mt-3 flex justify-end">
         <button
           ref={enlargeRef}
           type="button"
           onClick={() => setOpen(true)}
-          className="min-h-10 rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-plum"
+          className="text-[13px] font-semibold text-plum underline underline-offset-4"
         >
           Enlarge
         </button>
       </div>
 
-      <div className="mt-3 grid grid-cols-7 gap-1.5 px-4 md:px-0" role="list" aria-label="Guide previews">
+      <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="Guide previews">
         {guideSamples.map((sample) => (
           <button
             key={sample.id}
@@ -121,18 +169,15 @@ export function OfferGallery() {
             aria-pressed={sample.id === id}
             aria-label={sample.label}
             onClick={() => setId(sample.id)}
-            className={`relative aspect-square overflow-hidden rounded-xl border bg-white ${
-              sample.id === id ? "border-plum ring-2 ring-coral-soft" : "border-line"
+            className={`relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md border bg-white ${
+              sample.id === id ? "border-plum" : "border-line"
             }`}
           >
             <Thumb id={sample.id} />
-            <span className="absolute inset-x-0 bottom-0 bg-white/95 px-0.5 py-0.5 text-center text-[9px] font-medium leading-tight text-plum">
-              {sample.label}
-            </span>
           </button>
         ))}
       </div>
-      <p className="mt-2 px-4 text-[12px] leading-relaxed text-muted md:px-0">
+      <p className="mt-2 text-[12px] leading-relaxed text-muted">
         {current.label}. Sample layouts show the kind of pages in the guide. The delivered PDF may look different.
       </p>
 

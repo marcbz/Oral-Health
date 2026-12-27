@@ -23,10 +23,10 @@ const bundle = [
   "Next-weeks tracking sheets",
 ];
 
-const benefits = [
-  "Keep the dates, symptoms, and questions in one PDF.",
-  "Walk into the visit with a short script, not a fading memory.",
-  "Print the pages you want to write on, or fill them on a screen.",
+const benefits: { icon: IconName; text: string }[] = [
+  { icon: "page", text: "Keep the dates, symptoms, and questions in one PDF." },
+  { icon: "check", text: "Walk into the visit with a short script, not a fading memory." },
+  { icon: "print", text: "Print the pages you want to write on, or fill them on a screen." },
 ];
 
 const trust: { icon: IconName; title: string }[] = [
@@ -141,9 +141,11 @@ export function StageGuidePage({
         <a href="#guide-main" className="skip-link">
           Skip to the guide
         </a>
-        <p className="bg-plum px-4 py-2 text-center text-[13px] font-medium leading-5 text-white md:text-sm">
-          30-day money-back guarantee
-          <span className="hidden text-coral-soft sm:inline"> · ${SALE_PRICE} one-time · checklist, tracker, and cheat sheet included</span>
+        <p className="flex items-center justify-center gap-2 bg-white px-4 py-2.5 text-center text-[14px] font-medium text-ink">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full border border-ink/40 text-[12px]" aria-hidden="true">
+            ↺
+          </span>
+          30-day guarantee. Get your money back.
         </p>
         <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
           <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-3 px-4 py-2.5 md:px-6">
@@ -169,48 +171,52 @@ export function StageGuidePage({
         </header>
 
         <main id="guide-main">
-          <section className="bg-gradient-to-b from-petal to-paper">
-            <div className="mx-auto max-w-[1160px] px-4 pb-2 pt-6 md:px-6 md:pt-10">
-              <p className="eyebrow rise-in">The Stage Guide · digital workbook</p>
-              <h1 className="display rise-in mt-2 max-w-3xl text-[32px] md:text-[48px]">
-                Walk into the appointment with the details{" "}
-                <span className="mark-sweep">already written down</span>.
-              </h1>
-              <p className="rise-in mt-3 max-w-2xl text-[16px] leading-relaxed text-muted md:text-[17px]" style={{ animationDelay: "80ms" }}>
-                The changes are easy to notice and hard to recall on the day. This guide keeps the dates, the symptoms, and the questions in one place.
-              </p>
-              <div className="rise-in mt-4 md:hidden" style={{ animationDelay: "140ms" }}>
-                <PriceLine />
-                <OfferBuyButton id="guide-buy-mobile" markBuy className="mt-3 w-full text-[17px]">Get my Stage Guide — ${SALE_PRICE}</OfferBuyButton>
+          <section className="bg-white">
+            <div className="mx-auto max-w-[720px] px-4 pb-8 pt-6 md:px-6 md:pt-10">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h1 className="text-[28px] font-bold leading-[1.05] tracking-tight text-[#1b2a4a] md:text-[40px]">
+                    The Stage Guide
+                  </h1>
+                  <p className="mt-1 text-[16px] leading-snug text-muted md:text-[18px]">
+                    One PDF. Dates, symptoms, and questions in one place.
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-start gap-2 pt-1">
+                  <Icon name="shield" className="mt-0.5 h-8 w-8 text-[#1b2a4a]" />
+                  <div>
+                    <p className="text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-[#1b2a4a]">30 day guarantee</p>
+                    <p className="mt-0.5 max-w-[9.5rem] text-[12px] leading-tight text-muted">Money back, as described at checkout.</p>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-6 md:grid-cols-2 md:items-start md:gap-12 md:px-6 md:py-8">
-              <OfferGallery />
-              <div>
-                <h2 className="font-serif text-[28px] leading-tight text-ink md:text-[34px]">{PRODUCT_NAME}</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {benefits.map((benefit) => (
-                    <li key={benefit} className="flex gap-3 text-[16px] text-ink">
-                      <Icon name="check" className="mt-1 h-4 w-4 text-coral" />
-                      {benefit}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-5 hidden md:block">
-                  <PriceLine />
-                  <p className="mt-1 text-[14px] text-muted">One-time purchase. No subscription.</p>
-                </div>
-                <OfferBuyButton id="guide-buy" markBuy className="mt-4 hidden w-full text-[17px] md:inline-flex">
-                  Get my Stage Guide — ${SALE_PRICE}
-                </OfferBuyButton>
-                <div className="mt-4">
-                  <BundleCard />
-                </div>
-                <p className="mt-3 text-center text-[13px] text-muted">Digital PDF after checkout. Nothing is shipped.</p>
-                <div className="mt-5">
-                  <Accordion items={details} compact />
-                </div>
+              <div className="mt-6">
+                <OfferGallery />
+              </div>
+
+              <h2 className="mt-6 text-[26px] font-bold uppercase leading-[1.15] tracking-tight text-[#1b2a4a] md:text-[32px]">
+                {PRODUCT_NAME}
+              </h2>
+              <ul className="mt-4 space-y-4">
+                {benefits.map((benefit) => (
+                  <li key={benefit.text} className="flex items-start gap-3">
+                    <Icon name={benefit.icon} className="mt-0.5 h-5 w-5 text-[#1b2a4a]" />
+                    <span className="text-[16px] italic leading-snug text-ink">{benefit.text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6">
+                <PriceLine />
+                <p className="mt-1 text-[14px] text-muted">One-time purchase. No subscription.</p>
+              </div>
+              <div className="mt-4">
+                <BundleCard />
+              </div>
+              <p className="mt-3 text-center text-[13px] text-muted">Digital PDF after checkout. Nothing is shipped.</p>
+              <div className="mt-5">
+                <Accordion items={details} compact />
               </div>
             </div>
           </section>
@@ -320,26 +326,26 @@ export function StageGuidePage({
             </section>
           ) : null}
 
-          <section id="uses" className="mx-auto max-w-[1160px] scroll-mt-32 px-4 py-14 md:px-6 md:py-20">
-            <Reveal>
-              <p className="eyebrow">How the guide is used</p>
-              <h2 className="h-section mt-2 max-w-2xl">Three steps, from the first note to the visit.</h2>
-            </Reveal>
-            <ol className="mt-8 grid gap-4 md:grid-cols-3">
-              {[
-                ["Write it down", "Mark what changed on the checklist and the stage map."],
-                ["Keep track", "Use the tracker and the next-weeks sheets so the pattern is on paper."],
-                ["Take it with you", "Bring the cheat sheet and the questions to the appointment."],
-              ].map(([title, body], index) => (
-                <li key={title}>
-                  <Reveal delay={index * 70} className="h-full rounded-[24px] bg-white p-5 shadow-soft">
-                    <p className="font-serif text-4xl text-coral">{index + 1}</p>
-                    <h3 className="mt-2 font-serif text-2xl text-ink">{title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+          <section id="uses" className="scroll-mt-32 bg-white px-4 py-14 md:px-6 md:py-16">
+            <div className="mx-auto max-w-[720px]">
+              <h2 className="text-[28px] font-bold uppercase leading-tight tracking-tight text-[#1b2a4a] md:text-[34px]">
+                How the guide is used
+              </h2>
+              <ul className="mt-6 space-y-5">
+                {[
+                  { icon: "page" as const, text: "Write it down. Mark what changed on the checklist and the stage map." },
+                  { icon: "calendar" as const, text: "Keep track. Use the tracker and the next-weeks sheets so the pattern is on paper." },
+                  { icon: "check" as const, text: "Take it with you. Bring the cheat sheet and the questions to the appointment." },
+                ].map((item) => (
+                  <li key={item.text} className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e7eef8] text-[#1b2a4a]">
+                      <Icon name={item.icon} className="h-5 w-5" />
+                    </span>
+                    <p className="pt-1.5 text-[16px] italic leading-snug text-ink">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           <section className="bg-white py-14 md:py-16">
